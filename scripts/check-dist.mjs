@@ -8,6 +8,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { routes, SITE_ORIGIN, sitemapRoutes } from "./routes.mjs";
@@ -88,6 +89,30 @@ for (const file of routeHtmlFiles) {
 }
 if (routeHtmlFiles.length !== routes.length) {
   fail(`HTML count ${routeHtmlFiles.length} does not match ${routes.length} manifest routes`);
+}
+
+// ── Inline bootstrap vs CSP ─────────────────────────────────────────────────
+// index.html inlines the accent-seed bootstrap to avoid a render-blocking
+// request; vercel.json must allow exactly that script text by hash.
+const homeHtml = fs.readFileSync(path.join(distDir, "index.html"), "utf-8");
+const inlineBootstrap = homeHtml.match(/<script>([\s\S]*?)<\/script>/);
+if (!inlineBootstrap) {
+  fail("index.html: inline accent-seed bootstrap is missing");
+} else {
+  const hash = `sha256-${createHash("sha256")
+    .update(inlineBootstrap[1], "utf-8")
+    .digest("base64")}`;
+  const vercel = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf-8"));
+  const csp =
+    (vercel.headers || [])
+      .flatMap((entry) => entry.headers || [])
+      .find((header) => header.key?.toLowerCase() === "content-security-policy")?.value || "";
+  const scriptSrc = csp.match(/script-src ([^;]+)/)?.[1] || "";
+  if (!scriptSrc.includes(`'${hash}'`)) {
+    fail(`vercel.json CSP does not allow the inline theme script (${hash})`);
+  } else {
+    notes.push("inline theme script hash matches CSP");
+  }
 }
 
 // ── Head metadata, JSON-LD and internal links ───────────────────────────────

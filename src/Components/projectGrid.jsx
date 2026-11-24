@@ -281,7 +281,9 @@ export default function ProjectGrid() {
         return (
           <section
             key={tier.id}
-            className={tierIndex < tiers.length - 1 ? "mb-14 sm:mb-16" : ""}
+            className={`${tierIndex < tiers.length - 1 ? "mb-14 sm:mb-16" : ""} ${
+              tierIndex === 0 ? "" : "defer-paint"
+            }`}
             aria-labelledby={`tier-${tier.id}`}
           >
             <SectionHeading
