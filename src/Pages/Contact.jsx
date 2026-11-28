@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Mail, Github, Linkedin, MapPin, ArrowUpRight } from 'lucide-react';
+import { Mail, Github, Linkedin, MapPin, ArrowUpRight, ArrowRight } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import Header from '../Components/Header';
 import Footer from '../Components/Footer';
@@ -7,8 +7,8 @@ import SEO from '../Components/SEO';
 import BackgroundFX from '../Components/BackgroundFX';
 import PageHeader from '../Components/PageHeader';
 import Container from '../Components/ui/Container';
-import Card from '../Components/ui/Card';
-import Button from '../Components/ui/Button';
+import Eyebrow from '../Components/ui/Eyebrow';
+import { SITE } from '../content/site';
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -18,16 +18,16 @@ const CONTACT_CHANNELS = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'samratvsn@gmail.com',
+    value: SITE.email,
     hint: 'Best way to reach me',
-    href: 'mailto:samratvsn@gmail.com',
+    href: `mailto:${SITE.email}`,
     external: false,
   },
   {
     icon: Github,
     label: 'GitHub',
     value: 'github.com/SamratVsn',
-    hint: 'See my work',
+    hint: 'Source code and releases',
     href: 'https://github.com/SamratVsn',
     external: true,
   },
@@ -35,14 +35,17 @@ const CONTACT_CHANNELS = [
     icon: Linkedin,
     label: 'LinkedIn',
     value: 'linkedin.com/in/samratvsn',
-    hint: 'Connect with me',
+    hint: 'Connect professionally',
     href: 'https://www.linkedin.com/in/samratvsn/',
     external: true,
   },
 ];
 
 const FORM_FIELD_CLASS =
-  'w-full rounded-xl border border-border-control bg-surface/60 px-4 py-3 text-body text-slate-300 placeholder:text-slate-400 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent/20';
+  'w-full rounded-lg border border-border-control bg-canvas px-3.5 py-2.5 text-body text-paper placeholder:text-slate-500 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent/25';
+
+const LABEL_CLASS =
+  'mb-2 block font-mono text-label font-medium tracking-[0.06em] text-slate-400';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -128,40 +131,39 @@ const Contact = () => {
       });
   }, []);
 
+  const title = 'Contact Samrat Parajuli | Android Developer';
+  const description =
+    'Get in touch with Samrat Parajuli (SamratVsn), an Android developer and Computer Engineering student at NCE, Nepal — open to Android roles, projects, and collaboration.';
+
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-canvas text-slate-300 selection:bg-accent/20 selection:text-accent">
+    <div className="relative min-h-screen overflow-x-hidden bg-canvas text-slate-300 selection:bg-accent/20 selection:text-paper">
       <SEO
-        title="Contact Samrat Parajuli | Product-Minded Systems & Application Engineer"
-        description="Get in touch with Samrat Parajuli (SamratVsn), a product-minded systems and application engineer in Kathmandu, Nepal — open to product engineering, Android roles, and collaboration."
-        ogUrl="https://www.samratparajuli0.com.np/contact"
+        title={title}
+        description={description}
+        ogUrl={`${SITE.origin}/contact`}
         schema={[
           {
             '@context': 'https://schema.org',
-            '@type': 'WebPage',
-            '@id': 'https://www.samratparajuli0.com.np/contact#webpage',
-            'url': 'https://www.samratparajuli0.com.np/contact',
-            'name': 'Contact Samrat Parajuli | Product-Minded Systems & Application Engineer',
-            'description': 'Get in touch with Samrat Parajuli (SamratVsn), a product-minded systems and application engineer in Kathmandu, Nepal — open to product engineering, Android roles, and collaboration.',
-            'isPartOf': { '@id': 'https://www.samratparajuli0.com.np/#website' },
-            'about': { '@id': 'https://www.samratparajuli0.com.np/#person' },
-            'mainEntity': {
-              '@type': 'ContactPage',
-              'name': 'Contact Samrat Parajuli',
-              'url': 'https://www.samratparajuli0.com.np/contact',
-              'mainEntity': {
-                '@type': 'Person',
-                '@id': 'https://www.samratparajuli0.com.np/#person',
-                'name': 'Samrat Parajuli',
-                'email': 'mailto:samratvsn@gmail.com',
-                'url': 'https://www.samratparajuli0.com.np/',
-                'sameAs': [
-                  'https://github.com/SamratVsn',
-                  'https://www.linkedin.com/in/samratvsn/',
-                  'https://x.com/SamratVsn'
-                ]
-              }
-            }
-          }
+            '@type': 'ContactPage',
+            '@id': `${SITE.origin}/contact#webpage`,
+            url: `${SITE.origin}/contact`,
+            name: title,
+            description,
+            isPartOf: { '@id': `${SITE.origin}/#website` },
+            about: { '@id': `${SITE.origin}/#person` },
+            mainEntity: {
+              '@type': 'Person',
+              '@id': `${SITE.origin}/#person`,
+              name: SITE.name,
+              email: `mailto:${SITE.email}`,
+              url: SITE.url,
+              sameAs: [
+                'https://github.com/SamratVsn',
+                'https://www.linkedin.com/in/samratvsn/',
+                'https://x.com/SamratVsn',
+              ],
+            },
+          },
         ]}
       />
 
@@ -171,184 +173,226 @@ const Contact = () => {
       <main id="main-content" className="relative pb-20 pt-10 sm:pt-14">
         <Container>
           <PageHeader
-            eyebrow="01 · Contact"
+            eyebrow="Contact"
             title="Let's work together."
-            description="Whether you have a project in mind, want to collaborate on something interesting, or just want to chat about product engineering, Android development, and tech — I'm here for it. Reach out and let's see what we can build."
+            description="Have a project, an Android role, or an idea worth building? Send a note below. I read everything and reply when I can."
           />
 
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
 
-            {/* LEFT — Contact Info (2 cols) */}
-            <div className="space-y-10 lg:col-span-2">
-              <div className="space-y-4">
+            {/* LEFT — Direct channels */}
+            <div className="min-w-0">
+              <Eyebrow className="mb-5" rule={false}>Direct</Eyebrow>
+
+              <ul className="border-t border-border">
                 {CONTACT_CHANNELS.map((channel) => (
-                  <Card
-                    key={channel.label}
-                    as="a"
-                    href={channel.href}
-                    {...(channel.external
-                      ? { target: '_blank', rel: 'noopener noreferrer' }
-                      : {})}
-                    variant="subtle"
-                    padding="sm"
-                    interactive
-                    className="group flex items-start gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
-                  >
-                    <div className="mt-0.5 rounded-xl bg-accent/10 p-2.5 text-accent transition-colors group-hover:bg-accent/20">
-                      <channel.icon size={18} aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="mb-1 font-mono text-label font-bold uppercase text-slate-400">{channel.label}</p>
-                      <p className="truncate text-small font-medium text-paper transition-colors group-hover:text-accent-text">{channel.value}</p>
-                      <p className="mt-1 text-label tracking-normal text-slate-400">{channel.hint}</p>
-                    </div>
-                    <ArrowUpRight size={16} aria-hidden="true" className="mt-1 shrink-0 text-slate-400 opacity-0 transition-colors group-hover:text-accent-text group-hover:opacity-100" />
-                  </Card>
+                  <li key={channel.label} className="border-b border-border">
+                    <a
+                      href={channel.href}
+                      {...(channel.external
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
+                      className="group flex items-center gap-3 py-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                    >
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-border bg-surface text-slate-400 transition-colors group-hover:border-accent-border group-hover:text-accent-text">
+                        <channel.icon size={15} aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-mono text-label tracking-[0.06em] text-slate-500">
+                          {channel.label}
+                        </span>
+                        <span className="mt-0.5 block truncate text-small font-medium text-paper transition-colors group-hover:text-accent-text">
+                          {channel.value}
+                        </span>
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        aria-hidden="true"
+                        className="shrink-0 text-slate-500 transition-colors group-hover:text-accent-text"
+                      />
+                    </a>
+                  </li>
                 ))}
+              </ul>
+
+              <div className="mt-8 flex items-start gap-3">
+                <MapPin size={15} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
+                <div>
+                  <p className="text-small font-medium text-paper">Kathmandu, Nepal</p>
+                  <p className="mt-0.5 text-small text-slate-500">
+                    Open to remote work and collaboration.
+                  </p>
+                </div>
               </div>
 
-              <div className="pt-2">
-                <p className="mb-3 font-mono text-label font-bold uppercase text-slate-400">Location</p>
-                <div className="flex items-start gap-3">
-                  <MapPin size={18} aria-hidden="true" className="mt-0.5 text-accent" />
-                  <div>
-                    <p className="text-small font-semibold text-paper">Kathmandu, Nepal</p>
-                    <p className="mt-0.5 text-label tracking-normal text-slate-400">Available for remote &amp; in-person collaboration</p>
-                  </div>
-                </div>
+              <div className="mt-8 rounded-xl border border-border bg-surface/60 p-5">
+                <p className="font-mono text-label tracking-[0.06em] text-slate-500">
+                  Response time
+                </p>
+                <p className="mt-2 text-small leading-relaxed text-slate-400">
+                  Usually within a few days. If it&apos;s time-sensitive, email
+                  is faster than the form.
+                </p>
               </div>
             </div>
 
-            {/* RIGHT — Contact Form (3 cols) */}
-            <div className="lg:col-span-3">
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                <p role="status" aria-live="polite" className="sr-only">
-                  {sending ? 'Sending your message.' : ''}
-                </p>
-                <div>
-                  <label htmlFor="name" className="mb-2 block font-mono text-label font-bold uppercase text-slate-400">
-                    Your name
-                  </label>
-                  <input
-                    id="name"
-                    type="text"
-                    name="name"
-                    autoComplete="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    aria-invalid={invalid.name ? 'true' : undefined}
-                    aria-describedby={invalid.name ? 'name-error' : undefined}
-                    placeholder="Your name"
-                    className={FORM_FIELD_CLASS}
-                  />
-                  {invalid.name && (
-                    <p id="name-error" className="mt-2 text-label text-red-300">
-                      {invalid.name}
-                    </p>
-                  )}
-                </div>
+            {/* RIGHT — Form */}
+            <div className="min-w-0">
+              <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+                <Eyebrow className="mb-6" rule={false}>Send a message</Eyebrow>
 
-                <div>
-                  <label htmlFor="email" className="mb-2 block font-mono text-label font-bold uppercase text-slate-400">
-                    Your email
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    name="email"
-                    autoComplete="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    aria-invalid={invalid.email ? 'true' : undefined}
-                    aria-describedby={invalid.email ? 'email-error' : undefined}
-                    placeholder="example@email.com"
-                    className={FORM_FIELD_CLASS}
-                  />
-                  {invalid.email && (
-                    <p id="email-error" className="mt-2 text-label text-red-300">
-                      {invalid.email}
-                    </p>
-                  )}
-                </div>
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  <p role="status" aria-live="polite" className="sr-only">
+                    {sending ? 'Sending your message.' : ''}
+                  </p>
 
-                <div>
-                  <label htmlFor="message" className="mb-2 block font-mono text-label font-bold uppercase text-slate-400">
-                    What&apos;s on your mind?
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows="6"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    aria-invalid={invalid.message ? 'true' : undefined}
-                    aria-describedby={invalid.message ? 'message-error' : undefined}
-                    placeholder="Tell me about your project, idea, or just say hello..."
-                    className={`${FORM_FIELD_CLASS} resize-none`}
-                  />
-                  {invalid.message && (
-                    <p id="message-error" className="mt-2 text-label text-red-300">
-                      {invalid.message}
-                    </p>
-                  )}
-                </div>
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="name" className={LABEL_CLASS}>
+                        Your name
+                      </label>
+                      <input
+                        id="name"
+                        type="text"
+                        name="name"
+                        autoComplete="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                        aria-invalid={invalid.name ? 'true' : undefined}
+                        aria-describedby={invalid.name ? 'name-error' : undefined}
+                        placeholder="Your name"
+                        className={FORM_FIELD_CLASS}
+                      />
+                      {invalid.name && (
+                        <p id="name-error" className="mt-2 text-small text-red-300">
+                          {invalid.name}
+                        </p>
+                      )}
+                    </div>
 
-                <Button
-                  type="submit"
-                  disabled={sending}
-                  size="lg"
-                  className="w-full"
-                >
-                  {sending ? 'Sending...' : 'Send Message'}
-                  {!sending && <ArrowUpRight size={16} aria-hidden="true" />}
-                </Button>
-
-                {sent && (
-                  <div
-                    role="status"
-                    aria-live="polite"
-                    className="rounded-xl border border-accent-border bg-accent/10 p-4"
-                  >
-                    <p className="text-small font-medium text-accent-text">
-                      ✓ Message sent successfully
-                    </p>
-                    <p className="mt-1 text-label tracking-normal text-slate-400">
-                      I&apos;ll get back to you soon. Thanks for reaching out!
-                    </p>
+                    <div>
+                      <label htmlFor="email" className={LABEL_CLASS}>
+                        Your email
+                      </label>
+                      <input
+                        id="email"
+                        type="email"
+                        name="email"
+                        autoComplete="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                        aria-invalid={invalid.email ? 'true' : undefined}
+                        aria-describedby={invalid.email ? 'email-error' : undefined}
+                        placeholder="you@example.com"
+                        className={FORM_FIELD_CLASS}
+                      />
+                      {invalid.email && (
+                        <p id="email-error" className="mt-2 text-small text-red-300">
+                          {invalid.email}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                )}
 
-                {error && (
-                  <div
-                    role="alert"
-                    className="rounded-xl border border-red-900/30 bg-red-900/10 p-4"
-                  >
-                    <p className="text-small font-medium text-red-400">
-                      ✗ {error}
-                    </p>
-                    <p className="mt-1 text-label tracking-normal text-red-300/70">
-                      Email me directly at samratvsn@gmail.com instead
-                    </p>
+                  <div>
+                    <label htmlFor="message" className={LABEL_CLASS}>
+                      What&apos;s on your mind?
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows="6"
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
+                      aria-invalid={invalid.message ? 'true' : undefined}
+                      aria-describedby={invalid.message ? 'message-error' : undefined}
+                      placeholder="Tell me about the project, the role, or just say hello."
+                      className={`${FORM_FIELD_CLASS} resize-none`}
+                    />
+                    {invalid.message && (
+                      <p id="message-error" className="mt-2 text-small text-red-300">
+                        {invalid.message}
+                      </p>
+                    )}
                   </div>
-                )}
-              </form>
+
+                  <div className="flex flex-col gap-4 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-small text-slate-500">
+                      No newsletter. No follow-up sequence.
+                    </p>
+                    <button
+                      type="submit"
+                      disabled={sending}
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-small font-semibold text-ink transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft disabled:pointer-events-none disabled:opacity-60"
+                    >
+                      {sending ? 'Sending…' : 'Send message'}
+                      {!sending && <ArrowRight size={15} aria-hidden="true" />}
+                    </button>
+                  </div>
+
+                  {sent && (
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      className="rounded-lg border border-accent-border bg-accent-muted p-4"
+                    >
+                      <p className="text-small font-medium text-accent-text">
+                        Message sent. Thank you.
+                      </p>
+                      <p className="mt-1 text-small text-slate-400">
+                        I&apos;ll get back to you soon.
+                      </p>
+                    </div>
+                  )}
+
+                  {error && (
+                    <div
+                      role="alert"
+                      className="rounded-lg border border-red-900/40 bg-red-950/30 p-4"
+                    >
+                      <p className="text-small font-medium text-red-300">
+                        {error}
+                      </p>
+                      <p className="mt-1 text-small text-slate-400">
+                        You can also email{' '}
+                        <a
+                          href={`mailto:${SITE.email}`}
+                          className="rounded text-accent-text underline decoration-accent-border underline-offset-2 hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                        >
+                          {SITE.email}
+                        </a>
+                        .
+                      </p>
+                    </div>
+                  )}
+                </form>
+              </div>
             </div>
           </div>
 
-          {/* Bottom CTA */}
-          <div className="mt-24 border-t border-border pt-16">
-            <div className="text-center">
-              <p className="mx-auto mb-6 max-w-xl text-body text-slate-400">
-                Prefer to reach out directly? My inbox is always open. No form? No problem.
-              </p>
-              <Button href="mailto:samratvsn@gmail.com" variant="secondary" size="lg">
-                <Mail size={16} aria-hidden="true" />
-                Email me directly
-              </Button>
-            </div>
+          {/* Bottom note */}
+          <div className="mt-20 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-xl text-small leading-relaxed text-slate-400">
+              Prefer email? Write to{' '}
+              <a
+                href={`mailto:${SITE.email}`}
+                className="rounded font-medium text-paper underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+              >
+                {SITE.email}
+              </a>{' '}
+              and I&apos;ll reply from there.
+            </p>
+            <a
+              href={`mailto:${SITE.email}`}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+            >
+              <Mail size={14} aria-hidden="true" />
+              Email me directly
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
           </div>
         </Container>
       </main>

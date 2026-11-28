@@ -5,28 +5,28 @@
 // header, the footer, the hero, About, Contact, llms.txt and the README.
 // Keeping it here means the identity can only change in one place.
 
-export const IDENTITY = "Product-Minded Systems & Application Engineer";
+export const IDENTITY = "Android Developer & Computer Engineering Student";
 
 // Used where the full identity would crowd a compact lockup (site header).
-export const IDENTITY_SHORT = "Systems & Application Engineer";
+export const IDENTITY_SHORT = "Android Developer";
 
-export const SPECIALTY = "Native Android — Kotlin, Jetpack Compose";
+export const SPECIALTY = "Android — Kotlin, Jetpack Compose";
 
 // Prose form of the same specialism, for sentences that shouldn't repeat an
 // em dash.
-export const SPECIALTY_PLAIN = "Native Android in Kotlin and Jetpack Compose";
+export const SPECIALTY_PLAIN = "Android development with Kotlin and Jetpack Compose";
 
 export const TAGLINE =
-  "I build applications end to end: product brief → data model → interface → release.";
+  "I build modern Android applications, study how the software works underneath, and share what I learn.";
 
 export const SITE_TITLE =
-  "Samrat Parajuli (SamratVsn) — Product-Minded Systems & Application Engineer";
+  "Samrat Parajuli — Android Developer & Computer Engineering Student";
 
 export const SITE_DESCRIPTION =
-  "Portfolio of Samrat Parajuli (SamratVsn), a product-minded systems and application engineer in Kathmandu, Nepal. Native Android in Kotlin and Jetpack Compose, built end to end from product brief to release.";
+  "Portfolio of Samrat Parajuli (SamratVsn), an Android developer and Computer Engineering student at National College of Engineering, Nepal. Building Android apps with Kotlin and Jetpack Compose, and sharing the learning journey.";
 
 export const SITE_IMAGE_ALT =
-  "Samrat Parajuli (SamratVsn) — Product-Minded Systems & Application Engineer";
+  "Samrat Parajuli (SamratVsn) — Android Developer & Computer Engineering Student";
 
 export const SITE = {
   name: "Samrat Parajuli",
@@ -56,17 +56,24 @@ export const SOCIAL = [
 ];
 
 export const KNOWS_ABOUT = [
-  "Product engineering",
-  "Systems design",
-  "Application architecture",
   "Android development",
   "Kotlin",
   "Jetpack Compose",
-  "Offline-first design",
-  "Firebase",
+  "Material 3",
+  "Android SDK",
+  "Navigation Compose",
+  "MVVM",
+  "Clean Architecture",
+  "Coroutines",
+  "Flow",
+  "Hilt",
   "Room",
-  "REST APIs",
-  "UI/UX design",
+  "DataStore",
+  "Firebase",
+  "Retrofit",
+  "OkHttp",
+  "Git",
+  "GitHub",
 ];
 
 // Site-wide entities. These are emitted on every route by seoHead.js so the
@@ -80,10 +87,14 @@ export function personSchema() {
     name: SITE.name,
     alternateName: SITE.alternateName,
     description:
-      "Product-minded systems and application engineer in Kathmandu, Nepal. Builds native Android applications in Kotlin and Jetpack Compose, from product brief and data model through interface and release.",
+      "Android developer and Computer Engineering student at National College of Engineering, Nepal. Builds Android applications with Kotlin and Jetpack Compose, and writes about the learning journey.",
     url: SITE.url,
     image: `${SITE.origin}/profile-400.jpg`,
-    jobTitle: IDENTITY,
+    jobTitle: "Android Developer",
+    affiliation: {
+      "@type": "CollegeOrUniversity",
+      name: "National College of Engineering, Nepal",
+    },
     email: `mailto:${SITE.email}`,
     address: {
       "@type": "PostalAddress",

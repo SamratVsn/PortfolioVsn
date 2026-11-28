@@ -1,17 +1,18 @@
 # Samrat Parajuli (SamratVsn)
 
-> Product-Minded Systems & Application Engineer in Kathmandu, Nepal. I build applications end to end — product brief → data model → interface → release. My deepest specialism is native Android with Kotlin and Jetpack Compose.
+> Android developer and Computer Engineering student at National College of Engineering (NCE), Nepal. I build modern Android applications with Kotlin and Jetpack Compose, study how the software works underneath, and share what I learn.
 
 ## About
 
 - **Name:** Samrat Parajuli
 - **Handle:** SamratVsn
-- **Identity:** Product-Minded Systems & Application Engineer
-- **Specialty:** Native Android — Kotlin, Jetpack Compose
-- **Tagline:** I build applications end to end: product brief → data model → interface → release.
+- **Identity:** Android Developer & Computer Engineering Student
+- **Specialty:** Android — Kotlin, Jetpack Compose
+- **Tagline:** I build modern Android applications, study how the software works underneath, and share what I learn.
+- **Education:** Computer Engineering, National College of Engineering (NCE), Nepal
 - **Location:** Kathmandu, Nepal
 - **Email:** samratvsn@gmail.com
-- **Focus:** Product engineering, application architecture, offline-first data, and native Android interfaces
+- **Focus:** Android development, application architecture, offline-first data, and learning in public
 
 ## Tech Stack
 

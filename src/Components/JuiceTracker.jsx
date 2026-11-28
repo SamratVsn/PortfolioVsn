@@ -313,8 +313,8 @@ function JuiceTracker() {
                 </div>
 
                 <div className="rounded-xl border border-accent-border bg-accent-muted p-4">
-                  <p className="mb-2 text-small font-semibold text-terra">Roadmap</p>
-                  <p className="text-small text-sand/80">
+                  <p className="mb-2 text-small font-semibold text-accent-text">Roadmap</p>
+                  <p className="text-small text-slate-400">
                     Fully migrating remaining Views to Compose, adding recipe templates, image support, and
                     search/filtering are natural next steps for the tracker.
                   </p>

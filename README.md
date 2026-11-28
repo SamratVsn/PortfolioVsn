@@ -1,6 +1,6 @@
 # PortfolioVsn
 
-Personal portfolio of [Samrat Parajuli](https://www.samratparajuli0.com.np/) (SamratVsn) — a product-minded systems and application engineer from Kathmandu, Nepal. Native Android in Kotlin and Jetpack Compose, built end to end from product brief to release.
+Personal portfolio of [Samrat Parajuli](https://www.samratparajuli0.com.np/) (SamratVsn) — an Android developer and Computer Engineering student at National College of Engineering, Nepal. Builds Android applications with Kotlin and Jetpack Compose and writes about the learning journey.
 
 The person, role, specialty, tagline, contact details and social links live in one place: [`src/content/site.js`](src/content/site.js). The SEO builder, prerendered JSON-LD, header, footer, hero, About, Contact, `llms.txt` and this README all derive from it.
 

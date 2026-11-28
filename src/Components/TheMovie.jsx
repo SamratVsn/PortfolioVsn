@@ -381,8 +381,8 @@ function TheMovie() {
                 </div>
 
                 <div className="rounded-xl border border-accent-border bg-accent-muted p-4">
-                  <p className="mb-2 text-small font-semibold text-terra">Roadmap</p>
-                  <p className="text-small text-sand/80">
+                  <p className="mb-2 text-small font-semibold text-accent-text">Roadmap</p>
+                  <p className="text-small text-slate-400">
                     Cloud-synced watchlist via Firestore, YouTube trailer embedding, Paging 3 with Room-based
                     caching, Google Sign-In and email verification, and push notifications are planned for
                     future releases.

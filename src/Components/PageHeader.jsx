@@ -9,9 +9,11 @@ export default function PageHeader({ eyebrow, title, description }) {
   return (
     <Reveal className="mb-12 sm:mb-14">
       {eyebrow && <Eyebrow className="mb-5">{eyebrow}</Eyebrow>}
-      <h1 className="mb-4 text-h1 font-bold text-paper">{title}</h1>
+      <h1 className="mb-4 max-w-3xl text-balance font-display text-h1 font-semibold text-paper">
+        {title}
+      </h1>
       {description && (
-        <p className="max-w-2xl text-body text-slate-400">{description}</p>
+        <p className="max-w-2xl text-pretty text-body-lg text-slate-400">{description}</p>
       )}
     </Reveal>
   );

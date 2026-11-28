@@ -3,13 +3,27 @@
 /* Self-hosted variable fonts (latin subset). Self-hosting removes two
    cross-origin round trips from the critical path and lets the browser start
    the font request before hydration. Files are OFL-licensed; see
-   public/fonts/OFL-*.txt. */
+   public/fonts/OFL-*.txt.
+
+   Space Grotesk carries the display voice (engineered, slightly technical),
+   Inter carries long-form reading, JetBrains Mono carries code and labels. */
 @font-face {
   font-family: "Inter";
   font-style: normal;
   font-weight: 300 800;
   font-display: swap;
   src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
     U+2212, U+2215, U+FEFF, U+FFFD;
@@ -27,39 +41,41 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Design tokens
-   Every colour utility resolves through a `--p-*` custom property, so the
-   accent seeds below can re-theme the whole app at runtime without touching
-   a single component. Tailwind theme keys point at those properties; the
-   literal fallbacks keep the palette readable in this file.
+   Design tokens — Midnight Blue
+
+   One palette, one accent family. Every colour utility resolves through a
+   `--p-*` custom property so the three accent seeds can re-theme the whole
+   app at runtime without touching a component. Tailwind theme keys point at
+   those properties; literal fallbacks keep the palette readable here.
    ───────────────────────────────────────────────────────────────────────── */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* ── Type scale ────────────────────────────────────────────────────────
      Nine documented steps in rem, with an 11px floor for micro-labels.
      Components should use these utilities instead of arbitrary text-[…]
-     values. The label step is deliberately the smallest size allowed. */
-  --text-display: clamp(2.5rem, 5vw, 3.85rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.035em;
+     values. Display and headings carry the display face; body stays Inter. */
+  --text-display: clamp(2.6rem, 6vw, 4.9rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.045em;
 
-  --text-h1: clamp(2rem, 3.4vw, 3rem);
-  --text-h1--line-height: 1.08;
-  --text-h1--letter-spacing: -0.03em;
+  --text-h1: clamp(2.1rem, 3.8vw, 3.35rem);
+  --text-h1--line-height: 1.04;
+  --text-h1--letter-spacing: -0.035em;
 
-  --text-h2: clamp(1.5rem, 2.2vw, 2rem);
-  --text-h2--line-height: 1.15;
-  --text-h2--letter-spacing: -0.025em;
+  --text-h2: clamp(1.65rem, 2.5vw, 2.4rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.03em;
 
-  --text-h3: 1.25rem;
-  --text-h3--line-height: 1.3;
-  --text-h3--letter-spacing: -0.02em;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.025em;
 
   --text-h4: 1.0625rem;
   --text-h4--line-height: 1.4;
-  --text-h4--letter-spacing: -0.01em;
+  --text-h4--letter-spacing: -0.012em;
 
   --text-body-lg: 1.0625rem;
   --text-body-lg--line-height: 1.7;
@@ -110,76 +126,78 @@
   /* Accessible accent for text at ≤ 14px (≥ 4.5:1 on the canvas). */
   --color-accent-text: var(--p-accent-text);
 
-  /* Warm neutral ramp. Older components are written against Tailwind's
-     slate scale; remapping it here keeps them on-palette instead of
-     rewriting hundreds of class names. */
-  --color-slate-950: #080b09;
-  --color-slate-900: #0e1311;
-  --color-slate-800: #1e2723;
-  --color-slate-700: #2b3631;
-  --color-slate-600: #74827b;
-  --color-slate-500: #7d8b84;
-  --color-slate-400: #a3b1aa;
-  --color-slate-300: #c6d0c9;
-  --color-slate-200: #e1e7e2;
-  --color-slate-100: #f0f3ee;
-  --color-slate-50: #f7f9f5;
+  /* Cool navy ramp. Older components are written against Tailwind's slate
+     scale; remapping it here keeps them on-palette instead of rewriting
+     hundreds of class names. */
+  --color-slate-950: #05080f;
+  --color-slate-900: #0a101c;
+  --color-slate-800: #131e33;
+  --color-slate-700: #22304b;
+  --color-slate-600: #5c6c87;
+  --color-slate-500: #7e8da6;
+  --color-slate-400: #a6b4c9;
+  --color-slate-300: #c9d4e5;
+  --color-slate-200: #e0e8f4;
+  --color-slate-100: #eff4fb;
+  --color-slate-50: #f7faff;
 }
 
 :root {
   color-scheme: dark;
 
-  /* Forest Sage — default seed */
-  --p-bg: #0e1311;
-  --p-surface: #151c19;
-  --p-surface-2: #1a2320;
+  /* Midnight Blue — default seed */
+  --p-bg: #070b14;
+  --p-surface: #0b1220;
+  --p-surface-2: #101a2e;
 
-  --p-text: #f5f3ed;
-  --p-text-2: #a3b1aa;
-  --p-sand: #e8d7b7;
-  --p-terra: #c86f4a;
+  --p-text: #eaf0fa;
+  --p-text-2: #9aa9c0;
+  --p-sand: #c7d6f0;
+  --p-terra: #f59e0b;
 
-  --p-border: rgba(232, 215, 183, 0.1);
-  --p-border-subtle: rgba(232, 215, 183, 0.06);
-  --p-border-strong: rgba(232, 215, 183, 0.18);
+  --p-border: rgba(148, 163, 184, 0.14);
+  --p-border-subtle: rgba(148, 163, 184, 0.08);
+  --p-border-strong: rgba(148, 163, 184, 0.26);
 
-  --p-accent: #6b8f7a;
-  --p-accent-hover: #7ca98f;
-  --p-accent-soft: #97bca5;
-  --p-accent-muted: rgba(107, 143, 122, 0.14);
-  --p-accent-border: rgba(107, 143, 122, 0.32);
-  --p-accent-text: #97bca5;
-  --p-border-control: rgba(232, 215, 183, 0.42);
-  --p-ink: #0b120e;
+  --p-accent: #3b82f6;
+  --p-accent-hover: #60a5fa;
+  --p-accent-soft: #93c5fd;
+  --p-accent-muted: rgba(59, 130, 246, 0.12);
+  --p-accent-border: rgba(59, 130, 246, 0.32);
+  --p-accent-text: #93c5fd;
+  --p-border-control: rgba(148, 163, 184, 0.45);
+  --p-ink: #05101f;
 }
 
-/* Kathmandu Terracotta */
-:root[data-seed="terracotta"] {
-  --p-accent: #c86f4a;
-  --p-accent-hover: #d8835f;
-  --p-accent-soft: #e0a184;
-  --p-accent-muted: rgba(200, 111, 74, 0.14);
-  --p-accent-border: rgba(200, 111, 74, 0.34);
-  --p-accent-text: #e0a184;
-  --p-border-control: rgba(232, 215, 183, 0.42);
-  --p-ink: #150b06;
+/* Azure — a cooler, brighter blue */
+:root[data-seed="azure"] {
+  --p-accent: #0ea5e9;
+  --p-accent-hover: #38bdf8;
+  --p-accent-soft: #7dd3fc;
+  --p-accent-muted: rgba(14, 165, 233, 0.12);
+  --p-accent-border: rgba(14, 165, 233, 0.34);
+  --p-accent-text: #7dd3fc;
+  --p-border-control: rgba(148, 163, 184, 0.45);
+  --p-ink: #04121c;
 }
 
-/* Classic Slate */
-:root[data-seed="slate"] {
-  --p-accent: #7e929c;
-  --p-accent-hover: #93a7b1;
-  --p-accent-soft: #b4c5cd;
-  --p-accent-muted: rgba(126, 146, 156, 0.15);
-  --p-accent-border: rgba(126, 146, 156, 0.34);
-  --p-accent-text: #b4c5cd;
-  --p-border-control: rgba(232, 215, 183, 0.42);
-  --p-ink: #0a1013;
+/* Indigo — a deeper, quieter blue */
+:root[data-seed="indigo"] {
+  --p-accent: #6366f1;
+  --p-accent-hover: #818cf8;
+  --p-accent-soft: #a5b4fc;
+  --p-accent-muted: rgba(99, 102, 241, 0.14);
+  --p-accent-border: rgba(99, 102, 241, 0.36);
+  --p-accent-text: #a5b4fc;
+  --p-border-control: rgba(148, 163, 184, 0.45);
+  --p-ink: #070a1f;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Keeps anchored sections clear of the sticky header. */
+    scroll-padding-top: 5.5rem;
   }
 
   body {
@@ -190,6 +208,13 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
   ::selection {
     background-color: var(--p-accent-muted);
     color: var(--p-text);
@@ -197,7 +222,7 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #2b3631 var(--p-bg);
+    scrollbar-color: #22304b var(--p-bg);
   }
 
   /* Global keyboard focus fallback — keeps native focus visible everywhere,
@@ -215,11 +240,11 @@
     background: var(--p-bg);
   }
   *::-webkit-scrollbar-thumb {
-    background: #2b3631;
+    background: #22304b;
     border-radius: 3px;
   }
   *::-webkit-scrollbar-thumb:hover {
-    background: #3d4a44;
+    background: #2f3f5f;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -237,15 +262,30 @@
     text-wrap: balance;
   }
 
-  /* Portrait sits on the hero's baseline; the last few percent fade into the
-     page colour so the crop never reads as a hard cut. */
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Faint engineering grid used behind the hero workbench. Two hairline
+     directions only — no glow, no colour wash. */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 3.5rem 3.5rem;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 65% 40%, #000 20%, transparent 78%);
+    mask-image: radial-gradient(ellipse 80% 70% at 65% 40%, #000 20%, transparent 78%);
+  }
+
+  /* Portrait sits on the baseline; the last few percent fade into the page
+     colour so the crop never reads as a hard cut. */
   .portrait-fade {
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, rgba(0, 0, 0, 0.35) 97%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 0%, #000 88%, rgba(0, 0, 0, 0.35) 97%, transparent 100%);
   }
 
   .device-bezel {
-    background-image: linear-gradient(160deg, #1c2521 0%, #0a0f0d 55%, #141c18 100%);
+    background-image: linear-gradient(160deg, #1b2740 0%, #070c16 55%, #101a2c 100%);
   }
 
   /* Hero entrance: CSS keyframes instead of JS-driven animation so the
@@ -299,6 +339,18 @@
   .reveal-shown {
     opacity: 1;
     transform: none;
+  }
+
+  /* A single hairline that fades at both ends — used to separate the hero
+     from the page without a full-width rule. */
+  .hairline-fade {
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--p-border-strong) 18%,
+      var(--p-border-strong) 82%,
+      transparent
+    );
   }
 }
 

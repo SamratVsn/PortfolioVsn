@@ -17,11 +17,14 @@ export default function SectionHeading({
   const inner = (
     <div className={`flex flex-col ${alignCls} mb-10 sm:mb-12`}>
       {eyebrow && <Eyebrow className="mb-4">{eyebrow}</Eyebrow>}
-      <Tag id={id} className="mb-2.5 text-h2 font-bold text-paper">
+      <Tag
+        id={id}
+        className="mb-3 max-w-2xl text-balance font-display text-h2 font-semibold text-paper"
+      >
         {title}
       </Tag>
       {subtitle && (
-        <p className="max-w-lg text-body text-slate-400">{subtitle}</p>
+        <p className="max-w-xl text-pretty text-body text-slate-400">{subtitle}</p>
       )}
     </div>
   );

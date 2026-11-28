@@ -19,10 +19,10 @@ export default function CategoryFilter({
               type="button"
               onClick={() => onChange(cat)}
               aria-pressed={isActive}
-              className={`inline-flex items-center rounded-full border px-3.5 py-1.5 font-mono text-label font-medium uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`inline-flex min-h-9 items-center rounded-md border px-3 font-mono text-label tracking-[0.04em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft ${
                 isActive
-                  ? "text-accent bg-accent/[0.08] border-accent/80"
-                  : "text-slate-400 hover:text-slate-300 hover:bg-surface/60 border-border"
+                  ? "border-accent-border bg-accent-muted text-accent-text"
+                  : "border-border text-slate-400 hover:border-border-strong hover:text-paper"
               }`}
             >
               {cat}

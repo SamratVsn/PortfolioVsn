@@ -15,16 +15,19 @@ export default function Eyebrow({
 }) {
   return (
     <Tag
-      className={cn("flex items-center gap-2.5 font-mono text-label font-medium uppercase", className)}
+      className={cn(
+        "flex items-center gap-2.5 font-mono text-label font-medium tracking-[0.08em]",
+        className
+      )}
       {...rest}
     >
       {dot && (
-        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent/60" />
+        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
       )}
-      {rule && <span aria-hidden="true" className="h-px w-8 shrink-0 bg-accent/25" />}
+      {rule && <span aria-hidden="true" className="h-px w-6 shrink-0 bg-border-strong" />}
       <span
         className={cn(
-          wide ? "tracking-[0.2em]" : null,
+          wide ? "tracking-[0.16em]" : null,
           tone === "accent" ? "text-accent-text" : "text-slate-400"
         )}
       >
