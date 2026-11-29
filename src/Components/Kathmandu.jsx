@@ -112,7 +112,6 @@ function Kathmandu() {
           { label: 'Projects', to: '/projects' },
           { label: 'Kathmandu My-City' },
         ]}
-        eyebrow="Android App"
         title="Kathmandu My-City"
         summary="A Material 3 recommendation app for Kathmandu's places, temples, shops, and tourist destinations, built around Compose navigation and ViewModel state."
         actions={[{ href: REPO_URL, label: 'View Code', icon: Github, primary: true }]}
@@ -124,7 +123,6 @@ function Kathmandu() {
               sizes="(min-width: 1024px) 900px, 100vw"
               className="h-64 w-full object-cover sm:h-80"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-canvas via-transparent to-transparent" />
           </div>
         }
         aside={
@@ -169,7 +167,7 @@ function Kathmandu() {
             className="group flex flex-col justify-between gap-4 rounded-xl border border-accent-border bg-surface p-5 transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft sm:flex-row sm:items-center sm:p-6"
           >
             <div>
-              <p className="mb-2 font-mono text-label uppercase tracking-[0.3em] text-accent-soft">
+              <p className="mb-2 text-small text-accent-soft">
                 Next chapter · New
               </p>
               <h3 className="text-h4 font-semibold tracking-tight text-paper transition-colors group-hover:text-accent-soft">

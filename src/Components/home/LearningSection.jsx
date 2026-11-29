@@ -1,6 +1,5 @@
 import Section from "../ui/Section";
 import Container from "../ui/Container";
-import Eyebrow from "../ui/Eyebrow";
 
 const TOPICS = [
   {
@@ -33,7 +32,6 @@ export default function LearningSection() {
       <Container>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
           <div>
-            <Eyebrow className="mb-4">Currently exploring</Eyebrow>
             <h2
               id="exploring-heading"
               className="max-w-md text-balance font-display text-h2 font-semibold text-paper"
@@ -45,16 +43,15 @@ export default function LearningSection() {
               below the screen: how data is shaped, how models learn, and how a
               codebase stays readable as it grows.
             </p>
-            <p className="mt-6 max-w-sm border-l-2 border-accent-border pl-4 text-small leading-relaxed text-slate-500">
+            <p className="mt-6 max-w-sm border-l-2 border-border-strong pl-4 text-small leading-relaxed text-slate-500">
               These are areas I&apos;m exploring, not claimed expertise.
             </p>
           </div>
 
-          <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
             {TOPICS.map((topic) => (
-              <li key={topic.title} className="bg-canvas p-5 sm:p-6">
-                <span aria-hidden="true" className="block h-1.5 w-1.5 rounded-full bg-accent" />
-                <h3 className="mt-4 font-display text-h4 font-semibold text-paper">
+              <li key={topic.title} className="border-t border-border py-5">
+                <h3 className="font-display text-h4 font-semibold text-paper">
                   {topic.title}
                 </h3>
                 <p className="mt-1.5 text-small leading-relaxed text-slate-400">

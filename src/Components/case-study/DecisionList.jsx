@@ -22,7 +22,7 @@ export default function DecisionList({ decisions, className }) {
           <div className="flex items-start gap-3">
             <span
               aria-hidden="true"
-              className="mt-0.5 shrink-0 font-mono text-label font-semibold tabular-nums text-accent-soft/80"
+              className="mt-0.5 shrink-0 text-small font-semibold tabular-nums text-slate-500"
             >
               {String(index + 1).padStart(2, "0")}
             </span>
@@ -34,7 +34,7 @@ export default function DecisionList({ decisions, className }) {
           <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {FIELDS.map((field) => (
               <div key={field.key}>
-                <dt className="font-mono text-label font-semibold uppercase tracking-[0.14em] text-accent-soft/80">
+                <dt className="text-small font-medium text-slate-500">
                   {field.label}
                 </dt>
                 <dd className="mt-1.5 text-small leading-relaxed text-slate-400">

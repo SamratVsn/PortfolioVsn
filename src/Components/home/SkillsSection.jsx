@@ -15,7 +15,6 @@ export default function SkillsSection() {
       <Container>
         <SectionHeading
           id="skills-heading"
-          eyebrow="Technical skills"
           title="The stack behind the apps."
           subtitle="Grouped by how I use it, not collected as a badge wall. Everything listed here appears in a project on this site."
         />

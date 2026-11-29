@@ -1,5 +1,4 @@
 import { cn } from "../ui/cn";
-import Eyebrow from "../ui/Eyebrow";
 import ResponsiveImage from "../ui/ResponsiveImage";
 
 const columnMap = {
@@ -30,11 +29,9 @@ export default function ScreenshotGallery({
   return (
     <div className={cn("space-y-5", className)}>
       <div className="flex items-end justify-between gap-4">
-        <Eyebrow as="h2" tone="accent" dot={false} rule={false}>
-          {title}
-        </Eyebrow>
+        <h2 className="text-h3 font-semibold text-paper">{title}</h2>
         {caption && (
-          <p className="text-right text-label tracking-normal text-slate-500">{caption}</p>
+          <p className="text-right text-small text-slate-500">{caption}</p>
         )}
       </div>
 

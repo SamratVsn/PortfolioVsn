@@ -19,7 +19,7 @@ export function SpecList({ items }) {
     <dl className="space-y-3">
       {items.map((item) => (
         <div key={item.label} className="border-b border-border-subtle pb-3 last:border-0 last:pb-0">
-          <dt className="mb-1 font-mono text-label tracking-normal text-slate-500">
+          <dt className="mb-1 text-small text-slate-500">
             {item.label}
           </dt>
           <dd className="break-words text-small font-medium text-slate-300">

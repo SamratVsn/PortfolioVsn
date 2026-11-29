@@ -4,13 +4,10 @@ import SEO from "../Components/SEO";
 import { SITE } from "../Components/seoHead";
 import Footer from "../Components/Footer";
 import Hero from "../Components/Hero";
-import SectionHeading from "../Components/SectionHeading";
 import TestimonialsSection from "../Components/TestimonialsSection";
-import Reveal from "../Components/ui/Reveal";
 import Section from "../Components/ui/Section";
 import Container from "../Components/ui/Container";
 import Button from "../Components/ui/Button";
-import Eyebrow from "../Components/ui/Eyebrow";
 import ResponsiveImage from "../Components/ui/ResponsiveImage";
 import FeaturedProjects from "../Components/home/FeaturedProjects";
 import SkillsSection from "../Components/home/SkillsSection";
@@ -109,8 +106,8 @@ function Home() {
           className="scroll-mt-24"
         >
           <Container>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-              <Reveal className="min-w-0">
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+              <div className="min-w-0">
                 <div className="relative overflow-hidden rounded-2xl border border-border bg-surface">
                   <ResponsiveImage
                     image={image("hero-image")}
@@ -119,23 +116,16 @@ function Home() {
                     className="aspect-[4/5] w-full object-cover object-top"
                     loading="lazy"
                   />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-surface to-transparent"
-                  />
                 </div>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-border pt-3">
-                  <span className="font-mono text-label tracking-[0.08em] text-slate-500">
-                    Kathmandu, Nepal
-                  </span>
-                  <span className="font-mono text-label tracking-[0.08em] text-slate-500">
+                  <span className="text-small text-slate-500">Kathmandu, Nepal</span>
+                  <span className="text-small text-slate-500">
                     NCE · Computer Engineering
                   </span>
                 </div>
-              </Reveal>
+              </div>
 
-              <Reveal delay={80} className="min-w-0">
-                <Eyebrow className="mb-4">About</Eyebrow>
+              <div className="min-w-0">
                 <h2
                   id="about-heading"
                   className="max-w-xl text-balance font-display text-h2 font-semibold text-paper"
@@ -166,9 +156,7 @@ function Home() {
                       key={fact.label}
                       className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border py-3"
                     >
-                      <dt className="font-mono text-label tracking-[0.08em] text-slate-500">
-                        {fact.label}
-                      </dt>
+                      <dt className="text-small text-slate-500">{fact.label}</dt>
                       <dd className="text-small font-medium text-slate-300">
                         {fact.value}
                       </dd>
@@ -183,7 +171,7 @@ function Home() {
                   More about me
                   <ArrowUpRight size={13} aria-hidden="true" />
                 </Link>
-              </Reveal>
+              </div>
             </div>
           </Container>
         </Section>
@@ -209,7 +197,6 @@ function Home() {
           <Container>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
               <div>
-                <Eyebrow className="mb-4">Writing</Eyebrow>
                 <h2
                   id="writing-heading"
                   className="max-w-sm text-balance font-display text-h2 font-semibold text-paper"
@@ -240,14 +227,14 @@ function Home() {
                       rel="noopener noreferrer"
                       className="group -mx-3 flex items-start gap-4 rounded-lg border-b border-border px-3 py-5 transition-colors hover:bg-surface/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft sm:gap-8"
                     >
-                      <span className="w-16 shrink-0 pt-1 font-mono text-label tracking-[0.04em] text-slate-500 sm:w-20">
+                      <span className="w-24 shrink-0 pt-0.5 text-small text-slate-500">
                         {note.date}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block font-display text-h4 font-medium leading-snug text-paper transition-colors group-hover:text-accent-text">
                           {note.title}
                         </span>
-                        <span className="mt-1 block font-mono text-label tracking-[0.06em] text-slate-500">
+                        <span className="mt-1 block text-small text-slate-500">
                           {note.category}
                         </span>
                       </span>
@@ -273,60 +260,49 @@ function Home() {
           className="scroll-mt-24"
         >
           <Container>
-            <div className="relative overflow-hidden rounded-2xl border border-border bg-surface px-6 py-12 sm:px-10 sm:py-14 lg:px-14">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 60% 90% at 85% 0%, rgba(59,130,246,0.12) 0%, rgba(11,18,32,0) 70%)",
-                }}
-              />
-              <div className="relative grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
-                <div>
-                  <Eyebrow className="mb-4">Contact</Eyebrow>
-                  <h2
-                    id="contact-cta-heading"
-                    className="max-w-lg text-balance font-display text-h2 font-semibold text-paper"
-                  >
-                    Let&apos;s build something worth using.
-                  </h2>
-                  <p className="mt-4 max-w-lg text-pretty text-body text-slate-400">
-                    I&apos;m open to Android roles and collaborations. If you
-                    have an idea, a question, or a project that needs an Android
-                    developer, my inbox is open.
-                  </p>
-                  <a
-                    href={`mailto:${SITE.email}`}
-                    className="mt-6 inline-flex min-h-11 items-center gap-2 rounded font-mono text-small text-accent-text transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
-                  >
-                    <Mail size={15} aria-hidden="true" />
-                    {SITE.email}
-                  </a>
-                </div>
+            <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
+              <div>
+                <h2
+                  id="contact-cta-heading"
+                  className="max-w-lg text-balance font-display text-h2 font-semibold text-paper"
+                >
+                  Let&apos;s build something worth using.
+                </h2>
+                <p className="mt-4 max-w-lg text-pretty text-body text-slate-400">
+                  I&apos;m open to Android roles and collaborations. If you have
+                  an idea, a question, or a project that needs an Android
+                  developer, my inbox is open.
+                </p>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 rounded text-small font-medium text-accent-text transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                >
+                  <Mail size={15} aria-hidden="true" />
+                  {SITE.email}
+                </a>
+              </div>
 
-                <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
-                  <Button to="/contact" size="md">
-                    Get in touch
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </Button>
-                  <Button
-                    href="https://www.linkedin.com/in/samratvsn/"
-                    variant="secondary"
-                    size="md"
-                  >
-                    <FaLinkedin size={14} aria-hidden="true" />
-                    LinkedIn
-                  </Button>
-                  <Button
-                    href="https://github.com/SamratVsn"
-                    variant="secondary"
-                    size="md"
-                  >
-                    <FaGithub size={14} aria-hidden="true" />
-                    GitHub
-                  </Button>
-                </div>
+              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-start">
+                <Button to="/contact" size="md">
+                  Get in touch
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Button>
+                <Button
+                  href="https://www.linkedin.com/in/samratvsn/"
+                  variant="secondary"
+                  size="md"
+                >
+                  <FaLinkedin size={14} aria-hidden="true" />
+                  LinkedIn
+                </Button>
+                <Button
+                  href="https://github.com/SamratVsn"
+                  variant="secondary"
+                  size="md"
+                >
+                  <FaGithub size={14} aria-hidden="true" />
+                  GitHub
+                </Button>
               </div>
             </div>
           </Container>

@@ -98,7 +98,6 @@ const BlogVsn = () => {
           { label: 'Projects', to: '/projects' },
           { label: 'BlogVsn Platform' },
         ]}
-        eyebrow="Web Platform"
         title="BlogVsn Platform"
         summary="A React frontend for a Blogger-managed blog, with Google sign-in and a client-side contact form."
         actions={[
@@ -238,7 +237,6 @@ const BlogVsn = () => {
         </div>
 
         <CaseStudySection
-          eyebrow="Engineering decisions"
           title="A static site with deliberate limits"
         >
           <p className="text-body text-slate-400">
@@ -250,7 +248,6 @@ const BlogVsn = () => {
         </CaseStudySection>
 
         <CaseStudySection
-          eyebrow="Data model"
           title="External content and local identity"
         >
           <p className="text-body text-slate-400">

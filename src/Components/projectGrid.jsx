@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Github, ExternalLink, ArrowUpRight, FolderOpen, Sparkles, Download } from "lucide-react";
+import { Github, ExternalLink, ArrowUpRight, FolderOpen, Download } from "lucide-react";
 import PageHeader from "./PageHeader";
 import SectionHeading from "./SectionHeading";
 import CategoryFilter from "./CategoryFilter";
@@ -16,7 +16,7 @@ const CATEGORIES = ["All", "Android", "Web", "C", "Experiments"];
 
 function CategoryChip({ category }) {
   return (
-    <span className="rounded-md border border-border bg-canvas/85 px-2 py-0.5 font-mono text-label tracking-[0.04em] text-slate-300 backdrop-blur-sm">
+    <span className="rounded-md border border-border bg-canvas/90 px-2 py-0.5 text-label font-medium text-slate-300">
       {category}
     </span>
   );
@@ -24,8 +24,7 @@ function CategoryChip({ category }) {
 
 function NewBadge() {
   return (
-    <StatusPill tone="accent" className="bg-canvas/85 backdrop-blur-sm" dot={false}>
-      <Sparkles size={9} aria-hidden="true" />
+    <StatusPill tone="accent" className="bg-canvas/90">
       New
     </StatusPill>
   );
@@ -34,10 +33,8 @@ function NewBadge() {
 function TagsRow({ tags }) {
   return (
     <div className="flex flex-wrap gap-1.5">
-      {tags.map((tag, i) => (
-        <Tag key={tag} dot dotIndex={i}>
-          {tag}
-        </Tag>
+      {tags.map((tag) => (
+        <Tag key={tag}>{tag}</Tag>
       ))}
     </div>
   );
@@ -124,8 +121,8 @@ function FeaturedCard({ project, wide = false, priority = false }) {
     <article
       className={`group relative grid gap-5 border-t border-border pt-6 ${
         wide
-          ? "md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-start md:gap-8 lg:col-span-2"
-          : "sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] sm:items-start sm:gap-6"
+          ? "md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-center md:gap-8 lg:col-span-2"
+          : "sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] sm:items-stretch sm:gap-6"
       }`}
     >
       <Link
@@ -244,14 +241,9 @@ export default function ProjectGrid() {
   const shownCount = tiers.reduce((total, tier) => total + tier.projects.length, 0);
 
   return (
-    <Container className="pb-6">
+    <Container className="pb-6 pt-10 sm:pt-14">
       <PageHeader
-        eyebrow="Work"
-        title={
-          <>
-            Projects<span className="text-accent">.</span>
-          </>
-        }
+        title="Projects."
         description="Shipped Android applications first, then the coursework and experiments that built the engineering behind them."
       />
 
@@ -291,14 +283,11 @@ export default function ProjectGrid() {
         return (
           <section
             key={tier.id}
-            className={`${tierIndex < tiers.length - 1 ? "mb-16 sm:mb-20" : ""} ${
-              tierIndex === 0 ? "" : "defer-paint"
-            }`}
+            className={tierIndex < tiers.length - 1 ? "mb-16 sm:mb-20" : ""}
             aria-labelledby={`tier-${tier.id}`}
           >
             <SectionHeading
               id={`tier-${tier.id}`}
-              eyebrow={tier.eyebrow}
               title={tier.title}
               subtitle={tier.subtitle}
             />

@@ -64,7 +64,7 @@ export default function Header() {
               <span className="font-display text-small font-semibold tracking-tight text-paper">
                 Samrat Parajuli
               </span>
-              <span className="hidden text-label font-medium uppercase tracking-[0.16em] text-slate-500 sm:block">
+              <span className="hidden text-label font-medium text-slate-500 sm:block">
                 {IDENTITY_SHORT}
               </span>
             </span>
@@ -159,9 +159,6 @@ export default function Header() {
                       }`}
                     >
                       {link.name}
-                      {active && (
-                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-                      )}
                     </Link>
                   </li>
                 );

@@ -173,7 +173,6 @@ function Tasks() {
           { label: 'Projects', to: '/projects' },
           { label: 'Tasks' },
         ]}
-        eyebrow="Android App"
         title="Tasks"
         badge="v2.1.0"
         summary="A local-first task manager with Pomodoro focus sessions, categories, reminders, and dynamic theming."
@@ -224,7 +223,7 @@ function Tasks() {
           </>
         }
       >
-        <div className="overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="mx-auto w-full max-w-[320px] overflow-hidden rounded-xl border border-border bg-surface">
           <button
             type="button"
             onClick={() =>
@@ -400,7 +399,6 @@ function Tasks() {
         </div>
 
         <CaseStudySection
-          eyebrow="Engineering decisions"
           title="Local-first choices that keep tasks safe"
         >
           <p className="text-body text-slate-400">
@@ -412,7 +410,6 @@ function Tasks() {
         </CaseStudySection>
 
         <CaseStudySection
-          eyebrow="Data model"
           title="Tasks, categories, and local state"
         >
           <p className="text-body text-slate-400">

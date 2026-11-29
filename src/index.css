@@ -266,24 +266,6 @@
     text-wrap: pretty;
   }
 
-  /* Faint engineering grid used behind the hero workbench. Two hairline
-     directions only — no glow, no colour wash. */
-  .blueprint-grid {
-    background-image:
-      linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
-    background-size: 3.5rem 3.5rem;
-    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 65% 40%, #000 20%, transparent 78%);
-    mask-image: radial-gradient(ellipse 80% 70% at 65% 40%, #000 20%, transparent 78%);
-  }
-
-  /* Portrait sits on the baseline; the last few percent fade into the page
-     colour so the crop never reads as a hard cut. */
-  .portrait-fade {
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, rgba(0, 0, 0, 0.35) 97%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 88%, rgba(0, 0, 0, 0.35) 97%, transparent 100%);
-  }
-
   .device-bezel {
     background-image: linear-gradient(160deg, #1b2740 0%, #070c16 55%, #101a2c 100%);
   }
@@ -319,26 +301,6 @@
   .defer-paint {
     content-visibility: auto;
     contain-intrinsic-size: auto 900px;
-  }
-
-  /* Scroll reveal used by <Reveal> (src/Components/ui/Reveal.jsx). The hidden
-     state is only added after mount for elements below the fold, so prerendered
-     HTML and no-JS readers always see the content. The global
-     prefers-reduced-motion rule collapses the transition to ~0s. */
-  .reveal {
-    transition-property: opacity, transform;
-    transition-duration: 0.4s;
-    transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-
-  .reveal-hidden {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  .reveal-shown {
-    opacity: 1;
-    transform: none;
   }
 
   /* A single hairline that fades at both ends — used to separate the hero

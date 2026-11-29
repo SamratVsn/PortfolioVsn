@@ -18,7 +18,6 @@ import {
   Download,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   User,
   Video,
   WifiOff,
@@ -345,7 +344,7 @@ export default function Avalokan() {
         />
         <Container className="relative py-12 sm:py-16">
           <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex flex-wrap items-center gap-1.5 font-mono text-label uppercase tracking-[0.12em] text-slate-500">
+            <ol className="flex flex-wrap items-center gap-1.5 text-small text-slate-500">
               <li><Link to="/" className="rounded transition-colors hover:text-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft">Home</Link></li>
               <li aria-hidden="true" className="text-slate-700">/</li>
               <li><Link to="/projects" className="rounded transition-colors hover:text-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft">Projects</Link></li>
@@ -358,13 +357,11 @@ export default function Avalokan() {
             {/* Copy */}
             <div className="lg:col-span-7">
               <div className="mb-5 flex flex-wrap items-center gap-2.5">
-                <StatusPill tone="accent">
-                  <Sparkles size={11} aria-hidden="true" /> New project
-                </StatusPill>
+                <StatusPill tone="accent">New project</StatusPill>
                 <StatusPill tone="neutral">Android · v1.0.0 Released</StatusPill>
               </div>
 
-              <Eyebrow wide dot={false} rule={false} className="mb-3">
+              <Eyebrow className="mb-3">
                 अवलोकन · to observe
               </Eyebrow>
 
@@ -408,7 +405,7 @@ export default function Avalokan() {
                   <Github size={15} aria-hidden="true" /> Source
                 </a>
               </div>
-              <p className="mt-3 font-mono text-label tracking-normal text-slate-400">
+              <p className="mt-3 text-small text-slate-400">
                 v1.0.0 · 20 MB APK · Android 7.0+ · 22s launch film inside
               </p>
             </div>
@@ -425,7 +422,7 @@ export default function Avalokan() {
                     loading="eager"
                   />
                 </div>
-                <p className="mt-4 text-center font-mono text-label uppercase tracking-[0.28em] text-slate-400">
+                <p className="mt-4 text-center text-small text-slate-400">
                   Nepal Heritage Explorer
                 </p>
               </div>
@@ -456,9 +453,7 @@ export default function Avalokan() {
             {/* Launch film */}
             <section id="film" ref={filmRef} className="scroll-mt-24 space-y-4">
               <div className="flex items-end justify-between gap-4">
-                <Eyebrow as="h2" tone="accent" dot={false} rule={false}>
-                  Launch film
-                </Eyebrow>
+                <h2 className="text-h3 font-semibold text-paper">Launch film</h2>
                 <a
                   href={FILM_URL}
                   target="_blank"
@@ -485,7 +480,7 @@ export default function Avalokan() {
                 </video>
               </div>
 
-              <p className="text-label leading-relaxed tracking-normal text-slate-400">
+              <p className="mx-auto max-w-[420px] text-small leading-relaxed text-slate-500">
                 Cut from real captures of the app running on a 1080×2400 emulator — no mockups, no
                 invented screens. Assembled with{' '}
                 <a
@@ -668,7 +663,7 @@ export default function Avalokan() {
 
                     <div className="space-y-3">
                       <h3 className="flex items-center gap-2 text-h4 font-semibold text-paper">
-                        <Sparkles size={16} aria-hidden="true" style={{ color: TERRA }} /> Next up
+                        Next up
                       </h3>
                       <ul className="space-y-2.5">
                         {ROADMAP_NEXT.map((item) => (
@@ -685,7 +680,6 @@ export default function Avalokan() {
             </div>
 
             <CaseStudySection
-              eyebrow="Engineering decisions"
               title="Decisions behind the cache"
             >
               <p className="text-body text-slate-400">
@@ -698,7 +692,6 @@ export default function Avalokan() {
             </CaseStudySection>
 
             <CaseStudySection
-              eyebrow="Data model"
               title="The entities behind the app"
             >
               <p className="text-body text-slate-400">
@@ -723,9 +716,7 @@ export default function Avalokan() {
 
             {/* Design system */}
             <section className="space-y-5">
-              <Eyebrow as="h2" tone="accent" dot={false} rule={false}>
-                Design system
-              </Eyebrow>
+              <h2 className="text-h3 font-semibold text-paper">Design system</h2>
               <div className="flex flex-wrap gap-2">
                 {PALETTE.map((color) => (
                   <div key={color.hex} className="flex items-center gap-2.5 rounded-lg border border-border bg-surface/40 px-3 py-2">
@@ -743,7 +734,7 @@ export default function Avalokan() {
                 ].map((item) => (
                   <Card key={item.k} variant="subtle" padding="md">
                     <item.icon size={16} aria-hidden="true" style={{ color: SAGE }} className="mb-2" />
-                    <p className="mb-1 font-mono text-label uppercase text-slate-400">{item.k}</p>
+                    <p className="mb-1 text-small font-medium text-slate-400">{item.k}</p>
                     <p className="text-small text-slate-300">{item.v}</p>
                   </Card>
                 ))}
@@ -823,12 +814,7 @@ export default function Avalokan() {
         {/* ═══ Related ═══ */}
         <section className="mt-16 border-t border-border pt-10">
           <div className="mb-6 flex items-end justify-between gap-4">
-            <div>
-              <Eyebrow wide dot={false} rule={false} className="mb-2">
-                Keep exploring
-              </Eyebrow>
-              <h2 className="text-h3 font-semibold tracking-tight text-paper">Related projects</h2>
-            </div>
+            <h2 className="text-h3 font-semibold tracking-tight text-paper">Related projects</h2>
             <Link
               to="/projects"
               className="hidden items-center gap-1 text-small font-medium transition-colors hover:gap-2 sm:inline-flex"
@@ -847,7 +833,7 @@ export default function Avalokan() {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="mb-1.5 font-mono text-label uppercase tracking-widest text-slate-400">
+                    <p className="mb-1.5 text-small text-slate-400">
                       {item.tag}
                     </p>
                     <h3 className="mb-1.5 font-semibold text-paper transition-colors group-hover:text-accent-soft">

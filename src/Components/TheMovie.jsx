@@ -146,7 +146,6 @@ function TheMovie() {
           { label: 'Projects', to: '/projects' },
           { label: 'The Movie App' },
         ]}
-        eyebrow="Android App"
         title="The Movie App"
         summary="A Jetpack Compose client for the TMDB API: browse, debounced search, favorites, Firebase auth, and offline caching."
         actions={[{ href: REPO_URL, label: 'View Code', icon: Github, primary: true }]}
@@ -191,7 +190,7 @@ function TheMovie() {
           </>
         }
       >
-        <div className="overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-xl border border-border bg-surface">
           <button
             type="button"
             onClick={() =>
@@ -394,7 +393,6 @@ function TheMovie() {
         </div>
 
         <CaseStudySection
-          eyebrow="Engineering decisions"
           title="Caching, identity, and where state lives"
         >
           <p className="text-body text-slate-400">
@@ -406,7 +404,6 @@ function TheMovie() {
         </CaseStudySection>
 
         <CaseStudySection
-          eyebrow="Data model"
           title="TMDB responses and local profile state"
         >
           <p className="text-body text-slate-400">

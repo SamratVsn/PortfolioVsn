@@ -3,8 +3,6 @@ import PageLayout from "../Components/PageLayout";
 import Container from "../Components/ui/Container";
 import Section from "../Components/ui/Section";
 import Button from "../Components/ui/Button";
-import Eyebrow from "../Components/ui/Eyebrow";
-import Reveal from "../Components/ui/Reveal";
 import ResponsiveImage from "../Components/ui/ResponsiveImage";
 import SkillGroups from "../Components/SkillGroups";
 import { image } from "../content/images";
@@ -121,11 +119,10 @@ export default function About() {
       <Container className="pt-10 sm:pt-14">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
           <div className="min-w-0">
-            <Eyebrow>About</Eyebrow>
-            <h1 className="mt-4 max-w-2xl text-balance font-display text-h1 font-semibold text-paper">
+            <h1 className="max-w-2xl text-balance font-display text-h1 font-semibold text-paper">
               I build Android apps, then study what makes them work.
             </h1>
-            <p className="mt-4 font-mono text-small tracking-[0.04em] text-accent-text">
+            <p className="mt-4 text-small text-slate-500">
               Android Developer · Computer Engineering Student, NCE Nepal
             </p>
 
@@ -158,8 +155,8 @@ export default function About() {
             <dl className="mt-9 grid grid-cols-1 gap-x-8 gap-y-5 border-t border-border pt-6 sm:grid-cols-2">
               {facts.map(({ label, value, icon: Icon }) => (
                 <div key={label}>
-                  <dt className="flex items-center gap-1.5 font-mono text-label tracking-[0.08em] text-slate-500">
-                    <Icon size={11} className="text-accent" aria-hidden="true" />
+                  <dt className="flex items-center gap-1.5 text-small text-slate-500">
+                    <Icon size={12} className="text-slate-500" aria-hidden="true" />
                     {label}
                   </dt>
                   <dd className="mt-1 text-small font-medium text-slate-300">
@@ -170,12 +167,8 @@ export default function About() {
             </dl>
           </div>
 
-          <Reveal className="min-w-0">
+          <div className="min-w-0">
             <div className="relative mx-auto w-full max-w-sm">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-3 rounded-2xl border border-border"
-              />
               <ResponsiveImage
                 image={image("hero-image")}
                 alt="Portrait of Samrat Parajuli, Android developer and Computer Engineering student"
@@ -184,10 +177,10 @@ export default function About() {
                 loading="eager"
               />
             </div>
-            <p className="mt-5 text-center font-mono text-label tracking-[0.08em] text-slate-500">
+            <p className="mt-4 text-center text-small text-slate-500">
               Kathmandu, Nepal · building with Kotlin & Compose
             </p>
-          </Reveal>
+          </div>
         </div>
       </Container>
 
@@ -196,7 +189,6 @@ export default function About() {
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
             <div>
-              <Eyebrow className="mb-4">Journey</Eyebrow>
               <h2
                 id="journey-heading"
                 className="max-w-xs text-balance font-display text-h2 font-semibold text-paper"
@@ -214,15 +206,9 @@ export default function About() {
                   key={step.period}
                   className="grid gap-2 border-b border-border py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
                 >
-                  <div className="flex items-start gap-2 pt-0.5">
+                  <div className="pt-0.5">
                     <span
-                      aria-hidden="true"
-                      className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
-                        step.active ? "bg-accent" : "bg-slate-600"
-                      }`}
-                    />
-                    <span
-                      className={`font-mono text-label tracking-[0.04em] ${
+                      className={`text-small font-medium ${
                         step.active ? "text-accent-text" : "text-slate-500"
                       }`}
                     >
@@ -249,7 +235,6 @@ export default function About() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <Eyebrow className="mb-4">Principles</Eyebrow>
               <h2
                 id="principles-heading"
                 className="max-w-lg text-balance font-display text-h2 font-semibold text-paper"
@@ -264,15 +249,12 @@ export default function About() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6">
-            {principles.map((step, index) => (
+            {principles.map((step) => (
               <div
                 key={step.title}
                 className="border-t border-border pt-5"
               >
-                <span className="font-mono text-label tracking-[0.08em] text-accent-text">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 font-display text-h4 font-semibold text-paper">
+                <h3 className="font-display text-h4 font-semibold text-paper">
                   {step.title}
                 </h3>
                 <p className="mt-2 max-w-xs text-small leading-relaxed text-slate-400">
@@ -289,7 +271,6 @@ export default function About() {
         <Container>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6 sm:mb-12">
             <div>
-              <Eyebrow className="mb-4">Toolkit</Eyebrow>
               <h2
                 id="toolkit-heading"
                 className="max-w-lg text-balance font-display text-h2 font-semibold text-paper"
@@ -310,7 +291,6 @@ export default function About() {
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
             <div>
-              <Eyebrow className="mb-4">Outside</Eyebrow>
               <h2
                 id="beyond-heading"
                 className="max-w-xs text-balance font-display text-h2 font-semibold text-paper"
@@ -332,7 +312,7 @@ export default function About() {
                     className="border-t border-border py-5"
                   >
                     <div className="flex items-center gap-2">
-                      <Icon size={14} className="text-accent" aria-hidden="true" />
+                      <Icon size={14} className="text-slate-500" aria-hidden="true" />
                       <h3 className="font-display text-h4 font-semibold text-paper">
                         {item.title}
                       </h3>

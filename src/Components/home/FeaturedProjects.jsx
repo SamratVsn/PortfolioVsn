@@ -7,7 +7,6 @@ import SectionHeading from "../SectionHeading";
 import StatusPill from "../ui/StatusPill";
 import Tag from "../ui/Tag";
 import ResponsiveImage from "../ui/ResponsiveImage";
-import Reveal from "../ui/Reveal";
 import { image } from "../../content/images";
 import { PROJECTS } from "../../data/projects";
 
@@ -124,12 +123,10 @@ function AvalokanFeature() {
       <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
         <div className="min-w-0 p-6 sm:p-8 lg:p-10">
           <div className="flex flex-wrap items-center gap-3">
-            <StatusPill tone="accent" dot>
+            <StatusPill tone="accent">
               {avalokan.status.replace(" - ", " · ")}
             </StatusPill>
-            <span className="font-mono text-label font-medium tracking-[0.08em] text-slate-500">
-              Flagship
-            </span>
+            <span className="text-small text-slate-500">Flagship</span>
           </div>
 
           <h3 className="mt-5 font-display text-h2 font-semibold text-paper">
@@ -147,7 +144,7 @@ function AvalokanFeature() {
             {avalokan.thesis}
           </p>
 
-          <h4 className="mt-7 font-mono text-label font-medium tracking-[0.08em] text-slate-500">
+          <h4 className="mt-7 text-small font-medium text-slate-500">
             What I built
           </h4>
           <div className="mt-3">
@@ -198,11 +195,11 @@ function AvalokanFeature() {
 
 /* ── Secondary work ───────────────────────────────────────────────────────── */
 
-function SecondaryProject({ entry, index }) {
+function SecondaryProject({ entry }) {
   const { project } = entry;
 
   return (
-    <Reveal as="article" delay={index * 60} className="group min-w-0">
+    <article className="group min-w-0">
       <Link
         to={project.path}
         className="block overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
@@ -225,9 +222,7 @@ function SecondaryProject({ entry, index }) {
 
       <div className="mt-5">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-label font-medium tracking-[0.08em] text-slate-500">
-            {entry.kicker}
-          </span>
+          <span className="text-small text-slate-500">{entry.kicker}</span>
           <StatusPill tone="neutral">{project.status.replace(" - ", " · ")}</StatusPill>
         </div>
 
@@ -259,7 +254,7 @@ function SecondaryProject({ entry, index }) {
           ))}
         </div>
       </div>
-    </Reveal>
+    </article>
   );
 }
 
@@ -275,32 +270,23 @@ export default function FeaturedProjects() {
       className="scroll-mt-24"
     >
       <Container>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading
-            id="work-heading"
-            eyebrow="Featured work"
-            title="Three Android apps, built end to end."
-            subtitle="A heritage explorer, a task manager, and a movie discovery app. Each one links to the code and, where it exists, a release you can install."
-          />
-          <Link
-            to="/projects"
-            className="mb-10 hidden shrink-0 items-center gap-1 rounded text-small font-medium text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft sm:inline-flex"
-          >
-            All projects <ArrowUpRight size={13} aria-hidden="true" />
-          </Link>
-        </div>
+        <SectionHeading
+          id="work-heading"
+          title="Three Android apps, built end to end."
+          subtitle="A heritage explorer, a task manager, and a movie discovery app. Each one links to the code and, where it exists, a release you can install."
+        />
 
         <AvalokanFeature />
 
         <div className="mt-14 grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-8">
-          {SECONDARY.map((entry, index) => (
-            <SecondaryProject key={entry.project.id} entry={entry} index={index} />
+          {SECONDARY.map((entry) => (
+            <SecondaryProject key={entry.project.id} entry={entry} />
           ))}
         </div>
 
         <Link
           to="/projects"
-          className="mt-10 inline-flex min-h-11 items-center gap-1 rounded text-small font-medium text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft sm:hidden"
+          className="mt-10 inline-flex min-h-11 items-center gap-1 rounded text-small font-medium text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
         >
           All projects <ArrowUpRight size={13} aria-hidden="true" />
         </Link>

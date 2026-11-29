@@ -151,13 +151,11 @@ export default function Privacy() {
           {/* Page introduction — not a landmark header; the site Header above
               is the only banner. */}
           <PageHeader
-            eyebrow="Legal · Privacy"
             title="Privacy Policy"
             description="What this website processes when you visit it, and how that information is handled."
           />
 
-          <p className="-mt-6 mb-12 flex items-center gap-2 font-mono text-label tracking-normal text-slate-400">
-            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-emerald-400/70" />
+          <p className="-mt-6 mb-12 text-small text-slate-500">
             Last updated: October 2026
           </p>
 
@@ -165,11 +163,7 @@ export default function Privacy() {
           <div className="space-y-10">
             {sections.map((s) => (
               <section key={s.id} aria-labelledby={s.id} className="scroll-mt-28">
-                <h2
-                  id={s.id}
-                  className="mb-3 flex items-center gap-3 text-h3 font-semibold text-paper"
-                >
-                  <span aria-hidden="true" className="h-px w-5 shrink-0 bg-accent/40" />
+                <h2 id={s.id} className="mb-3 text-h3 font-semibold text-paper">
                   {s.title}
                 </h2>
                 <div className="space-y-3 text-body text-slate-400">

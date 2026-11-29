@@ -52,13 +52,13 @@ export default function Footer() {
               College of Engineering, Nepal. Building with Kotlin and Jetpack
               Compose, and sharing what I learn along the way.
             </p>
-            <p className="mt-4 font-mono text-label uppercase tracking-[0.14em] text-slate-500">
-              Build · Understand · Share
+            <p className="mt-4 text-small text-slate-500">
+              Build, understand, share.
             </p>
           </div>
 
           <nav aria-label="Footer navigation">
-            <h2 className="mb-4 font-mono text-label uppercase tracking-[0.16em] text-slate-500">
+            <h2 className="mb-4 text-small font-medium text-slate-500">
               Site
             </h2>
             <ul className="space-y-2.5">
@@ -66,7 +66,7 @@ export default function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="rounded text-small text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                    className="inline-flex min-h-6 items-center rounded text-small text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
                   >
                     {link.label}
                   </Link>
@@ -76,7 +76,7 @@ export default function Footer() {
           </nav>
 
           <nav aria-label="Elsewhere">
-            <h2 className="mb-4 font-mono text-label uppercase tracking-[0.16em] text-slate-500">
+            <h2 className="mb-4 text-small font-medium text-slate-500">
               Elsewhere
             </h2>
             <ul className="space-y-2.5">
@@ -86,7 +86,7 @@ export default function Footer() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded text-small text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                    className="inline-flex min-h-6 items-center gap-1.5 rounded text-small text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
                   >
                     {link.icon && <link.icon size={12} aria-hidden="true" />}
                     {link.label}
@@ -117,7 +117,7 @@ export default function Footer() {
           </p>
 
           <div className="flex items-center gap-3">
-            <span className="font-mono text-label uppercase tracking-[0.12em] text-slate-500">
+            <span className="text-small text-slate-500">
               Accent
             </span>
             <ThemeSwitcher />

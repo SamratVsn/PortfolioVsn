@@ -1,5 +1,4 @@
 import { cn } from "../ui/cn";
-import Eyebrow from "../ui/Eyebrow";
 import StatusPill from "../ui/StatusPill";
 import Button from "../ui/Button";
 
@@ -24,7 +23,7 @@ function MetaRow({ meta }) {
     <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-border-subtle pt-4">
       {meta.map((item) => (
         <div key={item.label}>
-          <dt className="font-mono text-label uppercase tracking-[0.12em] text-slate-500">
+          <dt className="text-small text-slate-500">
             {item.label}
           </dt>
           <dd className="mt-0.5 text-small font-medium text-slate-300">{item.value}</dd>
@@ -38,7 +37,6 @@ function MetaRow({ meta }) {
 // primary links, and can host a project visual plus a sourced stat row without
 // giving any case study a second page header.
 export default function CaseStudyHeader({
-  eyebrow,
   title,
   badge,
   summary,
@@ -56,12 +54,6 @@ export default function CaseStudyHeader({
         )}
       >
         <div className="min-w-0">
-          {eyebrow && (
-            <Eyebrow wide className="mb-4">
-              {eyebrow}
-            </Eyebrow>
-          )}
-
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0">
               <h1 className="flex flex-wrap items-center gap-3 text-h1 font-bold text-paper">

@@ -84,7 +84,6 @@ const SMS = () => {
           { label: 'Projects', to: '/projects' },
           { label: 'Student Management System' },
         ]}
-        eyebrow="System Software"
         title="Student Management System"
         summary="A console CRUD database in C: binary file storage, struct serialization, and direct byte-offset navigation."
         actions={[{ href: REPO_URL, label: 'View Code', icon: Github, primary: true }]}

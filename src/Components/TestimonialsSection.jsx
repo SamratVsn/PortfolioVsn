@@ -1,4 +1,3 @@
-import Reveal from "./ui/Reveal";
 import { FaLinkedin } from "react-icons/fa6";
 import SectionHeading from "./SectionHeading";
 import Section from "./ui/Section";
@@ -14,15 +13,11 @@ function getInitials(name = "") {
     .toUpperCase();
 }
 
-function Testimonial({ testimonial, index }) {
+function Testimonial({ testimonial }) {
   const { quote, name, role, linkedinUrl, avatar } = testimonial;
 
   return (
-    <Reveal
-      as="figure"
-      delay={index * 60}
-      className="flex min-w-0 flex-col border-t border-border pt-6"
-    >
+    <figure className="flex min-w-0 flex-col border-t border-border pt-6">
       <blockquote className="flex-1">
         <p className="text-pretty text-body leading-relaxed text-slate-300">
           &ldquo;{quote}&rdquo;
@@ -31,7 +26,7 @@ function Testimonial({ testimonial, index }) {
 
       <figcaption className="mt-6 flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border-strong bg-elevated font-mono text-label font-medium text-accent-text">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border-strong bg-elevated text-label font-medium text-slate-300">
             {avatar ? (
               <img
                 src={avatar}
@@ -64,7 +59,7 @@ function Testimonial({ testimonial, index }) {
           </a>
         )}
       </figcaption>
-    </Reveal>
+    </figure>
   );
 }
 
@@ -80,17 +75,15 @@ export default function TestimonialsSection({ testimonials }) {
       <Container>
         <SectionHeading
           id="perspectives-heading"
-          eyebrow="Perspectives"
           title="What others say."
           subtitle="From people I've worked or learned alongside."
         />
 
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
-          {testimonials.map((testimonial, index) => (
+          {testimonials.map((testimonial) => (
             <Testimonial
               key={testimonial.name}
               testimonial={testimonial}
-              index={index}
             />
           ))}
         </div>

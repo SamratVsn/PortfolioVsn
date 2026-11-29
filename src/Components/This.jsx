@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { Code2, Palette, Zap, Layout, ArrowUpRight } from 'lucide-react'
 import SEO from './SEO'
 import CaseStudyLayout from './case-study/CaseStudyLayout'
@@ -63,7 +63,6 @@ export default function This() {
           { label: 'Projects', to: '/projects' },
           { label: 'This Portfolio' },
         ]}
-        eyebrow="Portfolio Engine v2"
         title="Modern portfolio architecture with zero friction."
         summary="A fast, responsive, and beautifully designed portfolio website that showcases projects and work. Built to demonstrate modern React patterns and optimal performance."
         actions={[
@@ -80,7 +79,7 @@ export default function This() {
         {activeTab === 'about' && (
           <div className="space-y-10">
             <CaseStudySection title="Design Philosophy">
-              <p className="text-body text-slate-400">
+              <p className="max-w-2xl text-pretty text-body text-slate-400">
                 The core goal was to build a low-friction portfolio experience. By using React State management,
                 I eliminated unnecessary page refreshes, creating a fluid single-page application feel.
                 The design uses a custom slate palette to ensure code snippets and technical content remain
@@ -97,7 +96,7 @@ export default function This() {
                   { num: '04', text: 'Smooth Transitions & Animations' },
                 ].map((item) => (
                   <div key={item.num} className="flex items-start gap-4">
-                    <span className="font-mono text-small font-semibold text-accent-text">{item.num}</span>
+                    <span className="text-small font-semibold tabular-nums text-slate-500">{item.num}</span>
                     <p className="pt-0.5 text-small text-slate-400">{item.text}</p>
                   </div>
                 ))}
@@ -111,7 +110,7 @@ export default function This() {
             {TECH_STACK.map((tech) => (
               <Card key={tech.name} interactive>
                 <div className="flex items-start gap-4">
-                  <div className="rounded-lg bg-elevated p-2 text-accent-text">
+                  <div className="rounded-lg bg-elevated p-2 text-slate-400">
                     <tech.icon size={24} aria-hidden="true" />
                   </div>
                   <div>
@@ -133,7 +132,7 @@ export default function This() {
               { title: 'Dark-Optimized', detail: 'Custom slate palette designed for reduced eye strain during extended reading sessions.' },
             ].map((feat, i) => (
               <Card key={feat.title} interactive>
-                <p className="mb-3 font-mono text-label font-semibold uppercase tracking-widest text-accent-text">
+                <p className="mb-3 text-small font-medium text-slate-500">
                   Feature {String(i + 1).padStart(2, '0')}
                 </p>
                 <h3 className="mb-2 text-h4 font-semibold text-paper">{feat.title}</h3>

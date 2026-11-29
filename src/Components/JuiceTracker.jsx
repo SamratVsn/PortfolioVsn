@@ -107,7 +107,6 @@ function JuiceTracker() {
           { label: 'Projects', to: '/projects' },
           { label: 'Juice Tracker' },
         ]}
-        eyebrow="Android App"
         title="Juice Tracker"
         summary="A small Kotlin app for logging juice combinations — and a deliberate exercise in Compose/View interoperability with Room and StateFlow."
         actions={[{ href: REPO_URL, label: 'View Code', icon: Github, primary: true }]}
@@ -119,7 +118,6 @@ function JuiceTracker() {
               sizes="(min-width: 1024px) 900px, 100vw"
               className="h-64 w-full object-cover sm:h-80"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-canvas via-transparent to-transparent" />
           </div>
         }
         aside={

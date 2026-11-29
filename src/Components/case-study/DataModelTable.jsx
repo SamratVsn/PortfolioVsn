@@ -19,25 +19,25 @@ export default function DataModelTable({ entities, caption, className }) {
           <tr>
             <th
               scope="col"
-              className="px-4 py-3 font-mono text-label font-semibold uppercase tracking-[0.12em] text-slate-400"
+              className="px-4 py-3 text-small font-medium text-slate-400"
             >
               Entity
             </th>
             <th
               scope="col"
-              className="px-4 py-3 font-mono text-label font-semibold uppercase tracking-[0.12em] text-slate-400"
+              className="px-4 py-3 text-small font-medium text-slate-400"
             >
               Important fields
             </th>
             <th
               scope="col"
-              className="px-4 py-3 font-mono text-label font-semibold uppercase tracking-[0.12em] text-slate-400"
+              className="px-4 py-3 text-small font-medium text-slate-400"
             >
               Responsibility
             </th>
             <th
               scope="col"
-              className="px-4 py-3 font-mono text-label font-semibold uppercase tracking-[0.12em] text-slate-400"
+              className="px-4 py-3 text-small font-medium text-slate-400"
             >
               Note
             </th>
@@ -63,19 +63,19 @@ export default function DataModelTable({ entities, caption, className }) {
                 )}
               </th>
               <td className="px-4 py-4 align-top text-small leading-relaxed text-slate-400 max-md:block max-md:px-0 max-md:py-1.5">
-                <span className="mb-1 block font-mono text-label uppercase tracking-[0.12em] text-slate-500 md:hidden">
+                <span className="mb-1 block text-small text-slate-500 md:hidden">
                   Fields
                 </span>
                 {entity.fields}
               </td>
               <td className="px-4 py-4 align-top text-small leading-relaxed text-slate-400 max-md:block max-md:px-0 max-md:py-1.5">
-                <span className="mb-1 block font-mono text-label uppercase tracking-[0.12em] text-slate-500 md:hidden">
+                <span className="mb-1 block text-small text-slate-500 md:hidden">
                   Responsibility
                 </span>
                 {entity.responsibility}
               </td>
               <td className="px-4 py-4 align-top text-small leading-relaxed text-slate-500 max-md:block max-md:px-0 max-md:pb-0 max-md:pt-1.5">
-                <span className="mb-1 block font-mono text-label uppercase tracking-[0.12em] text-slate-500 md:hidden">
+                <span className="mb-1 block text-small text-slate-500 md:hidden">
                   Note
                 </span>
                 {entity.note}

@@ -3,7 +3,6 @@ import { m as motion } from "framer-motion";
 import SEO from "../Components/SEO";
 import BackgroundFX from "../Components/BackgroundFX";
 import MotionProvider from "../Components/MotionProvider";
-import Eyebrow from "../Components/ui/Eyebrow";
 import Button from "../Components/ui/Button";
 
 const NotFound = () => {
@@ -24,9 +23,6 @@ const NotFound = () => {
           transition={{ duration: 0.5 }}
           className="relative max-w-lg text-center"
         >
-          <Eyebrow className="mb-5 justify-center">
-            <span className="text-accent">Error</span> · Page not found
-          </Eyebrow>
           <h1 className="mb-4 text-display font-bold text-paper">
             404<span className="text-accent">.</span>
           </h1>

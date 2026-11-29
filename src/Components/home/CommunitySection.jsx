@@ -1,6 +1,5 @@
 import Section from "../ui/Section";
 import Container from "../ui/Container";
-import Eyebrow from "../ui/Eyebrow";
 
 const ROWS = [
   {
@@ -37,7 +36,6 @@ export default function CommunitySection() {
       <Container>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <Eyebrow className="mb-4">Beyond coding</Eyebrow>
             <h2
               id="community-heading"
               className="max-w-sm text-balance font-display text-h2 font-semibold text-paper"
@@ -56,7 +54,7 @@ export default function CommunitySection() {
                 key={row.title}
                 className="grid gap-2 border-b border-border py-5 sm:grid-cols-[7rem_1fr] sm:gap-6"
               >
-                <dt className="font-mono text-label font-medium tracking-[0.08em] text-slate-500 sm:pt-1">
+                <dt className="text-small font-medium text-slate-500 sm:pt-0.5">
                   {row.label}
                 </dt>
                 <dd>

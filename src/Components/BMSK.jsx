@@ -81,7 +81,6 @@ function BMSK() {
           { label: 'Projects', to: '/projects' },
           { label: 'Bank Management System' },
         ]}
-        eyebrow="Backend System"
         title="Bank Management System"
         summary="An object-oriented Kotlin banking simulation: account encapsulation, transaction rules, and validation at the CLI boundary."
         actions={[{ href: REPO_URL, label: 'View Code', icon: Github, primary: true }]}

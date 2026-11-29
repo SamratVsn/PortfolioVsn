@@ -7,7 +7,6 @@ import SEO from '../Components/SEO';
 import BackgroundFX from '../Components/BackgroundFX';
 import PageHeader from '../Components/PageHeader';
 import Container from '../Components/ui/Container';
-import Eyebrow from '../Components/ui/Eyebrow';
 import { SITE } from '../content/site';
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
@@ -44,8 +43,7 @@ const CONTACT_CHANNELS = [
 const FORM_FIELD_CLASS =
   'w-full rounded-lg border border-border-control bg-canvas px-3.5 py-2.5 text-body text-paper placeholder:text-slate-500 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent/25';
 
-const LABEL_CLASS =
-  'mb-2 block font-mono text-label font-medium tracking-[0.06em] text-slate-400';
+const LABEL_CLASS = 'mb-2 block text-small font-medium text-slate-400';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -173,7 +171,6 @@ const Contact = () => {
       <main id="main-content" className="relative pb-20 pt-10 sm:pt-14">
         <Container>
           <PageHeader
-            eyebrow="Contact"
             title="Let's work together."
             description="Have a project, an Android role, or an idea worth building? Send a note below. I read everything and reply when I can."
           />
@@ -182,8 +179,6 @@ const Contact = () => {
 
             {/* LEFT — Direct channels */}
             <div className="min-w-0">
-              <Eyebrow className="mb-5" rule={false}>Direct</Eyebrow>
-
               <ul className="border-t border-border">
                 {CONTACT_CHANNELS.map((channel) => (
                   <li key={channel.label} className="border-b border-border">
@@ -198,7 +193,7 @@ const Contact = () => {
                         <channel.icon size={15} aria-hidden="true" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block font-mono text-label tracking-[0.06em] text-slate-500">
+                        <span className="block text-small text-slate-500">
                           {channel.label}
                         </span>
                         <span className="mt-0.5 block truncate text-small font-medium text-paper transition-colors group-hover:text-accent-text">
@@ -225,22 +220,11 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="mt-8 rounded-xl border border-border bg-surface/60 p-5">
-                <p className="font-mono text-label tracking-[0.06em] text-slate-500">
-                  Response time
-                </p>
-                <p className="mt-2 text-small leading-relaxed text-slate-400">
-                  Usually within a few days. If it&apos;s time-sensitive, email
-                  is faster than the form.
-                </p>
-              </div>
             </div>
 
             {/* RIGHT — Form */}
             <div className="min-w-0">
               <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
-                <Eyebrow className="mb-6" rule={false}>Send a message</Eyebrow>
-
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <p role="status" aria-live="polite" className="sr-only">
                     {sending ? 'Sending your message.' : ''}
