@@ -56,25 +56,6 @@
       }
     ]
   },
-  "avalokan-launch-poster": {
-    "src": "/img/avalokan-launch-poster-960.webp",
-    "width": 960,
-    "height": 1707,
-    "variants": [
-      {
-        "src": "/img/avalokan-launch-poster-480.webp",
-        "width": 480,
-        "height": 853,
-        "bytes": 14506
-      },
-      {
-        "src": "/img/avalokan-launch-poster-960.webp",
-        "width": 960,
-        "height": 1707,
-        "bytes": 32846
-      }
-    ]
-  },
   "avalokan-logo": {
     "src": "/img/avalokan-logo-960.webp",
     "width": 960,
@@ -246,6 +227,25 @@
       }
     ]
   },
+  "cinematicphoto": {
+    "src": "/img/cinematicphoto-960.webp",
+    "width": 960,
+    "height": 960,
+    "variants": [
+      {
+        "src": "/img/cinematicphoto-480.webp",
+        "width": 480,
+        "height": 480,
+        "bytes": 8562
+      },
+      {
+        "src": "/img/cinematicphoto-960.webp",
+        "width": 960,
+        "height": 960,
+        "bytes": 22396
+      }
+    ]
+  },
   "hero-image": {
     "src": "/img/hero-image-960.webp",
     "width": 960,
@@ -312,13 +312,13 @@
         "src": "/img/profile-480.webp",
         "width": 480,
         "height": 480,
-        "bytes": 15778
+        "bytes": 17170
       },
       {
         "src": "/img/profile-960.webp",
         "width": 960,
         "height": 960,
-        "bytes": 33428
+        "bytes": 38714
       }
     ]
   },

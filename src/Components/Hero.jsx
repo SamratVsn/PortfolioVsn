@@ -1,104 +1,53 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Download, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import { image } from "../content/images";
 import ResponsiveImage from "./ui/ResponsiveImage";
 import Button from "./ui/Button";
 import Container from "./ui/Container";
 
-const APK_URL =
-  "https://github.com/SamratVsn/Avalokan/releases/download/v1.0.0/avalokan1.0.0.apk";
+const PORTRAIT = image("cinematicphoto");
 
-const LAUNCH_POSTER = image("avalokan-launch-poster");
+/* ── Portrait ─────────────────────────────────────────────────────────────── */
 
-/* ── The shipped app, shown as it runs ────────────────────────────────────── */
-
-function DeviceFrame() {
-  const [playing, setPlaying] = useState(false);
-
+function Portrait() {
   return (
-    <div className="device-bezel relative rounded-[1.9rem] p-[5px] shadow-[0_26px_60px_-26px_rgba(0,0,0,0.95)] ring-1 ring-white/[0.08] sm:rounded-[2.1rem] sm:p-[6px]">
+    <figure className="hero-enter-visual relative mx-auto w-full max-w-[21rem] sm:max-w-[27rem] lg:mx-0 lg:ml-auto lg:max-w-[32rem]">
+      {/* Atmospheric blue glow, kept well behind and around the photograph. */}
       <div
-        className="relative overflow-hidden rounded-[1.55rem] bg-black sm:rounded-[1.7rem]"
-        style={{ aspectRatio: "9 / 19.2" }}
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[8%] top-[12%] h-[76%] w-[104%] rounded-full bg-accent/[0.18] blur-[80px]"
+      />
+
+      <div
+        className="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]"
+        style={{
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, #000 9%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, #000 9%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%)",
+          maskComposite: "intersect",
+        }}
       >
-        {playing ? (
-          <video
-            src="/media/avalokan-launch.mp4"
-            poster={LAUNCH_POSTER.src}
-            className="h-full w-full object-cover"
-            controls
-            autoPlay
-            playsInline
-            preload="metadata"
-            aria-label="Avalokan 22-second launch film captured from a real Android emulator"
-          />
-        ) : (
-          <button
-            type="button"
-            onClick={() => setPlaying(true)}
-            className="group relative block h-full w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-soft"
-            aria-label="Launch film · 22s"
-          >
-            <ResponsiveImage
-              image={LAUNCH_POSTER}
-              alt="Avalokan home screen: Boudhanath Stupa story of the day, historical gems, and local events"
-              sizes="(min-width: 1024px) 15rem, (min-width: 640px) 14rem, 13rem"
-              className="h-full w-full object-cover object-top"
-              loading="eager"
-              fetchPriority="high"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-center gap-1.5 rounded-full bg-black/65 px-3 py-2 text-label font-medium text-paper backdrop-blur-sm transition-colors group-hover:bg-black/80"
-            >
-              <Play size={11} fill="currentColor" aria-hidden="true" />
-              Launch film · 22s
-            </span>
-          </button>
-        )}
-        <span
+        <ResponsiveImage
+          image={PORTRAIT}
+          alt="Samrat Parajuli, Android developer and Computer Engineering student at NCE, Nepal"
+          sizes="(min-width: 1024px) 32rem, (min-width: 640px) 27rem, 84vw"
+          className="aspect-[4/5] w-full object-cover object-center"
+          loading="eager"
+          fetchPriority="high"
+        />
+
+        {/* Vignette that eases the photograph's own backdrop into the canvas. */}
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-[2.2%] h-1 w-1 -translate-x-1/2 rounded-full bg-black/80 ring-1 ring-white/15"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_80%_at_50%_38%,transparent_46%,rgba(7,11,20,0.7)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-[linear-gradient(to_top,var(--p-bg)_0%,rgba(7,11,20,0.6)_30%,transparent_100%)]"
         />
       </div>
-    </div>
-  );
-}
-
-function ReleasePlate() {
-  return (
-    <div className="flex min-w-0 flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-      <div className="order-2 max-w-[24ch] pb-1 sm:order-1">
-        <h2 className="font-display text-h3 font-semibold text-paper">Avalokan</h2>
-        <p className="mt-1.5 text-small leading-relaxed text-slate-400">
-          A heritage explorer for Nepal that keeps working when the signal does
-          not.
-        </p>
-        <p className="mt-3 text-small text-slate-500">v1.0.0 · released</p>
-        <div className="mt-3 flex flex-col gap-1.5">
-          <Link
-            to="/projects/avalokan"
-            className="inline-flex w-fit items-center gap-1 rounded text-small font-medium text-paper transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
-          >
-            Read the case study
-            <ArrowUpRight size={12} aria-hidden="true" />
-          </Link>
-          <a
-            href={APK_URL}
-            className="inline-flex w-fit items-center gap-1.5 rounded text-small text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
-          >
-            <Download size={12} aria-hidden="true" />
-            Download APK · 20 MB
-          </a>
-        </div>
-      </div>
-
-      <div className="order-1 mx-auto w-[13rem] shrink-0 sm:order-2 sm:mx-0 sm:w-[14rem] lg:w-[15.5rem]">
-        <DeviceFrame />
-      </div>
-    </div>
+    </figure>
   );
 }
 
@@ -157,9 +106,9 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* ── The app itself ───────────────────────────────────────────── */}
-        <div className="hero-enter-visual min-w-0">
-          <ReleasePlate />
+        {/* ── Portrait ─────────────────────────────────────────────────── */}
+        <div className="min-w-0">
+          <Portrait />
         </div>
       </Container>
     </section>
