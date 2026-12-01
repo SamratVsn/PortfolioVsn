@@ -312,13 +312,13 @@
         "src": "/img/profile-480.webp",
         "width": 480,
         "height": 480,
-        "bytes": 17170
+        "bytes": 15778
       },
       {
         "src": "/img/profile-960.webp",
         "width": 960,
         "height": 960,
-        "bytes": 38714
+        "bytes": 33428
       }
     ]
   },
