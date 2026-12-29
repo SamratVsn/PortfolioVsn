@@ -9,7 +9,6 @@ export default function StudentSection() {
   return (
     <Section
       id="student"
-      divided
       spacing="loose"
       aria-labelledby="student-heading"
       className="scroll-mt-24"
@@ -30,7 +29,7 @@ export default function StudentSection() {
 
             <Link
               to="/about"
-              className="mt-6 inline-flex min-h-11 items-center gap-1.5 rounded text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+              className="mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-control text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
             >
               More about me
               <ArrowUpRight size={13} aria-hidden="true" />
@@ -44,7 +43,7 @@ export default function StudentSection() {
                   key={fact.label}
                   className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-4 border-b border-border py-4 sm:grid-cols-[8.5rem_minmax(0,1fr)]"
                 >
-                  <dt className="font-mono text-label font-medium uppercase tracking-[0.14em] text-slate-500">
+                  <dt className="font-mono text-label font-medium uppercase tracking-label text-slate-500">
                     {fact.label}
                   </dt>
                   <dd className="text-pretty text-body leading-snug text-slate-300">

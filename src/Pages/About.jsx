@@ -78,14 +78,14 @@ export default function About() {
       <Container className="pt-10 sm:pt-14">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
           <div className="min-w-0">
-            <p className="font-mono text-label font-medium uppercase tracking-[0.14em] text-slate-400">
+            <p className="font-mono text-label font-medium uppercase tracking-label text-slate-400">
               Software &amp; Android Engineer · Computer Engineering Student
             </p>
             <h1 className="mt-4 max-w-2xl text-balance font-display text-h1 font-semibold text-paper">
               Engineering resilient software, from Kotlin to the core.
             </h1>
 
-            <div className="mt-6 max-w-2xl space-y-4 text-pretty text-body-lg text-slate-400">
+            <div className="mt-6 max-w-measure space-y-4 text-pretty text-body-lg text-slate-400">
               <p>
                 I&apos;m Samrat Parajuli, a software and Android engineer and a
                 first-semester Computer Engineering student at National College
@@ -175,7 +175,7 @@ export default function About() {
             {FOUR_SIDES.map((side) => (
               <div key={side.id} className="border-t border-border pt-5">
                 <dt>
-                  <span className="block font-mono text-label font-medium uppercase tracking-[0.14em] text-steel">
+                  <span className="block font-mono text-label font-medium uppercase tracking-label text-steel">
                     {side.label}
                   </span>
                   <span className="mt-2 block font-display text-h3 font-semibold leading-snug text-paper">
@@ -209,7 +209,7 @@ export default function About() {
                     key={fact.label}
                     className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-4 border-b border-border py-3.5 sm:grid-cols-[8.5rem_minmax(0,1fr)]"
                   >
-                    <dt className="font-mono text-label font-medium uppercase tracking-[0.14em] text-slate-500">
+                    <dt className="font-mono text-label font-medium uppercase tracking-label text-slate-500">
                       {fact.label}
                     </dt>
                     <dd className="text-pretty text-small leading-relaxed text-slate-300">
@@ -239,7 +239,7 @@ export default function About() {
                     <h3 className="font-display text-h4 font-semibold text-paper">
                       {step.title}
                     </h3>
-                    <p className="mt-1.5 max-w-xl text-small leading-relaxed text-slate-400">
+                    <p className="mt-1.5 max-w-measure text-small leading-relaxed text-slate-400">
                       {step.desc}
                     </p>
                   </div>
@@ -276,7 +276,7 @@ export default function About() {
             />
             <Link
               to="/#creator"
-              className="mb-1 inline-flex min-h-11 items-center gap-1.5 rounded text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+              className="mb-1 inline-flex min-h-11 items-center gap-1.5 rounded-control text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
             >
               Explore the creator work
               <ArrowUpRight size={13} aria-hidden="true" />
@@ -305,7 +305,7 @@ export default function About() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-1 rounded text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                      className="inline-flex min-h-11 items-center gap-1 rounded-control text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
                     >
                       {link.label}
                       <ArrowUpRight size={12} aria-hidden="true" />
@@ -347,7 +347,7 @@ export default function About() {
               </dl>
 
               <div className="mt-9 border-t border-border pt-5">
-                <p className="font-mono text-label font-medium uppercase tracking-[0.14em] text-steel">
+                <p className="font-mono text-label font-medium uppercase tracking-label text-steel">
                   Paired with the work
                 </p>
                 <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -380,7 +380,7 @@ export default function About() {
           >
             Let&apos;s build something worth keeping.
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-pretty text-body text-slate-400">
+          <p className="mx-auto mt-4 max-w-measure text-pretty text-body text-slate-400">
             I&apos;m open to Android, Flutter, and Kotlin backend work,
             collaborations, and conversations about software, study, or
             practice. If the app is the product, I would like to hear about it.

@@ -63,13 +63,13 @@
      Nine documented steps in rem, with an 11px floor for micro-labels.
      Components should use these utilities instead of arbitrary text-[…]
      values. Display and headings carry the display face; body stays Inter. */
-  --text-display: clamp(2.6rem, 6vw, 4.9rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.045em;
+  --text-display: clamp(2.4rem, 5.2vw, 4.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
 
-  --text-h1: clamp(2.1rem, 3.8vw, 3.35rem);
-  --text-h1--line-height: 1.04;
-  --text-h1--letter-spacing: -0.035em;
+  --text-h1: clamp(2rem, 3.5vw, 3rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.03em;
 
   --text-h2: clamp(1.65rem, 2.5vw, 2.4rem);
   --text-h2--line-height: 1.1;
@@ -94,7 +94,10 @@
 
   --text-label: 0.6875rem;
   --text-label--line-height: 1.4;
-  --text-label--letter-spacing: 0.14em;
+
+  /* Tracking is separate from size so tags/pills keep normal spacing while
+     mono eyebrows opt into wide uppercase tracking. */
+  --tracking-label: 0.1em;
 
   /* ── Container widths ──────────────────────────────────────────────────
      One ladder, consumed by the Container primitive. */
@@ -104,6 +107,17 @@
   --container-page-wide: 80rem;
   --container-page-ultra: 90rem;
   --container-page-max: 100rem;
+  --container-measure: 65ch;
+  --container-measure-lead: 58ch;
+
+  /* ── Radius scale ─────────────────────────────────────────────────────
+     Three steps: controls/chips, cards/media, and large feature panels. */
+  --radius-control: 0.5rem;
+  --radius-card: 0.875rem;
+  --radius-panel: 1.25rem;
+
+  /* ── Motion ─────────────────────────────────────────────────────────── */
+  --ease-out-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
   /* Surfaces */
   --color-canvas: #081121;
@@ -125,7 +139,7 @@
 
   /* Lines */
   --color-border: #263b5e;
-  --color-border-subtle: rgba(126, 163, 204, 0.14);
+  --color-border-subtle: rgba(126, 163, 204, 0.24);
   --color-border-strong: #3b5982;
   /* Form controls need a 3:1 boundary against the surface (WCAG 1.4.11).
      #7EA3CC is 6.53:1 on surface and 7.19:1 on canvas. */
@@ -170,7 +184,7 @@
   --p-terra: #7ea3cc;
 
   --p-border: #263b5e;
-  --p-border-subtle: rgba(126, 163, 204, 0.14);
+  --p-border-subtle: rgba(126, 163, 204, 0.24);
   --p-border-strong: #3b5982;
   --p-border-control: #7ea3cc;
 
@@ -273,24 +287,20 @@
      above-the-fold content is painted by the stylesheet, not after hydration.
      The global prefers-reduced-motion rule collapses these to their end state. */
   .hero-enter {
-    animation: hero-enter 0.6s ease-out both;
-  }
-
-  .hero-enter-visual {
-    animation: hero-enter-visual 0.75s ease-out 0.1s both;
+    animation: hero-enter 0.52s ease-out both;
   }
 
   /* Route enter animation (PageTransition). The class is added only after the
      first mount, so the prerendered document is never hidden behind a JS or
      CSS animation. The global prefers-reduced-motion rule collapses it. */
   .page-enter {
-    animation: page-enter 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    animation: page-enter 0.32s var(--ease-out-soft) both;
   }
 
   /* Project grid re-entrance after a filter change. The first render is
      intentionally unanimated so the lead project image paints immediately. */
   .grid-enter {
-    animation: grid-enter 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    animation: grid-enter 0.32s var(--ease-out-soft) both;
   }
 
   /* Below-the-fold tiers skip layout and paint until they approach the
@@ -327,17 +337,6 @@
   from {
     opacity: 0;
     transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes hero-enter-visual {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
   }
   to {
     opacity: 1;

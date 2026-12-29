@@ -37,7 +37,10 @@ export default function CaseStudyTabs({
     <div
       role="group"
       aria-label={label}
-      className={cn("mb-8 flex gap-1 overflow-x-auto border-b border-border", className)}
+      className={cn(
+        "mb-8 flex gap-1 overflow-x-auto overscroll-x-contain border-b border-border sm:flex-wrap",
+        className
+      )}
     >
       {items.map((item) => {
         const isActive = active === item.id;
@@ -49,7 +52,7 @@ export default function CaseStudyTabs({
             onClick={() => onChange(item.id)}
             onKeyDown={handleKeyDown}
             className={cn(
-              "shrink-0 border-b-2 px-4 py-3 text-small font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-soft",
+              "inline-flex min-h-11 shrink-0 items-center border-b-2 px-4 text-small font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent-soft",
               isActive
                 ? "border-accent-soft text-accent-soft"
                 : "border-transparent text-slate-400 hover:text-slate-200"

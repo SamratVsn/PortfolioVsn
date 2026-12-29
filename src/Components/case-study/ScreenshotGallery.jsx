@@ -62,7 +62,7 @@ export default function ScreenshotGallery({
           );
 
           const classes = cn(
-            "group relative overflow-hidden rounded-xl border border-border bg-surface text-left",
+            "group relative overflow-hidden rounded-card border border-border bg-surface text-left",
             onSelect &&
               "transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
           );

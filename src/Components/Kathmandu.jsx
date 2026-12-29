@@ -116,7 +116,7 @@ function Kathmandu() {
         summary="A Material 3 recommendation app for Kathmandu's places, temples, shops, and tourist destinations, built around Compose navigation and ViewModel state."
         actions={[{ href: REPO_URL, label: 'View Code', icon: Github, primary: true }]}
         banner={
-          <div className="relative overflow-hidden rounded-2xl border border-border">
+          <div className="relative overflow-hidden rounded-panel border border-border">
             <ResponsiveImage
               image={image('kathmanduposter')}
               alt="Kathmandu My-City app poster"
@@ -154,7 +154,7 @@ function Kathmandu() {
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-xl border border-border bg-surface p-4 transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+              className="group flex items-center justify-between rounded-card border border-border bg-surface p-4 transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
             >
               <span className="text-small font-medium text-slate-300">View full README</span>
               <ArrowUpRight size={16} aria-hidden="true" className="text-slate-400 transition-colors group-hover:text-accent-soft" />
@@ -164,7 +164,7 @@ function Kathmandu() {
         footer={
           <Link
             to="/projects/avalokan"
-            className="group flex flex-col justify-between gap-4 rounded-xl border border-accent-border bg-surface p-5 transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft sm:flex-row sm:items-center sm:p-6"
+            className="group flex flex-col justify-between gap-4 rounded-card border border-accent-border bg-surface p-5 transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft sm:flex-row sm:items-center sm:p-6"
           >
             <div>
               <p className="mb-2 text-small text-accent-soft">
@@ -173,13 +173,13 @@ function Kathmandu() {
               <h3 className="text-h4 font-semibold tracking-tight text-paper transition-colors group-hover:text-accent-soft">
                 Avalokan
               </h3>
-              <p className="mt-1 max-w-xl text-small text-slate-400">
+              <p className="mt-1 max-w-measure text-small text-slate-400">
                 The heritage thread this app started, grown into a full Firestore-backed Android
                 explorer for Nepal — with stories, events, offline caching, and an optional account.
               </p>
             </div>
             <span
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-small font-semibold text-ink transition-transform group-hover:translate-x-0.5"
+              className="inline-flex shrink-0 items-center gap-2 rounded-control px-4 py-2 text-small font-semibold text-ink transition-transform motion-safe:group-hover:translate-x-0.5"
               style={{ backgroundColor: 'var(--p-accent)' }}
             >
               Explore Avalokan <ArrowUpRight size={15} aria-hidden="true" />
@@ -195,11 +195,11 @@ function Kathmandu() {
             destinations — built as the final project for Unit 4 of the Android Basics with Compose course.
           </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Card variant="subtle" padding="sm">
+            <Card variant="quiet" padding="sm">
               <p className="mb-2 text-small font-semibold text-accent-text">Adaptive Layouts</p>
               <p className="text-small text-slate-400">Responsive UI components that adjust to different screen sizes and orientations.</p>
             </Card>
-            <Card variant="subtle" padding="sm">
+            <Card variant="quiet" padding="sm">
               <p className="mb-2 text-small font-semibold text-accent-text">Cultural Theming</p>
               <p className="text-small text-slate-400">Custom Material 3 color scheme reflecting Kathmandu's cultural aesthetics.</p>
             </Card>
@@ -255,15 +255,15 @@ function Kathmandu() {
                     <LayoutGrid size={16} aria-hidden="true" className="text-accent-text" /> Screen Flow
                   </h3>
                   <div className="space-y-3">
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-1 text-small font-semibold text-paper">Start Screen</p>
                       <p className="text-small text-slate-400">App entry point that introduces the Kathmandu My-City experience.</p>
                     </Card>
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-1 text-small font-semibold text-paper">Categories Screen</p>
                       <p className="text-small text-slate-400">Browse Special Places, Temples, Major Shops, and Tourist Destinations.</p>
                     </Card>
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-1 text-small font-semibold text-paper">Options Screen</p>
                       <p className="text-small text-slate-400">Detailed location cards with names, descriptions, and imagery.</p>
                     </Card>
@@ -274,7 +274,7 @@ function Kathmandu() {
                   <h3 className="flex items-center gap-2 text-h4 font-semibold text-paper">
                     <FolderTree size={16} aria-hidden="true" className="text-accent-text" /> Project Structure
                   </h3>
-                  <pre className="overflow-x-auto rounded-xl border border-border bg-canvas p-4 font-mono text-small leading-relaxed text-slate-400">
+                  <pre className="overflow-x-auto rounded-card border border-border bg-canvas p-4 font-mono text-small leading-relaxed text-slate-400">
                     <code>{`com.example.kathmandu/
 ├── data/               // Local data provider (DataSource)
 ├── model/              // Places.kt, CityUiState
@@ -292,11 +292,11 @@ function Kathmandu() {
                     <Layers size={16} aria-hidden="true" className="text-accent-text" /> Design Principles
                   </h3>
                   <div className="space-y-3">
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-2 text-small font-semibold text-paper">MVVM + Reactive State</p>
                       <p className="text-small text-slate-400">CityViewModel exposes UI state via StateFlow, keeping screens dumb and data-driven.</p>
                     </Card>
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-2 text-small font-semibold text-paper">State Preservation</p>
                       <p className="text-small text-slate-400">ViewModel-scoped state survives rotation, keeping navigation and selections intact.</p>
                     </Card>
@@ -321,7 +321,7 @@ function Kathmandu() {
                       { label: 'Min API', value: 'API 24+ (Android 7.0)' },
                       { label: 'Course', value: 'Android Basics with Compose — Unit 4' },
                     ].map((item) => (
-                      <div key={item.label} className="flex justify-between gap-4 rounded-xl border border-border p-3">
+                      <div key={item.label} className="flex justify-between gap-4 rounded-card border border-border p-3">
                         <dt className="text-small text-slate-400">{item.label}</dt>
                         <dd className="text-right text-small font-medium text-slate-300">{item.value}</dd>
                       </div>
@@ -333,7 +333,7 @@ function Kathmandu() {
                   <h3 className="text-h4 font-semibold text-paper">Libraries Used</h3>
                   <dl className="space-y-2">
                     {LIBRARIES.map((lib) => (
-                      <div key={lib.name} className="flex justify-between gap-4 rounded-xl border border-border p-3">
+                      <div key={lib.name} className="flex justify-between gap-4 rounded-card border border-border p-3">
                         <dt className="font-mono text-small text-slate-300">{lib.name}</dt>
                         <dd className="text-right text-small text-slate-400">{lib.purpose}</dd>
                       </div>
@@ -341,7 +341,7 @@ function Kathmandu() {
                   </dl>
                 </div>
 
-                <div className="rounded-xl border border-accent-border bg-accent-muted p-4">
+                <div className="rounded-card border border-accent-border bg-accent-muted p-4">
                   <p className="mb-2 text-small font-semibold text-accent-text">Roadmap</p>
                   <p className="text-small text-slate-400">
                     Real-time place photos, Google Maps integration, user ratings and reviews, a favorites

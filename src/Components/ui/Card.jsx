@@ -2,8 +2,7 @@ import { cn } from "./cn";
 
 const variants = {
   default: "border border-border bg-surface",
-  subtle: "border border-border bg-surface/50",
-  bare: "border border-border bg-transparent",
+  quiet: "border border-border bg-canvas",
   accent: "border border-accent-border bg-surface",
 };
 
@@ -26,7 +25,7 @@ export default function Card({
   return (
     <Tag
       className={cn(
-        "rounded-xl",
+        "rounded-card",
         variants[variant] || variants.default,
         paddings[padding] ?? paddings.md,
         interactive &&

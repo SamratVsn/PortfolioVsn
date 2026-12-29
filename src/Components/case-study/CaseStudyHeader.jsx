@@ -8,7 +8,7 @@ function StatRow({ stats }) {
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className="rounded-xl border border-border bg-surface/40 px-4 py-3"
+          className="rounded-card border border-border bg-surface px-4 py-3"
         >
           <dd className="text-h4 font-bold tracking-tight text-paper">{stat.value}</dd>
           <dt className="mt-0.5 text-label tracking-normal text-slate-400">{stat.label}</dt>
@@ -61,7 +61,7 @@ export default function CaseStudyHeader({
                 {badge && <StatusPill tone="accent">{badge}</StatusPill>}
               </h1>
               {summary && (
-                <p className="mt-3 max-w-2xl text-body text-slate-400">{summary}</p>
+                <p className="mt-3 max-w-measure text-body text-slate-400">{summary}</p>
               )}
             </div>
 

@@ -18,7 +18,7 @@ export default function SectionHeading({
         {title}
       </Tag>
       {subtitle && (
-        <p className="max-w-xl text-pretty text-body text-slate-400">{subtitle}</p>
+        <p className="max-w-measure text-pretty text-body text-slate-400">{subtitle}</p>
       )}
     </div>
   );

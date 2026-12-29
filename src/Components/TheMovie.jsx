@@ -182,7 +182,7 @@ function TheMovie() {
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-xl border border-border bg-surface p-4 transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+              className="group flex items-center justify-between rounded-card border border-border bg-surface p-4 transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
             >
               <span className="text-small font-medium text-slate-300">View full README</span>
               <ArrowUpRight size={16} aria-hidden="true" className="text-slate-400 transition-colors group-hover:text-accent-soft" />
@@ -190,7 +190,7 @@ function TheMovie() {
           </>
         }
       >
-        <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-card border border-border bg-surface">
           <button
             type="button"
             onClick={() =>
@@ -221,11 +221,11 @@ function TheMovie() {
             reads with a stale fallback on top of a clean Material 3 design with DataStore-backed preferences.
           </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Card variant="subtle" padding="sm">
+            <Card variant="quiet" padding="sm">
               <p className="mb-2 text-small font-semibold text-accent-text">Single Activity</p>
               <p className="text-small text-slate-400">All navigation handled within one MainActivity using Navigation Compose.</p>
             </Card>
-            <Card variant="subtle" padding="sm">
+            <Card variant="quiet" padding="sm">
               <p className="mb-2 text-small font-semibold text-accent-text">Manual DI</p>
               <p className="text-small text-slate-400">Repositories (Movie, Preferences, Watchlist, Auth) and services are provisioned by MovieApplication and injected into ViewModels via factories.</p>
             </Card>
@@ -284,15 +284,15 @@ function TheMovie() {
                     <Layers size={16} aria-hidden="true" className="text-accent-text" /> Layered Architecture
                   </h3>
                   <div className="space-y-3">
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-1 text-small font-semibold text-paper">Presentation Layer</p>
                       <p className="text-small text-slate-400">Jetpack Compose screens and ViewModels manage UI state and user interactions.</p>
                     </Card>
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-1 text-small font-semibold text-paper">Data Layer</p>
                       <p className="text-small text-slate-400">Repositories and DataStore handle API fetching and local preference persistence.</p>
                     </Card>
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-1 text-small font-semibold text-paper">Network Layer</p>
                       <p className="text-small text-slate-400">Retrofit service and API client configuration with Kotlinx Serialization DTOs.</p>
                     </Card>
@@ -303,7 +303,7 @@ function TheMovie() {
                   <h3 className="flex items-center gap-2 text-h4 font-semibold text-paper">
                     <FolderTree size={16} aria-hidden="true" className="text-accent-text" /> Project Structure
                   </h3>
-                  <pre className="overflow-x-auto rounded-xl border border-border bg-canvas p-4 font-mono text-small leading-relaxed text-slate-400">
+                  <pre className="overflow-x-auto rounded-card border border-border bg-canvas p-4 font-mono text-small leading-relaxed text-slate-400">
                     <code>{`app/
 ├── data/
 │   ├── auth/                   // AuthRepository, AuthState (Firebase session)
@@ -332,11 +332,11 @@ function TheMovie() {
                 <div className="space-y-4">
                   <h3 className="text-h4 font-semibold text-paper">Design Principles</h3>
                   <div className="space-y-3">
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-2 text-small font-semibold text-paper">MVVM + Repository Pattern</p>
                       <p className="text-small text-slate-400">UI, data, and network concerns stay cleanly separated for maintainability and testing.</p>
                     </Card>
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-2 text-small font-semibold text-paper">Single Activity Architecture</p>
                       <p className="text-small text-slate-400">All screens flow through one MainActivity with Navigation Compose handling transitions.</p>
                     </Card>
@@ -359,7 +359,7 @@ function TheMovie() {
                       { label: 'Build Tool', value: 'Gradle 9.3.1 (AGP)' },
                       { label: 'Serialization', value: 'Kotlinx Serialization' },
                     ].map((item) => (
-                      <div key={item.label} className="flex justify-between gap-4 rounded-xl border border-border p-3">
+                      <div key={item.label} className="flex justify-between gap-4 rounded-card border border-border p-3">
                         <dt className="text-small text-slate-400">{item.label}</dt>
                         <dd className="text-right text-small font-medium text-slate-300">{item.value}</dd>
                       </div>
@@ -371,7 +371,7 @@ function TheMovie() {
                   <h3 className="text-h4 font-semibold text-paper">Libraries Used</h3>
                   <dl className="space-y-2">
                     {LIBRARIES.map((lib) => (
-                      <div key={lib.name} className="flex justify-between gap-4 rounded-xl border border-border p-3">
+                      <div key={lib.name} className="flex justify-between gap-4 rounded-card border border-border p-3">
                         <dt className="font-mono text-small text-slate-300">{lib.name}</dt>
                         <dd className="text-right text-small text-slate-400">{lib.purpose}</dd>
                       </div>
@@ -379,7 +379,7 @@ function TheMovie() {
                   </dl>
                 </div>
 
-                <div className="rounded-xl border border-accent-border bg-accent-muted p-4">
+                <div className="rounded-card border border-accent-border bg-accent-muted p-4">
                   <p className="mb-2 text-small font-semibold text-accent-text">Roadmap</p>
                   <p className="text-small text-slate-400">
                     Cloud-synced watchlist via Firestore, YouTube trailer embedding, Paging 3 with Room-based

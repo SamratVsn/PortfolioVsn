@@ -103,7 +103,7 @@ const sections = [
           of anything you've sent through the site, you can reach me at{" "}
           <a
             href="mailto:samratvsn@gmail.com"
-            className="rounded text-accent-text underline decoration-accent/40 underline-offset-4 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+            className="rounded-control text-accent-text underline decoration-accent/40 underline-offset-4 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
           >
             samratvsn@gmail.com
           </a>
@@ -187,7 +187,7 @@ export default function Privacy() {
           <nav aria-label="Portfolio" className="mt-14 border-t border-border pt-8">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 rounded text-small text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+              className="inline-flex items-center gap-2 rounded-control text-small text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
             >
               <span aria-hidden="true">←</span> Back to the portfolio
             </Link>

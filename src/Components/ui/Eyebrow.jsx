@@ -12,7 +12,7 @@ export default function Eyebrow({
   return (
     <Tag
       className={cn(
-        "font-mono text-label font-medium uppercase tracking-[0.16em]",
+        "font-mono text-label font-medium uppercase tracking-label",
         tone === "accent" ? "text-accent-text" : "text-slate-500",
         className
       )}

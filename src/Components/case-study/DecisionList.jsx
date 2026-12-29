@@ -17,7 +17,7 @@ export default function DecisionList({ decisions, className }) {
       {decisions.map((decision, index) => (
         <li
           key={decision.title}
-          className="rounded-xl border border-border bg-surface/50 p-5 sm:p-6"
+          className="rounded-card border border-border bg-surface p-5 sm:p-6"
         >
           <div className="flex items-start gap-3">
             <span

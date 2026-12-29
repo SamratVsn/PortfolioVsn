@@ -11,7 +11,7 @@ export default function SectionIntro({
   return (
     <div className={className}>
       {eyebrow && (
-        <p className="mb-3 font-mono text-label font-medium uppercase tracking-[0.16em] text-steel">
+        <p className="mb-3 font-mono text-label font-medium uppercase tracking-label text-steel">
           {eyebrow}
         </p>
       )}
@@ -22,7 +22,7 @@ export default function SectionIntro({
         {title}
       </h2>
       {description && (
-        <p className="mt-4 max-w-xl text-pretty text-body text-slate-400">
+        <p className="mt-4 max-w-measure text-pretty text-body text-slate-400">
           {description}
         </p>
       )}

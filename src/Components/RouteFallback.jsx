@@ -6,13 +6,13 @@ export default function RouteFallback({ label = "Loading page" }) {
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-[70vh] items-center justify-center bg-canvas"
+      className="flex min-h-[50vh] flex-col items-center justify-center gap-3 bg-canvas"
     >
-      <span className="sr-only">{label}</span>
       <span
         aria-hidden="true"
         className="h-8 w-8 animate-spin rounded-full border-2 border-border-strong border-t-accent-soft"
       />
+      <span className="text-small text-slate-400">{label}</span>
     </div>
   );
 }

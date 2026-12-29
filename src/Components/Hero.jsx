@@ -8,7 +8,7 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden pb-16 pt-12 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20"
+      className="relative isolate overflow-hidden pb-10 pt-10 sm:pb-14 sm:pt-14 lg:pb-16 lg:pt-20"
     >
       {/* One patterned surface on the site: a faint engineering grid behind
           the hero, fading out before the portrait's lower edge. */}
@@ -18,27 +18,30 @@ export default function Hero() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_50%_at_78%_28%,rgba(37,99,235,0.13),transparent_72%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_50%_at_78%_28%,rgba(37,99,235,0.10),transparent_72%)]"
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-px hairline-fade" />
 
       <Container className="relative grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-14 xl:gap-20">
         {/* ── Introduction ─────────────────────────────────────────────── */}
         <div className="hero-enter min-w-0">
-          <p className="font-mono text-label font-medium uppercase tracking-[0.14em] text-slate-400">
-            Software &amp; Android Engineer · Computer Engineering Student · NCE, Lalitpur
+          <p className="font-mono text-label font-medium uppercase tracking-label text-steel">
+            Software &amp; Android Engineer
+          </p>
+          <p className="mt-2 text-small text-slate-400">
+            Computer Engineering Student · NCE, Lalitpur
           </p>
 
           <h1
             id="hero-heading"
-            className="mt-5 max-w-[14ch] text-balance font-display text-display font-semibold text-paper"
+            className="mt-4 max-w-[15ch] text-balance font-display text-display font-semibold text-paper"
           >
             Engineering resilient software, from Kotlin to the core.
           </h1>
 
           <p
             id="hero-intro"
-            className="mt-6 max-w-[54ch] text-body-lg text-slate-400"
+            className="mt-5 max-w-measure-lead text-body-lg text-slate-400"
           >
             I build native Android and cross-platform apps with Kotlin, Jetpack
             Compose, and Flutter, and study Computer Engineering at NCE,
@@ -47,7 +50,7 @@ export default function Hero() {
             work grounded.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button to="/#projects" size="md">
               Featured builds
               <ArrowRight size={15} aria-hidden="true" />
@@ -59,7 +62,7 @@ export default function Hero() {
               href="https://github.com/SamratVsn"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded px-1 text-small font-medium text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+              className="inline-flex min-h-11 items-center gap-2 rounded-control px-3 text-small font-medium text-slate-300 transition-colors hover:bg-surface hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
             >
               <FaGithub size={15} aria-hidden="true" />
               GitHub
@@ -76,7 +79,7 @@ export default function Hero() {
             sizes="(min-width: 1024px) 30rem, (min-width: 640px) 26rem, 84vw"
             loading="eager"
             fetchPriority="high"
-            className="max-w-[20rem] sm:max-w-[25rem] lg:ml-auto lg:mr-0 lg:max-w-[29rem]"
+            className="max-w-[19rem] sm:max-w-[24rem] lg:ml-auto lg:mr-0 lg:max-w-[27rem]"
           />
         </div>
       </Container>

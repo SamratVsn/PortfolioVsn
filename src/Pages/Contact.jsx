@@ -41,8 +41,10 @@ const CONTACT_CHANNELS = [
   },
 ];
 
+const EMAILJS_CONFIGURED = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
+
 const FORM_FIELD_CLASS =
-  'w-full rounded-lg border border-border-control bg-canvas px-3.5 py-2.5 text-body text-paper placeholder:text-slate-500 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent/25';
+  'min-h-11 w-full rounded-control border border-border-control bg-canvas px-3.5 py-2.5 text-body text-paper placeholder:text-slate-500 transition-colors focus:border-accent-soft focus:outline-none focus:ring-2 focus:ring-accent-soft/40';
 
 const LABEL_CLASS = 'mb-2 block text-small font-medium text-slate-400';
 
@@ -108,9 +110,20 @@ const Contact = () => {
       return;
     }
 
-    setSending(true);
     setError(null);
     if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
+
+    // Preflight: if the EmailJS build config is missing, fail fast and send the
+    // visitor to the direct email fallback instead of a guaranteed error.
+    if (!EMAILJS_CONFIGURED) {
+      setSending(false);
+      setError(
+        'The contact form is not configured right now. Please email me directly.'
+      );
+      return;
+    }
+
+    setSending(true);
 
     const { name, email, message } = formDataRef.current;
     const payload = { name, email, message, time: new Date().toLocaleString() };
@@ -193,9 +206,9 @@ const Contact = () => {
                       {...(channel.external
                         ? { target: '_blank', rel: 'noopener noreferrer' }
                         : {})}
-                      className="group flex items-center gap-3 py-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                      className="group flex min-h-11 items-center gap-3 py-3 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
                     >
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-border bg-surface text-slate-400 transition-colors group-hover:border-accent-border group-hover:text-accent-text">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-control border border-border bg-surface text-slate-400 transition-colors group-hover:border-accent-border group-hover:text-accent-text">
                         <channel.icon size={15} aria-hidden="true" />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -230,7 +243,7 @@ const Contact = () => {
 
             {/* RIGHT — Form */}
             <div className="min-w-0">
-              <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+              <div className="rounded-panel border border-border bg-surface p-6 sm:p-8">
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <p role="status" aria-live="polite" className="sr-only">
                     {sending ? 'Sending your message.' : ''}
@@ -329,7 +342,7 @@ const Contact = () => {
                       via EmailJS — see the{' '}
                       <Link
                         to="/privacy"
-                        className="rounded text-slate-400 underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                        className="rounded-control text-slate-400 underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
                       >
                         Privacy Policy
                       </Link>
@@ -338,7 +351,7 @@ const Contact = () => {
                     <button
                       type="submit"
                       disabled={sending}
-                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-small font-semibold text-ink transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft disabled:pointer-events-none disabled:opacity-60"
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-accent px-5 text-small font-semibold text-ink transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft disabled:pointer-events-none disabled:opacity-60"
                     >
                       {sending ? 'Sending…' : 'Send message'}
                       {!sending && <ArrowRight size={15} aria-hidden="true" />}
@@ -349,7 +362,7 @@ const Contact = () => {
                     <div
                       role="status"
                       aria-live="polite"
-                      className="rounded-lg border border-accent-border bg-accent-muted p-4"
+                      className="rounded-control border border-accent-border bg-accent-muted p-4"
                     >
                       <p className="text-small font-medium text-accent-text">
                         Message sent. Thank you.
@@ -363,7 +376,7 @@ const Contact = () => {
                   {error && (
                     <div
                       role="alert"
-                      className="rounded-lg border border-red-900/40 bg-red-950/30 p-4"
+                      className="rounded-control border border-red-900/40 bg-red-950/30 p-4"
                     >
                       <p className="text-small font-medium text-red-300">
                         {error}
@@ -372,7 +385,7 @@ const Contact = () => {
                         You can also email{' '}
                         <a
                           href={`mailto:${SITE.email}`}
-                          className="rounded text-accent-text underline decoration-accent-border underline-offset-2 hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                          className="rounded-control text-accent-text underline decoration-accent-border underline-offset-2 hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
                         >
                           {SITE.email}
                         </a>
@@ -386,12 +399,12 @@ const Contact = () => {
           </div>
 
           {/* Bottom note */}
-          <div className="mt-20 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-xl text-small leading-relaxed text-slate-400">
+          <div className="mt-16 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-measure text-small leading-relaxed text-slate-400">
               Prefer email? Write to{' '}
               <a
                 href={`mailto:${SITE.email}`}
-                className="rounded font-medium text-paper underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                className="rounded-control font-medium text-paper underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
               >
                 {SITE.email}
               </a>{' '}
@@ -399,7 +412,7 @@ const Contact = () => {
             </p>
             <a
               href={`mailto:${SITE.email}`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-control text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
             >
               <Mail size={14} aria-hidden="true" />
               Email me directly

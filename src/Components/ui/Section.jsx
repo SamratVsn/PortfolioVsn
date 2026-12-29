@@ -3,9 +3,9 @@ import { cn } from "./cn";
 // Three documented section rhythms replace the ad-hoc py-14/16/20/24 values
 // across pages. `divided` draws the hairline between full-width sections.
 const spacingMap = {
-  tight: "py-12 sm:py-14",
-  default: "py-16 sm:py-20",
-  loose: "py-20 sm:py-24",
+  tight: "py-10 sm:py-12",
+  default: "py-14 sm:py-16",
+  loose: "py-16 sm:py-20",
 };
 
 export default function Section({

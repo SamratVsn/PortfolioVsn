@@ -111,7 +111,7 @@ function BMSK() {
           </>
         }
       >
-        <div className="overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="overflow-hidden rounded-card border border-border bg-surface">
           <ResponsiveImage
             image={image('bmsk-bmsk1')}
             alt="Bank Management System terminal interface"
@@ -168,7 +168,7 @@ function BMSK() {
               <div className="space-y-6">
                 <div className="space-y-4">
                   <h3 className="text-h4 font-semibold text-paper">Class Structure</h3>
-                  <div className="rounded-xl border border-border bg-canvas p-4 font-mono text-small leading-relaxed text-slate-400">
+                  <div className="rounded-card border border-border bg-canvas p-4 font-mono text-small leading-relaxed text-slate-400">
                     <p><span className="text-purple-400">class</span> <span className="text-cyan-300">Account</span> {'{'}</p>
                     <p className="ml-4"><span className="text-blue-300">val</span> accId: <span className="text-slate-300">String</span></p>
                     <p className="ml-4"><span className="text-blue-300">var</span> balance: <span className="text-slate-300">Double</span></p>
@@ -180,11 +180,11 @@ function BMSK() {
                 <div className="space-y-4">
                   <h3 className="text-h4 font-semibold text-paper">Design Principles</h3>
                   <div className="space-y-3">
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-2 text-small font-semibold text-paper">Encapsulation</p>
                       <p className="text-small text-slate-400">Private state management for balance variables to prevent external corruption and ensure data integrity.</p>
                     </Card>
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-2 text-small font-semibold text-paper">Polymorphism</p>
                       <p className="text-small text-slate-400">Interface-based design for different account types (Savings, Current) with specialized behavior.</p>
                     </Card>
@@ -204,7 +204,7 @@ function BMSK() {
                       { label: 'Memory', value: 'Automatic Garbage Collection' },
                       { label: 'Build Tool', value: 'Gradle / Maven' },
                     ].map((item) => (
-                      <div key={item.label} className="flex justify-between gap-4 rounded-xl border border-border bg-surface/50 p-3">
+                      <div key={item.label} className="flex justify-between gap-4 rounded-card border border-border bg-surface p-3">
                         <dt className="text-small text-slate-400">{item.label}</dt>
                         <dd className="text-small font-medium text-slate-300">{item.value}</dd>
                       </div>
@@ -212,7 +212,7 @@ function BMSK() {
                   </dl>
                 </div>
 
-                <div className="rounded-xl border border-amber-900/50 bg-amber-900/10 p-4">
+                <div className="rounded-card border border-amber-900/50 bg-amber-900/10 p-4">
                   <p className="mb-2 text-small font-semibold text-amber-200">Known Limitation</p>
                   <p className="text-small text-amber-200/70">
                     Current implementation uses volatile in-memory storage. Persistence layer (database/file I/O)

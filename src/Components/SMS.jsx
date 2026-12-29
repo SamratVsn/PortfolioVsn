@@ -94,7 +94,7 @@ const SMS = () => {
             </AsideCard>
 
             <AsideCard title="Data Structure" icon={HardDrive}>
-              <div className="space-y-1 rounded-xl border border-border bg-canvas p-4 font-mono text-label tracking-normal leading-relaxed text-slate-400">
+              <div className="space-y-1 rounded-card border border-border bg-canvas p-4 font-mono text-label tracking-normal leading-relaxed text-slate-400">
                 <div><span className="text-accent-text">struct</span> Student {'{'}</div>
                 <div className="ml-4">
                   <div><span className="text-slate-400">char</span> name[50];</div>
@@ -122,7 +122,7 @@ const SMS = () => {
           </>
         }
       >
-        <div className="overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="overflow-hidden rounded-card border border-border bg-surface">
           <button
             type="button"
             onClick={() =>
@@ -146,7 +146,7 @@ const SMS = () => {
             This project demonstrates deep understanding of file I/O, memory management, and binary serialization using
             the C Standard Library.
           </p>
-          <div className="rounded-xl border border-border bg-surface/60 p-4">
+          <div className="rounded-card border border-border bg-surface p-4">
             <p className="text-small text-slate-300">
               <span className="font-semibold text-accent-text">Key Pattern:</span> Synchronous file I/O with manual buffer
               flushing to ensure data persistence even in the event of software interrupt.
@@ -196,16 +196,16 @@ const SMS = () => {
 
             {activeTab === 'challenges' && (
               <div className="space-y-6">
-                <div className="rounded-xl border border-amber-900/50 bg-amber-900/10 p-5">
+                <div className="rounded-card border border-amber-900/50 bg-amber-900/10 p-5">
                   <h4 className="mb-2 text-small font-semibold text-amber-200">Struct Padding Issue</h4>
                   <p className="mb-3 text-small text-slate-400">
                     Records became unreadable due to memory alignment differences across architectures.
                   </p>
-                  <div className="rounded-lg bg-canvas p-3 font-mono text-label tracking-normal text-slate-300">
+                  <div className="rounded-control bg-canvas p-3 font-mono text-label tracking-normal text-slate-300">
                     <span className="text-accent-text">Solution:</span> #pragma pack(1)
                   </div>
                 </div>
-                <div className="rounded-xl border border-amber-900/50 bg-amber-900/10 p-5">
+                <div className="rounded-card border border-amber-900/50 bg-amber-900/10 p-5">
                   <h4 className="mb-2 text-small font-semibold text-amber-200">File Pointer Management</h4>
                   <p className="text-small text-slate-400">
                     Managing file pointers across multiple operations required careful tracking to prevent

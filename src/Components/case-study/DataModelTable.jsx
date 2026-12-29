@@ -9,13 +9,13 @@ export default function DataModelTable({ entities, caption, className }) {
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border border-border bg-surface/40",
+        "overflow-hidden rounded-card border border-border bg-surface",
         className
       )}
     >
       <table className="w-full border-collapse text-left max-md:block">
         {caption && <caption className="sr-only">{caption}</caption>}
-        <thead className="bg-surface/70 max-md:sr-only">
+        <thead className="bg-surface max-md:sr-only">
           <tr>
             <th
               scope="col"
@@ -47,7 +47,7 @@ export default function DataModelTable({ entities, caption, className }) {
           {entities.map((entity) => (
             <tr
               key={entity.name}
-              className="border-t border-border align-top max-md:block max-md:rounded-lg max-md:border max-md:bg-surface max-md:p-4"
+              className="border-t border-border align-top max-md:block max-md:rounded-control max-md:border max-md:bg-surface max-md:p-4"
             >
               <th
                 scope="row"

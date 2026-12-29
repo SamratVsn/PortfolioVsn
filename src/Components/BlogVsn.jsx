@@ -139,7 +139,7 @@ const BlogVsn = () => {
           </>
         }
       >
-        <div className="overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="overflow-hidden rounded-card border border-border bg-surface">
           <ResponsiveImage
             image={image('blogvsn-b1')}
             alt="BlogVsn Platform"
@@ -154,11 +154,11 @@ const BlogVsn = () => {
             Blogger API, so writing stays in a familiar editor while the site ships as a static React build on Vercel.
           </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Card variant="subtle" padding="sm">
+            <Card variant="quiet" padding="sm">
               <p className="mb-2 text-small font-semibold text-accent-text">Performance</p>
               <p className="text-small text-slate-400">A static React build served by Vercel, with content fetched from the Blogger API at request time.</p>
             </Card>
-            <Card variant="subtle" padding="sm">
+            <Card variant="quiet" padding="sm">
               <p className="mb-2 text-small font-semibold text-accent-text">Authentication</p>
               <p className="text-small text-slate-400">Google Identity Services handles sign-in; the app never sees the Google password. The signed-in state is local and does not protect content.</p>
             </Card>
@@ -207,7 +207,7 @@ const BlogVsn = () => {
 
             {activeTab === 'challenges' && (
               <div className="space-y-4">
-                <div className="rounded-xl border border-amber-900/50 bg-amber-900/10 p-5">
+                <div className="rounded-card border border-amber-900/50 bg-amber-900/10 p-5">
                   <h4 className="mb-2 text-small font-semibold text-amber-200">API Key in the Client</h4>
                   <p className="text-small text-slate-400">
                     The Blogger API key is part of the browser request URL. A static
@@ -215,7 +215,7 @@ const BlogVsn = () => {
                     boundary, but it would add a server this project does not have.
                   </p>
                 </div>
-                <div className="rounded-xl border border-amber-900/50 bg-amber-900/10 p-5">
+                <div className="rounded-card border border-amber-900/50 bg-amber-900/10 p-5">
                   <h4 className="mb-2 text-small font-semibold text-amber-200">HTML Excerpts</h4>
                   <p className="text-small text-slate-400">
                     Post content arrives as HTML and is truncated as a string before
@@ -223,7 +223,7 @@ const BlogVsn = () => {
                     would sanitise the HTML and truncate on a parsed boundary instead.
                   </p>
                 </div>
-                <div className="rounded-xl border border-amber-900/50 bg-amber-900/10 p-5">
+                <div className="rounded-card border border-amber-900/50 bg-amber-900/10 p-5">
                   <h4 className="mb-2 text-small font-semibold text-amber-200">Session Persistence</h4>
                   <p className="text-small text-slate-400">
                     The signed-in state is kept in localStorage so a reload does not sign

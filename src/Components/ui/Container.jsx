@@ -3,7 +3,7 @@ import { cn } from "./cn";
 // The single container ladder. Widths come from the --container-* theme
 // tokens in index.css, so the page rhythm is tunable in one place.
 const variants = {
-  prose: "max-w-prose 2xl:max-w-4xl",
+  prose: "max-w-measure",
   narrow: "max-w-4xl xl:max-w-5xl",
   default:
     "max-w-page xl:max-w-page-wide 2xl:max-w-page-ultra min-[1920px]:max-w-page-max",

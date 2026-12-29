@@ -111,7 +111,7 @@ function JuiceTracker() {
         summary="A small Kotlin app for logging juice combinations — and a deliberate exercise in Compose/View interoperability with Room and StateFlow."
         actions={[{ href: REPO_URL, label: 'View Code', icon: Github, primary: true }]}
         banner={
-          <div className="relative overflow-hidden rounded-2xl border border-border">
+          <div className="relative overflow-hidden rounded-panel border border-border">
             <ResponsiveImage
               image={image('juiceposter')}
               alt="Juice Tracker app poster"
@@ -150,7 +150,7 @@ function JuiceTracker() {
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-xl border border-border bg-surface p-4 transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+              className="group flex items-center justify-between rounded-card border border-border bg-surface p-4 transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
             >
               <span className="text-small font-medium text-slate-300">View full README</span>
               <ArrowUpRight size={16} aria-hidden="true" className="text-slate-400 transition-colors group-hover:text-accent-soft" />
@@ -166,11 +166,11 @@ function JuiceTracker() {
             StateFlow state.
           </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Card variant="subtle" padding="sm">
+            <Card variant="quiet" padding="sm">
               <p className="mb-2 text-small font-semibold text-accent-text">Views → Compose</p>
               <p className="text-small text-slate-400">Demonstrates a real migration path from XML Views to Jetpack Compose, mixing both in one app.</p>
             </Card>
-            <Card variant="subtle" padding="sm">
+            <Card variant="quiet" padding="sm">
               <p className="mb-2 text-small font-semibold text-accent-text">Local-first</p>
               <p className="text-small text-slate-400">All data stays on-device in a Room database — no network layer, instant responsiveness.</p>
             </Card>
@@ -226,15 +226,15 @@ function JuiceTracker() {
                     <Layers size={16} aria-hidden="true" className="text-accent-text" /> Layered Architecture
                   </h3>
                   <div className="space-y-3">
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-1 text-small font-semibold text-paper">Presentation Layer</p>
                       <p className="text-small text-slate-400">Activities, Fragments, and Compose UI observe ViewModel state via StateFlow.</p>
                     </Card>
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-1 text-small font-semibold text-paper">ViewModel Layer</p>
                       <p className="text-small text-slate-400">Exposes UI state and business actions while keeping the UI free of persistence logic.</p>
                     </Card>
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-1 text-small font-semibold text-paper">Data Layer</p>
                       <p className="text-small text-slate-400">Room entities, DAOs, and database handle all local persistence.</p>
                     </Card>
@@ -246,11 +246,11 @@ function JuiceTracker() {
                     <Boxes size={16} aria-hidden="true" className="text-accent-text" /> UI Interoperability
                   </h3>
                   <div className="space-y-3">
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-2 text-small font-semibold text-paper">Compose in a RecyclerView</p>
                       <p className="text-small text-slate-400">Composable items are embedded directly inside View-based lists, proving incremental adoption works.</p>
                     </Card>
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-2 text-small font-semibold text-paper">Incremental Migration</p>
                       <p className="text-small text-slate-400">XML screens coexist with Compose elements, mirroring how real apps adopt Compose gradually.</p>
                     </Card>
@@ -262,11 +262,11 @@ function JuiceTracker() {
                     <GitBranch size={16} aria-hidden="true" className="text-accent-text" /> Design Principles
                   </h3>
                   <div className="space-y-3">
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-2 text-small font-semibold text-paper">MVVM with StateFlow</p>
                       <p className="text-small text-slate-400">Single source of truth flows from Room through ViewModels to the UI reactively.</p>
                     </Card>
-                    <Card variant="subtle" padding="sm">
+                    <Card variant="quiet" padding="sm">
                       <p className="mb-2 text-small font-semibold text-paper">Local-first Design</p>
                       <p className="text-small text-slate-400">No network layer — every interaction is instantly reflected from the local database.</p>
                     </Card>
@@ -290,7 +290,7 @@ function JuiceTracker() {
                       { label: 'Asynchrony', value: 'Kotlin Coroutines & StateFlow' },
                       { label: 'Prerequisite', value: 'Android SDK 33+' },
                     ].map((item) => (
-                      <div key={item.label} className="flex justify-between gap-4 rounded-xl border border-border p-3">
+                      <div key={item.label} className="flex justify-between gap-4 rounded-card border border-border p-3">
                         <dt className="text-small text-slate-400">{item.label}</dt>
                         <dd className="text-right text-small font-medium text-slate-300">{item.value}</dd>
                       </div>
@@ -302,7 +302,7 @@ function JuiceTracker() {
                   <h3 className="text-h4 font-semibold text-paper">Libraries Used</h3>
                   <dl className="space-y-2">
                     {LIBRARIES.map((lib) => (
-                      <div key={lib.name} className="flex justify-between gap-4 rounded-xl border border-border p-3">
+                      <div key={lib.name} className="flex justify-between gap-4 rounded-card border border-border p-3">
                         <dt className="font-mono text-small text-slate-300">{lib.name}</dt>
                         <dd className="text-right text-small text-slate-400">{lib.purpose}</dd>
                       </div>
@@ -310,7 +310,7 @@ function JuiceTracker() {
                   </dl>
                 </div>
 
-                <div className="rounded-xl border border-accent-border bg-accent-muted p-4">
+                <div className="rounded-card border border-accent-border bg-accent-muted p-4">
                   <p className="mb-2 text-small font-semibold text-accent-text">Roadmap</p>
                   <p className="text-small text-slate-400">
                     Fully migrating remaining Views to Compose, adding recipe templates, image support, and

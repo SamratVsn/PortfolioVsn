@@ -28,7 +28,7 @@ export function SpecList({ items }) {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded text-accent-text transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                className="rounded-control text-accent-text transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
               >
                 {item.value}
               </a>

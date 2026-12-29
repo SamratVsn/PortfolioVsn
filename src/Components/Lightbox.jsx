@@ -83,7 +83,7 @@ export default function Lightbox({ image, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="w-full max-w-3xl space-y-4 rounded-xl border border-border-strong bg-canvas p-4 shadow-2xl sm:p-6"
+        className="w-full max-w-3xl space-y-4 rounded-card border border-border-strong bg-canvas p-4 shadow-2xl sm:p-6"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-border pb-3">
@@ -95,7 +95,7 @@ export default function Lightbox({ image, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close image viewer"
-            className="shrink-0 rounded p-1.5 text-slate-400 transition-colors hover:bg-surface hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+            className="shrink-0 rounded-control p-1.5 text-slate-400 transition-colors hover:bg-surface hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
           >
             <X size={20} aria-hidden="true" />
           </button>
@@ -105,7 +105,7 @@ export default function Lightbox({ image, onClose }) {
           image={image.src}
           alt={alt}
           sizes="(min-width: 768px) 768px, 100vw"
-          className="mx-auto max-h-[70vh] w-auto max-w-full rounded-lg border border-border object-contain"
+          className="mx-auto max-h-[70vh] w-auto max-w-full rounded-control border border-border object-contain"
         />
 
         {image.desc && (

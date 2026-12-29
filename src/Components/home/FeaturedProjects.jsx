@@ -57,9 +57,9 @@ const SECONDARY = [
 function PhoneShot({ image: img, alt, sizes, className = "" }) {
   return (
     <div
-      className={`relative rounded-[1.5rem] border border-border-strong bg-canvas p-1.5 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.9)] ${className}`}
+      className={`relative rounded-panel border border-border-strong bg-canvas p-1.5 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.9)] ${className}`}
     >
-      <div className="relative overflow-hidden rounded-[1.15rem] bg-black">
+      <div className="relative overflow-hidden rounded-card bg-black">
         <ResponsiveImage
           image={img}
           alt={alt}
@@ -101,7 +101,7 @@ function ArchitectureTradeoff({ note, compact = false }) {
       }`}
     >
       <div>
-        <dt className="font-mono text-label font-medium uppercase tracking-[0.14em] text-steel">
+        <dt className="font-mono text-label font-medium uppercase tracking-label text-steel">
           Architecture
         </dt>
         <dd className="mt-1.5 text-small leading-relaxed text-slate-400">
@@ -109,7 +109,7 @@ function ArchitectureTradeoff({ note, compact = false }) {
         </dd>
       </div>
       <div>
-        <dt className="font-mono text-label font-medium uppercase tracking-[0.14em] text-steel">
+        <dt className="font-mono text-label font-medium uppercase tracking-label text-steel">
           Trade-off
         </dt>
         <dd className="mt-1.5 text-small leading-relaxed text-slate-400">
@@ -123,7 +123,7 @@ function ArchitectureTradeoff({ note, compact = false }) {
 function ProjectLink({ link }) {
   const Icon = link.icon;
   const className =
-    "inline-flex min-h-11 items-center gap-1.5 rounded text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft";
+    "inline-flex min-h-11 items-center gap-1.5 rounded-control px-2 -mx-2 text-small font-medium text-slate-300 transition-colors hover:bg-elevated hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft";
 
   if (link.to) {
     return (
@@ -152,14 +152,14 @@ function ProjectLink({ link }) {
 
 function AvalokanFeature() {
   return (
-    <article className="overflow-hidden rounded-2xl border border-border bg-surface">
+    <article className="overflow-hidden rounded-panel border border-border bg-surface">
       <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
         <div className="min-w-0 p-6 sm:p-8 lg:p-10">
           <div className="flex flex-wrap items-center gap-3">
             <StatusPill tone="accent">
               {avalokan.status.replace(" - ", " · ")}
             </StatusPill>
-            <span className="font-mono text-label uppercase tracking-[0.14em] text-slate-500">
+            <span className="font-mono text-label uppercase tracking-label text-slate-500">
               Flagship build
             </span>
           </div>
@@ -167,7 +167,7 @@ function AvalokanFeature() {
           <h3 className="mt-5 font-display text-h2 font-semibold text-paper">
             <Link
               to={avalokan.path}
-              className="rounded transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
+              className="rounded-control transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
             >
               Avalokan
             </Link>
@@ -175,11 +175,11 @@ function AvalokanFeature() {
           <p className="mt-1 text-small font-medium text-accent-text">
             Nepal Heritage Explorer
           </p>
-          <p className="mt-4 max-w-lg text-pretty text-body text-slate-400">
+          <p className="mt-4 max-w-measure text-pretty text-body text-slate-400">
             {avalokan.thesis}
           </p>
 
-          <h4 className="mt-7 font-mono text-label font-medium uppercase tracking-[0.14em] text-slate-500">
+          <h4 className="mt-7 font-mono text-label font-medium uppercase tracking-label text-slate-500">
             What I built
           </h4>
           <div className="mt-3">
@@ -236,10 +236,10 @@ function SecondaryProject({ entry }) {
   const { project } = entry;
 
   return (
-    <article className="group min-w-0">
+    <article className="group min-w-0 rounded-card border border-border bg-surface p-4 transition-colors duration-200 hover:border-border-strong focus-within:border-accent-soft focus-within:ring-1 focus-within:ring-accent-soft/50 sm:p-5">
       <Link
         to={project.path}
-        className="block overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
+        className="block overflow-hidden rounded-control border border-border bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
         aria-label={`View project: ${project.title}`}
       >
         <div className="relative flex h-64 items-end justify-center overflow-hidden bg-[radial-gradient(ellipse_70%_70%_at_50%_0%,rgba(37,99,235,0.14),transparent_65%)] pt-9 sm:h-72">
@@ -247,7 +247,7 @@ function SecondaryProject({ entry }) {
             aria-hidden="true"
             className="blueprint-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_30%,#000_10%,transparent_75%)]"
           />
-          <div className="relative w-[10rem] translate-y-5 transition-transform duration-500 ease-out group-hover:translate-y-3 sm:w-[11rem]">
+          <div className="relative w-[10rem] translate-y-5 transition-transform duration-500 ease-out motion-safe:group-hover:translate-y-3 sm:w-[11rem]">
             <PhoneShot
               image={image(project.id === "todo" ? "todo-home" : "themovie-movieposter")}
               alt={`${project.title} app home screen`}
@@ -266,12 +266,12 @@ function SecondaryProject({ entry }) {
         <h3 className="mt-3 font-display text-h3 font-semibold text-paper">
           <Link
             to={project.path}
-            className="rounded transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
+            className="rounded-control transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
           >
             {project.title}
           </Link>
         </h3>
-        <p className="mt-2 max-w-lg text-pretty text-body text-slate-400">
+        <p className="mt-2 max-w-measure text-pretty text-body text-slate-400">
           {project.thesis}
         </p>
 
@@ -301,7 +301,7 @@ function SecondaryProject({ entry }) {
 
 function CurrentBuildCard({ build }) {
   return (
-    <article className="flex min-w-0 flex-col border-t border-border pt-5">
+    <article className="flex min-w-0 flex-col rounded-card border border-border bg-canvas p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-small text-slate-500">{build.kind}</span>
         <StatusPill tone="neutral">{build.status}</StatusPill>
@@ -328,7 +328,6 @@ export default function FeaturedProjects() {
   return (
     <Section
       id="projects"
-      divided
       spacing="loose"
       aria-labelledby="work-heading"
       className="scroll-mt-24"
@@ -366,7 +365,7 @@ export default function FeaturedProjects() {
 
         <Link
           to="/projects"
-          className="mt-10 inline-flex min-h-11 items-center gap-1 rounded text-small font-medium text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+          className="-mx-2 mt-10 inline-flex min-h-11 items-center gap-1 rounded-control px-2 text-small font-medium text-slate-400 transition-colors hover:bg-surface hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
         >
           All projects <ArrowUpRight size={13} aria-hidden="true" />
         </Link>

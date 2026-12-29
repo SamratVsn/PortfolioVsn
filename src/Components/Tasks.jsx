@@ -215,7 +215,7 @@ function Tasks() {
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-xl border border-border bg-surface p-4 transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+              className="group flex items-center justify-between rounded-card border border-border bg-surface p-4 transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
             >
               <span className="text-small font-medium text-slate-300">View full README</span>
               <ArrowUpRight size={16} aria-hidden="true" className="text-slate-400 transition-colors group-hover:text-accent-soft" />
@@ -223,7 +223,7 @@ function Tasks() {
           </>
         }
       >
-        <div className="mx-auto w-full max-w-[320px] overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="mx-auto w-full max-w-[320px] overflow-hidden rounded-card border border-border bg-surface">
           <button
             type="button"
             onClick={() =>
@@ -251,11 +251,11 @@ function Tasks() {
             backed by a clean MVVM + Repository architecture with Room and DataStore persistence.
           </p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Card variant="subtle" padding="sm">
+            <Card variant="quiet" padding="sm">
               <p className="mb-2 text-small font-semibold text-accent-text">Focus Sessions</p>
               <p className="text-small text-slate-400">Pomodoro-style timer with customizable durations (15m, 25m, 45m, 60m) for deep-work productivity.</p>
             </Card>
-            <Card variant="subtle" padding="sm">
+            <Card variant="quiet" padding="sm">
               <p className="mb-2 text-small font-semibold text-accent-text">Category Management</p>
               <p className="text-small text-slate-400">Pre-populated categories (Study, Work, etc.) with the ability to add and safely delete custom ones.</p>
             </Card>
@@ -317,7 +317,7 @@ function Tasks() {
                   </h3>
                   <div className="space-y-3">
                     {LAYERS.map((layer) => (
-                      <Card key={layer.name} variant="subtle" padding="sm">
+                      <Card key={layer.name} variant="quiet" padding="sm">
                         <p className="mb-1 text-small font-semibold text-paper">{layer.name}</p>
                         <p className="text-small text-slate-400">{layer.detail}</p>
                       </Card>
@@ -329,7 +329,7 @@ function Tasks() {
                   <h3 className="flex items-center gap-2 text-h4 font-semibold text-paper">
                     <FolderTree size={16} aria-hidden="true" className="text-accent-text" /> Project Structure
                   </h3>
-                  <pre className="overflow-x-auto rounded-xl border border-border bg-canvas p-4 font-mono text-small leading-relaxed text-slate-400">
+                  <pre className="overflow-x-auto rounded-card border border-border bg-canvas p-4 font-mono text-small leading-relaxed text-slate-400">
                     <code>{`app/
 ├── data/             // Database entities, DAOs, Repositories & DataStore
 ├── ui/
@@ -352,7 +352,7 @@ function Tasks() {
                   </h3>
                   <div className="space-y-3">
                     {ROADMAP.map((item) => (
-                      <Card key={item.title} variant="subtle" padding="sm">
+                      <Card key={item.title} variant="quiet" padding="sm">
                         <p className="mb-1 flex items-center gap-2 text-small font-semibold text-paper">
                           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
                           {item.title}
@@ -374,7 +374,7 @@ function Tasks() {
                       { label: 'Kotlin Version', value: '2.2.10' },
                       { label: 'Build Tool', value: 'Gradle 9.3.1' },
                     ].map((item) => (
-                      <div key={item.label} className="flex justify-between gap-4 rounded-xl border border-border p-3">
+                      <div key={item.label} className="flex justify-between gap-4 rounded-card border border-border p-3">
                         <dt className="text-small text-slate-400">{item.label}</dt>
                         <dd className="text-right text-small font-medium text-slate-300">{item.value}</dd>
                       </div>
@@ -386,7 +386,7 @@ function Tasks() {
                   <h3 className="text-h4 font-semibold text-paper">Libraries Used</h3>
                   <dl className="space-y-2">
                     {LIBRARIES.map((lib) => (
-                      <div key={lib.name} className="flex justify-between gap-4 rounded-xl border border-border p-3">
+                      <div key={lib.name} className="flex justify-between gap-4 rounded-card border border-border p-3">
                         <dt className="font-mono text-small text-slate-300">{lib.name}</dt>
                         <dd className="text-right text-small text-slate-400">{lib.purpose}</dd>
                       </div>

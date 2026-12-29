@@ -7,7 +7,6 @@ export default function EthosSection() {
   return (
     <Section
       id="ethos"
-      divided
       spacing="loose"
       aria-labelledby="ethos-heading"
       className="scroll-mt-24"
@@ -41,7 +40,7 @@ export default function EthosSection() {
             </dl>
 
             <div className="mt-10 border-t border-border pt-6">
-              <p className="font-mono text-label font-medium uppercase tracking-[0.14em] text-steel">
+              <p className="font-mono text-label font-medium uppercase tracking-label text-steel">
                 Paired with the work
               </p>
               <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2">

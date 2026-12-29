@@ -345,9 +345,9 @@ export default function Avalokan() {
         <Container className="relative py-12 sm:py-16">
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-1.5 text-small text-slate-500">
-              <li><Link to="/" className="rounded transition-colors hover:text-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft">Home</Link></li>
+              <li><Link to="/" className="rounded-control transition-colors hover:text-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft">Home</Link></li>
               <li aria-hidden="true" className="text-slate-700">/</li>
-              <li><Link to="/projects" className="rounded transition-colors hover:text-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft">Projects</Link></li>
+              <li><Link to="/projects" className="rounded-control transition-colors hover:text-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft">Projects</Link></li>
               <li aria-hidden="true" className="text-slate-700">/</li>
               <li><span aria-current="page" className="text-slate-400">Avalokan</span></li>
             </ol>
@@ -370,10 +370,10 @@ export default function Avalokan() {
                 <span style={{ color: TERRA }}>.</span>
               </h1>
 
-              <p className="mt-4 max-w-xl text-body-lg font-medium text-slate-300">
+              <p className="mt-4 max-w-measure text-body-lg font-medium text-slate-300">
                 Discover Nepal. Explore its heritage. Experience its stories.
               </p>
-              <p className="mt-3 max-w-xl text-body text-slate-400">
+              <p className="mt-3 max-w-measure text-body text-slate-400">
                 A native Android heritage explorer for Nepal — historical places, cultural
                 stories, festivals, and the details worth knowing before you go. Built with
                 Kotlin, Jetpack Compose, and Material 3, backed by Firebase and cached offline
@@ -383,7 +383,7 @@ export default function Avalokan() {
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
                   href={APK_URL}
-                  className="inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-small font-semibold transition-all active:scale-[0.97]"
+                  className="inline-flex items-center gap-2 rounded-control px-5 py-2.5 text-small font-semibold transition-all motion-safe:active:scale-[0.97]"
                   style={{ backgroundColor: 'var(--p-accent)', color: 'var(--p-ink)' }}
                 >
                   <Download size={15} aria-hidden="true" /> Download APK
@@ -391,7 +391,7 @@ export default function Avalokan() {
                 <button
                   type="button"
                   onClick={playFilm}
-                  className="inline-flex items-center gap-2 rounded-lg border border-border-strong px-5 py-2.5 text-small font-semibold text-slate-200 transition-all hover:border-border-strong hover:text-paper active:scale-[0.97]"
+                  className="inline-flex items-center gap-2 rounded-control border border-border-strong px-5 py-2.5 text-small font-semibold text-slate-200 transition-all hover:border-border-strong hover:text-paper motion-safe:active:scale-[0.97]"
                 >
                   <Play size={15} fill="currentColor" aria-hidden="true" /> Watch launch film
                 </button>
@@ -399,7 +399,7 @@ export default function Avalokan() {
                   href={REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg px-2 py-2.5 text-small font-semibold text-slate-400 transition-colors hover:text-paper"
+                  className="inline-flex items-center gap-2 rounded-control px-2 py-2.5 text-small font-semibold text-slate-400 transition-colors hover:text-paper"
                   aria-label="View Avalokan source on GitHub"
                 >
                   <Github size={15} aria-hidden="true" /> Source
@@ -413,7 +413,7 @@ export default function Avalokan() {
             {/* Logo poster */}
             <div className="lg:col-span-5">
               <div className="hero-enter-visual relative mx-auto max-w-[300px] lg:max-w-[360px]">
-                <div className="relative overflow-hidden rounded-[1.5rem] border border-border-strong bg-paper">
+                <div className="relative overflow-hidden rounded-panel border border-border-strong bg-paper">
                   <ResponsiveImage
                     image={image('avalokan-logo')}
                     alt="Avalokan logo — Nepal Heritage Explorer"
@@ -437,7 +437,7 @@ export default function Avalokan() {
               { k: 'Offline-first', v: 'Reads after first sync' },
               { k: 'API 24+', v: 'Android support' },
             ].map((stat) => (
-              <div key={stat.v} className="rounded-xl border border-border bg-surface/40 px-4 py-3">
+              <div key={stat.v} className="rounded-card border border-border bg-surface px-4 py-3">
                 <dd className="text-h4 font-bold tracking-tight text-paper">{stat.k}</dd>
                 <dt className="mt-0.5 text-label tracking-normal text-slate-400">{stat.v}</dt>
               </div>
@@ -464,7 +464,7 @@ export default function Avalokan() {
                 </a>
               </div>
 
-              <div className="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-2xl border border-border bg-black">
+              <div className="relative mx-auto w-full max-w-[360px] overflow-hidden rounded-panel border border-border bg-black">
                 <video
                   ref={videoRef}
                   poster="/media/avalokan-poster.jpg"
@@ -512,7 +512,7 @@ export default function Avalokan() {
               </p>
 
               <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
-                <Card variant="subtle" padding="sm">
+                <Card variant="quiet" padding="sm">
                   <p className="mb-2 text-small font-semibold" style={{ color: SAGE }}>
                     Content that feels curated
                   </p>
@@ -521,7 +521,7 @@ export default function Avalokan() {
                     own editorial layout instead of one generic detail screen.
                   </p>
                 </Card>
-                <Card variant="subtle" padding="sm">
+                <Card variant="quiet" padding="sm">
                   <p className="mb-2 text-small font-semibold" style={{ color: TERRA }}>
                     Designed after the landscape
                   </p>
@@ -567,7 +567,7 @@ export default function Avalokan() {
                       </ul>
                     </div>
 
-                    <div className="rounded-xl border border-border bg-surface/40 p-5">
+                    <div className="rounded-card border border-border bg-surface p-5">
                       <p className="mb-1 text-small font-medium text-slate-300">The name matters</p>
                       <p className="text-small text-slate-400">
                         <em>Avalokan</em> (अवलोकन) means observation — looking closely at something
@@ -581,7 +581,7 @@ export default function Avalokan() {
                 {activeTab === 'features' && (
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     {FEATURES.map((feature) => (
-                      <Card key={feature.title} variant="subtle" interactive>
+                      <Card key={feature.title} variant="quiet" interactive>
                         <div className="flex items-start gap-3">
                           <feature.icon size={19} aria-hidden="true" className="mt-0.5 shrink-0" style={{ color: SAGE }} />
                           <div>
@@ -602,7 +602,7 @@ export default function Avalokan() {
                       </h3>
                       <div className="space-y-3">
                         {LAYERS.map((layer) => (
-                          <Card key={layer.name} variant="subtle" padding="sm">
+                          <Card key={layer.name} variant="quiet" padding="sm">
                             <p className="mb-1 text-small font-semibold text-paper">{layer.name}</p>
                             <p className="text-small text-slate-400">{layer.detail}</p>
                           </Card>
@@ -614,7 +614,7 @@ export default function Avalokan() {
                       <h3 className="flex items-center gap-2 text-h4 font-semibold text-paper">
                         <Database size={16} aria-hidden="true" style={{ color: SAGE }} /> Offline-first flow
                       </h3>
-                      <pre className="overflow-x-auto rounded-xl border border-border bg-canvas p-4 font-mono text-label tracking-normal leading-relaxed text-slate-400 sm:text-small">
+                      <pre className="overflow-x-auto rounded-card border border-border bg-canvas p-4 font-mono text-label tracking-normal leading-relaxed text-slate-400 sm:text-small">
                         <code>{`UI → ViewModel → Repository
 ├── Room       // cached reads, instant first paint
 └── Firestore  // snapshot listeners merge into Room
@@ -627,7 +627,7 @@ export default function Avalokan() {
                       <h3 className="flex items-center gap-2 text-h4 font-semibold text-paper">
                         <Cloud size={16} aria-hidden="true" style={{ color: SAGE }} /> Project structure
                       </h3>
-                      <pre className="overflow-x-auto rounded-xl border border-border bg-canvas p-4 font-mono text-label tracking-normal leading-relaxed text-slate-400 sm:text-small">
+                      <pre className="overflow-x-auto rounded-card border border-border bg-canvas p-4 font-mono text-label tracking-normal leading-relaxed text-slate-400 sm:text-small">
                         <code>{`app/src/main/java/com/example/avalokan/
 ├── MainActivity.kt          // entry, edge-to-edge, theme
 ├── AvalokanApp.kt           // scaffold, floating nav, NavHost
@@ -653,7 +653,7 @@ export default function Avalokan() {
                       </h3>
                       <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {ROADMAP_DONE.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5 rounded-lg border border-border bg-surface/40 p-3">
+                          <li key={item} className="flex items-start gap-2.5 rounded-control border border-border bg-surface p-3">
                             <Check size={14} aria-hidden="true" className="mt-0.5 shrink-0" style={{ color: SAGE }} />
                             <span className="text-small leading-snug text-slate-400">{item}</span>
                           </li>
@@ -667,7 +667,7 @@ export default function Avalokan() {
                       </h3>
                       <ul className="space-y-2.5">
                         {ROADMAP_NEXT.map((item) => (
-                          <li key={item} className="flex items-start gap-3 rounded-lg border border-border p-3">
+                          <li key={item} className="flex items-start gap-3 rounded-control border border-border p-3">
                             <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: TERRA }} />
                             <span className="text-small leading-snug text-slate-400">{item}</span>
                           </li>
@@ -719,8 +719,8 @@ export default function Avalokan() {
               <h2 className="text-h3 font-semibold text-paper">Design system</h2>
               <div className="flex flex-wrap gap-2">
                 {PALETTE.map((color) => (
-                  <div key={color.hex} className="flex items-center gap-2.5 rounded-lg border border-border bg-surface/40 px-3 py-2">
-                    <span aria-hidden="true" className="h-6 w-6 rounded-md border border-border-strong" style={{ backgroundColor: color.hex }} />
+                  <div key={color.hex} className="flex items-center gap-2.5 rounded-control border border-border bg-surface px-3 py-2">
+                    <span aria-hidden="true" className="h-6 w-6 rounded-control border border-border-strong" style={{ backgroundColor: color.hex }} />
                     <span className="text-small text-slate-300">{color.name}</span>
                     <span className="font-mono text-label tracking-normal text-slate-400">{color.hex}</span>
                   </div>
@@ -732,7 +732,7 @@ export default function Avalokan() {
                   { icon: Layers, k: 'Layout', v: '8dp grid, floating bottom bar' },
                   { icon: Smartphone, k: 'Window', v: 'Edge-to-edge with correct insets' },
                 ].map((item) => (
-                  <Card key={item.k} variant="subtle" padding="md">
+                  <Card key={item.k} variant="quiet" padding="md">
                     <item.icon size={16} aria-hidden="true" style={{ color: SAGE }} className="mb-2" />
                     <p className="mb-1 text-small font-medium text-slate-400">{item.k}</p>
                     <p className="text-small text-slate-300">{item.v}</p>
@@ -758,7 +758,7 @@ export default function Avalokan() {
 
             <a
               href={APK_URL}
-              className="flex flex-col gap-1 rounded-xl p-4 transition-all active:scale-[0.97]"
+              className="flex flex-col gap-1 rounded-card p-4 transition-all motion-safe:active:scale-[0.97]"
               style={{ backgroundColor: 'var(--p-accent)', color: 'var(--p-ink)' }}
             >
               <span className="flex items-center justify-center gap-2 text-small font-bold">
@@ -773,7 +773,7 @@ export default function Avalokan() {
               href={RELEASE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-xl border border-border bg-surface/40 p-4 transition-all hover:border-border-strong"
+              className="group flex items-center justify-between rounded-card border border-border bg-surface p-4 transition-all hover:border-border-strong"
             >
               <span className="text-small font-medium text-slate-300">Release notes</span>
               <ArrowUpRight size={16} aria-hidden="true" className="text-slate-400 transition-colors group-hover:text-paper" />
@@ -783,7 +783,7 @@ export default function Avalokan() {
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-xl border border-border-strong bg-surface/50 p-4 text-small font-semibold text-slate-200 transition-all hover:border-border-strong hover:text-paper active:scale-[0.97]"
+              className="flex items-center justify-center gap-2 rounded-card border border-border-strong bg-surface p-4 text-small font-semibold text-slate-200 transition-all hover:border-border-strong hover:text-paper motion-safe:active:scale-[0.97]"
             >
               <Github size={16} aria-hidden="true" /> Open on GitHub
             </a>
@@ -791,7 +791,7 @@ export default function Avalokan() {
             <a
               href={FILM_URL}
               download
-              className="group flex items-center justify-between rounded-xl border border-border bg-surface/40 p-4 transition-all hover:border-border-strong"
+              className="group flex items-center justify-between rounded-card border border-border bg-surface p-4 transition-all hover:border-border-strong"
             >
               <span className="flex items-center gap-2 text-small font-medium text-slate-300">
                 <Video size={15} aria-hidden="true" style={{ color: TERRA }} /> Download launch film
@@ -803,7 +803,7 @@ export default function Avalokan() {
               href={`${REPO_URL}#readme`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-xl border border-border bg-surface/40 p-4 transition-all hover:border-border-strong"
+              className="group flex items-center justify-between rounded-card border border-border bg-surface p-4 transition-all hover:border-border-strong"
             >
               <span className="text-small font-medium text-slate-300">Read the full README</span>
               <ArrowUpRight size={16} aria-hidden="true" className="text-slate-400 transition-colors group-hover:text-paper" />
@@ -829,7 +829,7 @@ export default function Avalokan() {
               <Link
                 key={item.path}
                 to={item.path}
-                className="group rounded-xl border border-border bg-surface/40 p-5 transition-all hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                className="group rounded-card border border-border bg-surface p-5 transition-all hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -844,7 +844,7 @@ export default function Avalokan() {
                   <ArrowUpRight
                     size={16}
                     aria-hidden="true"
-                    className="mt-1 shrink-0 text-slate-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-paper"
+                    className="mt-1 shrink-0 text-slate-400 transition-all motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5 group-hover:text-paper"
                   />
                 </div>
               </Link>

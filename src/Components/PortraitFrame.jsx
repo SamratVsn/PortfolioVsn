@@ -25,8 +25,8 @@ export default function PortraitFrame({
         className="pointer-events-none absolute -inset-8 -z-10 rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.22),rgba(37,99,235,0.08)_55%,transparent_100%)] blur-2xl"
       />
 
-      <div className="relative rounded-[1.35rem] border border-border bg-canvas p-1.5 steel-rim sm:p-2">
-        <div className="relative overflow-hidden rounded-[0.95rem] bg-canvas">
+      <div className="relative rounded-panel border border-border bg-canvas p-1.5 steel-rim sm:p-2">
+        <div className="relative overflow-hidden rounded-card bg-canvas">
           <ResponsiveImage
             image={portrait}
             alt={alt}

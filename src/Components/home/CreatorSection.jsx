@@ -32,7 +32,7 @@ export default function CreatorSection() {
               }`}
             >
               <div className="flex items-baseline justify-between gap-4">
-                <span className="font-mono text-label font-medium uppercase tracking-[0.14em] text-steel">
+                <span className="font-mono text-label font-medium uppercase tracking-label text-steel">
                   0{index + 1}
                 </span>
                 <span className="text-right text-small text-slate-500">
@@ -46,7 +46,7 @@ export default function CreatorSection() {
 
               {channel.feature && (
                 <p className="mt-3">
-                  <span className="inline-flex items-center rounded-md border border-accent-border bg-accent-muted px-2 py-0.5 text-label font-medium text-accent-text">
+                  <span className="inline-flex items-center rounded-control border border-accent-border bg-accent-muted px-2 py-0.5 text-label font-medium text-accent-text">
                     {channel.feature}
                   </span>
                 </p>
@@ -63,7 +63,7 @@ export default function CreatorSection() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1 rounded text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-control text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
                   >
                     {link.label}
                     <ArrowUpRight size={13} aria-hidden="true" />

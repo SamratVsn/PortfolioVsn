@@ -80,7 +80,6 @@ function Home() {
         {/* ═══ About — four sides ══════════════════════════════════════════ */}
         <Section
           id="about"
-          divided
           spacing="loose"
           aria-labelledby="about-heading"
           className="scroll-mt-24"
@@ -118,7 +117,7 @@ function Home() {
                       className="border-t border-border pt-4"
                     >
                       <dt>
-                        <span className="block font-mono text-label font-medium uppercase tracking-[0.14em] text-steel">
+                        <span className="block font-mono text-label font-medium uppercase tracking-label text-steel">
                           {side.label}
                         </span>
                         <span className="mt-1.5 block font-display text-h4 font-semibold leading-snug text-paper">
@@ -134,7 +133,7 @@ function Home() {
 
                 <Link
                   to="/about"
-                  className="mt-7 inline-flex min-h-11 items-center gap-1.5 rounded text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                  className="mt-7 inline-flex min-h-11 items-center gap-1.5 rounded-control text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
                 >
                   More about me
                   <ArrowUpRight size={13} aria-hidden="true" />
@@ -167,7 +166,7 @@ function Home() {
           <Container>
             <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
               <div>
-                <p className="mb-3 font-mono text-label font-medium uppercase tracking-[0.16em] text-steel">
+                <p className="mb-3 font-mono text-label font-medium uppercase tracking-label text-steel">
                   Contact
                 </p>
                 <h2
@@ -184,7 +183,7 @@ function Home() {
                 </p>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="mt-6 inline-flex min-h-11 items-center gap-2 rounded text-small font-medium text-accent-text transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-control text-small font-medium text-accent-text transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
                 >
                   <Mail size={15} aria-hidden="true" />
                   {SITE.email}

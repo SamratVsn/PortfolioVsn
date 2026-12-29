@@ -23,7 +23,7 @@ export default function Breadcrumb({ items = [] }) {
               ) : (
                 <Link
                   to={item.to}
-                  className="rounded transition-colors hover:text-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                  className="rounded-control transition-colors hover:text-slate-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
                 >
                   {item.label}
                 </Link>

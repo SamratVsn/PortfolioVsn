@@ -110,7 +110,7 @@ export default function This() {
             {TECH_STACK.map((tech) => (
               <Card key={tech.name} interactive>
                 <div className="flex items-start gap-4">
-                  <div className="rounded-lg bg-elevated p-2 text-slate-400">
+                  <div className="rounded-control bg-elevated p-2 text-slate-400">
                     <tech.icon size={24} aria-hidden="true" />
                   </div>
                   <div>
@@ -146,7 +146,7 @@ export default function This() {
           title="Interested in the architecture?"
           className="border-t border-border pt-12"
         >
-          <p className="max-w-xl text-body text-slate-400">
+          <p className="max-w-measure text-body text-slate-400">
             This codebase covers prerendering, hydration, SEO schema, performance budgets, and a Cloudflare
             static deployment. Feel free to explore the source and architecture.
           </p>

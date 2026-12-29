@@ -53,7 +53,7 @@ function Testimonial({ testimonial }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`View ${name}'s LinkedIn profile (opens in a new tab)`}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border text-slate-400 transition-colors hover:border-accent-border hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control border border-border text-slate-400 transition-colors hover:border-accent-border hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
           >
             <FaLinkedin size={14} aria-hidden="true" />
           </a>

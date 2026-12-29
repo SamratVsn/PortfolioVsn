@@ -7,7 +7,7 @@ export default function PageHeader({ title, description }) {
         {title}
       </h1>
       {description && (
-        <p className="max-w-2xl text-pretty text-body-lg text-slate-400">{description}</p>
+        <p className="max-w-measure text-pretty text-body-lg text-slate-400">{description}</p>
       )}
     </div>
   );
