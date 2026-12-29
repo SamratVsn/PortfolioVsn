@@ -62,7 +62,7 @@ export default function Footer() {
               Kotlin Talks. Building resilient software from Kotlin to the core.
             </p>
             <p className="mt-4 font-mono text-label uppercase tracking-[0.14em] text-slate-500">
-              Engineer · Student · Creator · Seeker
+              Engineer · Student · Creator · Ethos
             </p>
           </div>
 

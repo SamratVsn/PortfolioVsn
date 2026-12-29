@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { Mail, Github, Linkedin, MapPin, ArrowUpRight, ArrowRight } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import Header from '../Components/Header';
@@ -46,7 +47,7 @@ const FORM_FIELD_CLASS =
 const LABEL_CLASS = 'mb-2 block text-small font-medium text-slate-400';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', message: '', website: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState(null);
@@ -89,6 +90,14 @@ const Contact = () => {
   const handleSubmit = useCallback((e) => {
     e.preventDefault();
 
+    // Honeypot: real visitors never fill this off-screen field. Pretend the
+    // message succeeded so bots get no signal and no EmailJS request is made.
+    if (formDataRef.current.website) {
+      setSending(false);
+      setSent(true);
+      return;
+    }
+
     // Validate here rather than relying on the browser's native tooltips, so
     // every error is rendered once, associated with its field via
     // aria-describedby, and announced through the live status region.
@@ -103,13 +112,14 @@ const Contact = () => {
     setError(null);
     if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
 
-    const payload = { ...formDataRef.current, time: new Date().toLocaleString() };
+    const { name, email, message } = formDataRef.current;
+    const payload = { name, email, message, time: new Date().toLocaleString() };
     emailjs.send(SERVICE_ID, TEMPLATE_ID, payload, { publicKey: PUBLIC_KEY })
       .then(() => {
         if (!mountedRef.current) return;
         setSending(false);
         setSent(true);
-        setFormData({ name: '', email: '', message: '' });
+        setFormData({ name: '', email: '', message: '', website: '' });
 
         if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
         feedbackTimerRef.current = setTimeout(() => {
@@ -226,6 +236,20 @@ const Contact = () => {
                     {sending ? 'Sending your message.' : ''}
                   </p>
 
+                  {/* Honeypot field — visually hidden and skipped by keyboard tab order. */}
+                  <div className="sr-only">
+                    <label htmlFor="website">Website</label>
+                    <input
+                      id="website"
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={handleChange}
+                    />
+                  </div>
+
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label htmlFor="name" className={LABEL_CLASS}>
@@ -301,7 +325,15 @@ const Contact = () => {
 
                   <div className="flex flex-col gap-4 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-small text-slate-500">
-                      No newsletter. No follow-up sequence.
+                      No newsletter. No follow-up sequence. Messages are delivered
+                      via EmailJS — see the{' '}
+                      <Link
+                        to="/privacy"
+                        className="rounded text-slate-400 underline decoration-border-strong underline-offset-2 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                      >
+                        Privacy Policy
+                      </Link>
+                      .
                     </p>
                     <button
                       type="submit"

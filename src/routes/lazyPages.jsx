@@ -66,7 +66,7 @@ export function routeKeys(pathname) {
 
   const project = clean.match(/^\/projects\/([^/]+)$/);
   if (project && PROJECT_SLUGS.has(project[1])) {
-    return ["projects", project[1]];
+    return [project[1]];
   }
 
   return ["not-found"];

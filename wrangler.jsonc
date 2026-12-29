@@ -22,8 +22,8 @@
   // Serve the apex domain directly from this Worker's static assets.
   // www already has a proxied DNS record, so it is attached as a zone route
   // instead of a second custom domain (custom domains reject existing records).
-  // Every page declares the apex as canonical; a Cloudflare Redirect Rule can
-  // turn www into a hard 301 to the apex later if preferred.
+  // Every page declares the apex as canonical; a live Cloudflare Redirect Rule
+  // 301s www to the apex.
   "routes": [
     {
       "pattern": "samratparajuli.com",

@@ -69,7 +69,8 @@ export function resolveSEO({
 } = {}) {
   const t = title || SITE.title;
   const d = description || SITE.description;
-  const ou = ogUrl || SITE.url;
+  // A noindex page (the 404) must not claim the homepage as its og:url.
+  const ou = ogUrl || (noindex ? null : SITE.url);
   return {
     t,
     d,
@@ -111,17 +112,23 @@ export function seoHeadTags(props = {}) {
     { tag: "meta", attrs: { property: "og:image:type", content: r.imageType } },
     { tag: "meta", attrs: { property: "og:image:width", content: String(r.imageWidth) } },
     { tag: "meta", attrs: { property: "og:image:height", content: String(r.imageHeight) } },
-    { tag: "meta", attrs: { property: "og:image:alt", content: r.imageAlt } },
-    { tag: "meta", attrs: { property: "og:url", content: r.ou } },
+    { tag: "meta", attrs: { property: "og:image:alt", content: r.imageAlt } }
+  );
+  if (r.ou) {
+    tags.push({ tag: "meta", attrs: { property: "og:url", content: r.ou } });
+  }
+  tags.push(
     { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
     { tag: "meta", attrs: { name: "twitter:title", content: r.ot } },
     { tag: "meta", attrs: { name: "twitter:description", content: r.od } },
     { tag: "meta", attrs: { name: "twitter:image", content: r.oi } },
     { tag: "meta", attrs: { name: "twitter:image:width", content: String(r.imageWidth) } },
     { tag: "meta", attrs: { name: "twitter:image:height", content: String(r.imageHeight) } },
-    { tag: "meta", attrs: { name: "twitter:image:alt", content: r.imageAlt } },
-    { tag: "meta", attrs: { name: "twitter:url", content: r.ou } }
+    { tag: "meta", attrs: { name: "twitter:image:alt", content: r.imageAlt } }
   );
+  if (r.ou) {
+    tags.push({ tag: "meta", attrs: { name: "twitter:url", content: r.ou } });
+  }
 
   for (const schema of siteSchemas(props)) {
     tags.push({
@@ -227,7 +234,6 @@ export function applySeoToDocument(props = {}) {
   upsertMeta(head, metaSelectors["og:image:width"], String(r.imageWidth), "property", "og:image:width");
   upsertMeta(head, metaSelectors["og:image:height"], String(r.imageHeight), "property", "og:image:height");
   upsertMeta(head, metaSelectors["og:image:alt"], r.imageAlt, "property", "og:image:alt");
-  upsertMeta(head, metaSelectors["og:url"], r.ou, "property", "og:url");
   upsertMeta(head, metaSelectors["twitter:card"], "summary_large_image", "name", "twitter:card");
   upsertMeta(head, metaSelectors["twitter:title"], r.ot, "name", "twitter:title");
   upsertMeta(head, metaSelectors["twitter:description"], r.od, "name", "twitter:description");
@@ -235,7 +241,14 @@ export function applySeoToDocument(props = {}) {
   upsertMeta(head, metaSelectors["twitter:image:width"], String(r.imageWidth), "name", "twitter:image:width");
   upsertMeta(head, metaSelectors["twitter:image:height"], String(r.imageHeight), "name", "twitter:image:height");
   upsertMeta(head, metaSelectors["twitter:image:alt"], r.imageAlt, "name", "twitter:image:alt");
-  upsertMeta(head, metaSelectors["twitter:url"], r.ou, "name", "twitter:url");
+  if (r.ou) {
+    upsertMeta(head, metaSelectors["og:url"], r.ou, "property", "og:url");
+    upsertMeta(head, metaSelectors["twitter:url"], r.ou, "name", "twitter:url");
+  } else {
+    head
+      .querySelectorAll('meta[property="og:url"], meta[name="twitter:url"]')
+      .forEach((el) => el.remove());
+  }
 
   let canonical = head.querySelector('link[rel="canonical"]');
   if (!r.canonical) {

@@ -1,4 +1,5 @@
-// WCAG gate: runs axe-core on every public route at desktop and mobile widths.
+// WCAG gate: runs axe-core on every route (including the 404 page) at desktop
+// and mobile widths.
 // Only serious and critical violations fail the build; moderate/minor are
 // printed as warnings so they stay visible without blocking unrelated work.
 //
@@ -89,14 +90,13 @@ async function main() {
     args: ["--no-sandbox", "--disable-dev-shm-usage", "--font-render-hinting=none"],
   });
 
-  const publicRoutes = routes.filter((route) => route.id !== "not-found");
   const report = { generatedAt: new Date().toISOString(), viewports: VIEWPORTS, results: [] };
   let failures = 0;
   let warnings = 0;
 
   try {
     for (const viewport of VIEWPORTS) {
-      for (const route of publicRoutes) {
+      for (const route of routes) {
         const page = await browser.newPage();
         await page.setViewport({
           width: viewport.width,
@@ -173,7 +173,7 @@ async function main() {
   );
 
   console.log(
-    `\nAxe checked ${publicRoutes.length} routes x ${VIEWPORTS.length} viewports: ${failures} serious/critical, ${warnings} advisory.`
+    `\nAxe checked ${routes.length} routes x ${VIEWPORTS.length} viewports: ${failures} serious/critical, ${warnings} advisory.`
   );
   if (failures > 0) process.exit(1);
 }

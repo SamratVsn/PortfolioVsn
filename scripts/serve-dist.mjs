@@ -107,7 +107,10 @@ const server = http.createServer((request, response) => {
   }
 
   const asset = path.join(distDir, pathname);
-  const safe = asset.startsWith(distDir) && fs.existsSync(asset) && fs.statSync(asset).isFile();
+  const safe =
+    (asset === distDir || asset.startsWith(distDir + path.sep)) &&
+    fs.existsSync(asset) &&
+    fs.statSync(asset).isFile();
   if (safe) {
     send(request, response, 200, asset);
     return;

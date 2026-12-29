@@ -42,7 +42,7 @@ const testimonials = [
   },
   {
     quote:
-      "Samrat is a passionate learner and someone who pushes himself a lot, and take on multiple challenges. His combination of tech, and spirituality will surely take him far in life. I would recommend any person/companies to give Samrat a try on project that you are thinking to build.",
+      "Samrat is a passionate learner who pushes himself and takes on multiple challenges. His combination of tech and spirituality will surely take him far in life. I would recommend that any person or company give Samrat a try on the project they are thinking of building.",
     name: "Bibek Dhakal",
     role: "Product Manager / Mentor",
     linkedinUrl: "https://www.linkedin.com/in/bibekdhkl/",

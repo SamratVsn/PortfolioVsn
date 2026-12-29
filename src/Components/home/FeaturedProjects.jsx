@@ -18,7 +18,8 @@ const movie = byId("themovie");
 
 const AVALOKAN_APK =
   "https://github.com/SamratVsn/Avalokan/releases/download/v1.0.0/avalokan1.0.0.apk";
-const TASKS_RELEASE = "https://github.com/SamratVsn/Tasks/releases/latest";
+const TASKS_RELEASE =
+  "https://github.com/SamratVsn/Tasks/releases/latest/download/Tasks.apk";
 
 // Short, factual summaries drawn from each project's documented decisions.
 const SECONDARY = [

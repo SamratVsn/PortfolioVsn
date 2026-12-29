@@ -1,8 +1,8 @@
 // Single route manifest.
 //
-// Three consumers read this file: React Router (src/App.jsx and
-// src/Pages/Projects.jsx), the prerenderer + sitemap (scripts/routes.mjs), and
-// the build-time Cloudflare hosting-config check in scripts/prerender.mjs.
+// Three consumers read this file: React Router (src/App.jsx), the prerenderer +
+// sitemap (scripts/routes.mjs), and the build-time Cloudflare hosting-config
+// check in scripts/prerender.mjs.
 // Public URLs are intentionally unchanged; this file only removes the manual
 // duplication.
 //
@@ -54,8 +54,8 @@ export const STATIC_ROUTES = [
   },
 ];
 
-// `slug` is the nested React Router segment under /projects; `url` is the
-// public clean URL used by the prerender, sitemap and hosting config.
+// `url` is both the React Router path and the public clean URL used by the
+// prerender, sitemap and hosting config. `slug` identifies the project.
 export const PROJECT_ROUTES = [
   {
     id: "avalokan",

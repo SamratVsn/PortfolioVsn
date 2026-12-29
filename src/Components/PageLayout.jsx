@@ -3,9 +3,7 @@ import Footer from './Footer'
 import BackgroundFX from './BackgroundFX'
 import { PageTransition } from './PageTransition'
 
-// Kept free of framer-motion so routes that do not animate (the projects index,
-// most case studies) never download the motion bundle. Pages that use motion
-// wrap themselves in MotionProvider.
+// Kept free of animation libraries so pages never download a motion bundle.
 export const PageLayout = ({ children, className = "" }) => {
   return (
     <div className={`relative flex min-h-screen flex-col overflow-x-clip bg-canvas text-slate-300 selection:bg-accent/20 selection:text-paper ${className}`}>

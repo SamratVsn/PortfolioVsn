@@ -182,6 +182,9 @@ for (const route of routes) {
     if (!/<meta[^>]*name="robots"[^>]*content="noindex/i.test(html)) {
       fail(`${routeLabel}: 404 must be noindex`);
     }
+    if (/<meta[^>]*(?:property="og:url"|name="twitter:url")/i.test(html)) {
+      fail(`${routeLabel}: 404 must not declare og:url or twitter:url`);
+    }
   } else {
     if (canonicalTags.length !== 1) {
       fail(`${routeLabel}: expected exactly 1 canonical, found ${canonicalTags.length}`);

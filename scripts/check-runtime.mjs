@@ -2,7 +2,10 @@
 //   - hydration must not log React mismatch errors
 //   - CLS must stay <= 0.05 at mobile width
 //   - homepage pre-interaction images must stay <= 400 kB (mobile and desktop)
-//   - prefers-reduced-motion must collapse CSS transitions/animations
+//   - unknown paths get a hard 404 with the standalone 404 page, both on
+//     direct load and on client-side navigation
+//   - prefers-reduced-motion must collapse CSS transitions/animations, and the
+//     404 page stays visible without motion
 //
 // Usage: npm run build && node scripts/check-runtime.mjs
 // This is intentionally a gate: a failure means a real user-visible regression.
@@ -92,12 +95,11 @@ async function main() {
   });
 
   let failures = 0;
-  const publicRoutes = routes.filter((route) => route.id !== "not-found");
 
   try {
     // ── Hydration + CLS, mobile ─────────────────────────────────────────────
     console.log("Hydration and CLS (mobile 390x844):");
-    for (const route of publicRoutes) {
+    for (const route of routes) {
       const page = await browser.newPage();
       const errors = [];
       page.on("console", (message) => {
@@ -138,6 +140,100 @@ async function main() {
       } else {
         failures += 1;
         console.log(`  FAIL ${route.url.padEnd(24)} ${problems.join("; ")}`);
+      }
+      await page.close();
+    }
+
+    // ── Unknown routes: hard 404 + hydration parity ─────────────────────────
+    console.log("\nUnknown routes (direct load must render the 404 page):");
+    const readNotFound = () =>
+      ({
+        h1: document.querySelector("main h1")?.textContent?.trim() || "",
+        mainLength: (document.getElementById("main-content")?.textContent || "").trim().length,
+        rootChildren: document.getElementById("root")?.childElementCount || 0,
+        robots: document.querySelector('meta[name="robots"]')?.getAttribute("content") || "",
+        canonical: document.querySelector('link[rel="canonical"]')?.getAttribute("href") || null,
+        ogUrl: document.querySelector('meta[property="og:url"]')?.getAttribute("content") || null,
+        title: document.title,
+      });
+
+    for (const unknownPath of ["/unknown", "/projects/unknown", "/projects/unknown/extra"]) {
+      const page = await browser.newPage();
+      const errors = [];
+      page.on("console", (message) => {
+        if (message.type() === "error" && HYDRATION_PATTERNS.some((p) => p.test(message.text()))) {
+          errors.push(message.text());
+        }
+      });
+      page.on("pageerror", (error) => errors.push(String(error)));
+
+      const response = await page.goto(`${BASE}${unknownPath}`, {
+        waitUntil: "networkidle2",
+        timeout: 60000,
+      });
+      await settle(page);
+      const result = await page.evaluate(readNotFound);
+      const status = response?.status() ?? 0;
+      const problems = [];
+      if (status !== 404) problems.push(`HTTP ${status} (expected 404)`);
+      if (errors.length > 0) problems.push(`runtime error: ${errors[0].slice(0, 160)}`);
+      if (!/^404/.test(result.h1)) problems.push(`missing 404 h1 (got "${result.h1}")`);
+      if (result.mainLength === 0) problems.push("<main> is empty");
+      if (result.rootChildren === 0) problems.push("#root is empty");
+      if (!/noindex/i.test(result.robots)) {
+        problems.push(`robots is "${result.robots}" (expected noindex)`);
+      }
+      if (result.canonical) problems.push(`unexpected canonical ${result.canonical}`);
+      if (result.ogUrl) problems.push(`unexpected og:url ${result.ogUrl}`);
+
+      if (problems.length === 0) {
+        console.log(`  ok   ${unknownPath.padEnd(28)} HTTP 404, 404 page`);
+      } else {
+        failures += 1;
+        console.log(`  FAIL ${unknownPath.padEnd(28)} ${problems.join("; ")}`);
+      }
+      await page.close();
+    }
+
+    // Client-side navigation into an unknown project path must swap to the 404
+    // view and drop the homepage's indexable title/canonical metadata.
+    console.log("\nClient-side navigation into unknown route:");
+    {
+      const page = await browser.newPage();
+      const errors = [];
+      page.on("console", (message) => {
+        if (message.type() === "error" && HYDRATION_PATTERNS.some((p) => p.test(message.text()))) {
+          errors.push(message.text());
+        }
+      });
+      page.on("pageerror", (error) => errors.push(String(error)));
+
+      await page.goto(`${BASE}/`, { waitUntil: "networkidle2", timeout: 60000 });
+      await settle(page);
+      await page.evaluate(() => {
+        window.history.pushState({}, "", "/projects/unknown");
+        window.dispatchEvent(new PopStateEvent("popstate"));
+      });
+      await settle(page);
+      const result = await page.evaluate(readNotFound);
+      const problems = [];
+      if (errors.length > 0) problems.push(`runtime error: ${errors[0].slice(0, 160)}`);
+      if (!/^404/.test(result.h1)) problems.push(`missing 404 h1 (got "${result.h1}")`);
+      if (result.mainLength === 0) problems.push("<main> is empty");
+      if (!/noindex/i.test(result.robots)) {
+        problems.push(`robots is "${result.robots}" (expected noindex)`);
+      }
+      if (result.canonical) problems.push(`unexpected canonical ${result.canonical}`);
+      if (result.ogUrl) problems.push(`unexpected og:url ${result.ogUrl}`);
+      if (!/404|Not Found/i.test(result.title)) {
+        problems.push(`title not updated to 404 view ("${result.title}")`);
+      }
+
+      if (problems.length === 0) {
+        console.log("  ok   /projects/unknown rendered 404 view without homepage metadata");
+      } else {
+        failures += 1;
+        console.log(`  FAIL /projects/unknown ${problems.join("; ")}`);
       }
       await page.close();
     }
@@ -206,6 +302,33 @@ async function main() {
       failures += 1;
       console.log(
         `  FAIL reduced motion matches=${motion.matches}, ${longDurations.length} element(s) still animate`
+      );
+    }
+
+    await motionPage.goto(`${BASE}/404`, { waitUntil: "networkidle2", timeout: 60000 });
+    await settle(motionPage);
+    const notFoundMotion = await motionPage.evaluate(() => {
+      const heading = document.querySelector("main h1");
+      if (!heading) return null;
+      const style = getComputedStyle(heading);
+      return {
+        opacity: Number.parseFloat(style.opacity),
+        transform: style.transform,
+        text: heading.textContent.trim(),
+      };
+    });
+    const notFoundVisible =
+      notFoundMotion &&
+      /^404/.test(notFoundMotion.text) &&
+      notFoundMotion.opacity >= 0.99 &&
+      (notFoundMotion.transform === "none" ||
+        notFoundMotion.transform === "matrix(1, 0, 0, 1, 0, 0)");
+    if (notFoundVisible) {
+      console.log("  ok   /404 heading visible with no motion transform");
+    } else {
+      failures += 1;
+      console.log(
+        `  FAIL /404 heading not statically visible: ${JSON.stringify(notFoundMotion)}`
       );
     }
     await motionPage.close();

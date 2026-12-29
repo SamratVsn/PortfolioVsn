@@ -1,18 +1,7 @@
-import { Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
 import SEO from '../Components/SEO';
 import ProjectGrid from '../Components/projectGrid';
 import PageLayout from '../Components/PageLayout';
-import RouteFallback from '../Components/RouteFallback';
-import { lazyPage } from '../routes/lazyPages';
-import { PROJECT_ROUTES } from '../content/routes';
 import { SITE } from '../content/site';
-
-// One lazy component per case study. The registry resolves these through the
-// same preload path used by the prerenderer and hydration.
-const PROJECT_COMPONENTS = Object.fromEntries(
-  PROJECT_ROUTES.map((route) => [route.id, lazyPage(route.id)])
-);
 
 const TITLE = 'Projects | Samrat Parajuli — Android, Flutter & Web Builds';
 const DESCRIPTION =
@@ -32,28 +21,13 @@ const Projects = () => {
 
   return (
     <PageLayout>
-      <Suspense fallback={<RouteFallback />}>
-        <Routes>
-          <Route
-            index
-            element={
-              <>
-                <SEO
-                  title={TITLE}
-                  description={DESCRIPTION}
-                  ogUrl={`${SITE.origin}/projects`}
-                  schema={[projectsSchema]}
-                />
-                <ProjectGrid />
-              </>
-            }
-          />
-          {PROJECT_ROUTES.map((route) => {
-            const Project = PROJECT_COMPONENTS[route.id];
-            return <Route key={route.id} path={route.slug} element={<Project />} />;
-          })}
-        </Routes>
-      </Suspense>
+      <SEO
+        title={TITLE}
+        description={DESCRIPTION}
+        ogUrl={`${SITE.origin}/projects`}
+        schema={[projectsSchema]}
+      />
+      <ProjectGrid />
     </PageLayout>
   );
 };
