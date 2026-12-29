@@ -43,8 +43,8 @@ export default function Hero() {
             I build native Android and cross-platform apps with Kotlin, Jetpack
             Compose, and Flutter, and study Computer Engineering at NCE,
             Lalitpur. I write Kotlin Talks and build in public on LinkedIn,
-            while Sanskrit study and a daily sitting practice keep the work
-            grounded.
+            while reading spiritual books and a daily sitting practice keep the
+            work grounded.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">

@@ -2,7 +2,7 @@ import { createServer } from "vite";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { routes, buildSitemap } from "./routes.mjs";
+import { routes, buildSitemap, SITE_ORIGIN } from "./routes.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -160,7 +160,21 @@ function checkHostingConfig() {
     requireCsp("form-action", "'self'");
     requireCsp("frame-ancestors", "'self'");
     if (/script-src[^;]*('unsafe-inline'|'unsafe-eval'|sha256-)/.test(csp)) {
-      problems.push("_headers CSP: script-src must stay 'self' only (no inline scripts/hashes/eval)");
+      problems.push("_headers CSP: script-src must not allow inline scripts, hashes, or eval");
+    }
+    const allowedScriptSources = new Set([
+      "script-src",
+      "'self'",
+      "https://static.cloudflareinsights.com",
+    ]);
+    const unexpectedScriptSources = (cspDirectives["script-src"] || "")
+      .split(/\s+/)
+      .filter(Boolean)
+      .filter((token) => !allowedScriptSources.has(token));
+    if (unexpectedScriptSources.length > 0) {
+      problems.push(
+        `_headers CSP: script-src has unexpected source(s): ${unexpectedScriptSources.join(", ")}`
+      );
     }
     if (!security["referrer-policy"]) problems.push("_headers /*: missing Referrer-Policy");
     if (security["x-content-type-options"] !== "nosniff") {
@@ -231,6 +245,15 @@ function checkHostingConfig() {
       }
       if (assets.not_found_handling !== "404-page") {
         problems.push("wrangler.jsonc assets.not_found_handling: expected 404-page");
+      }
+      const canonicalHost = new URL(SITE_ORIGIN).hostname;
+      const customDomains = (Array.isArray(config.routes) ? config.routes : [])
+        .filter((route) => route && route.custom_domain === true)
+        .map((route) => String(route.pattern || "").replace(/^https?:\/\//, "").replace(/\/$/, ""));
+      if (!customDomains.includes(canonicalHost)) {
+        problems.push(
+          `wrangler.jsonc routes: missing custom_domain route for ${canonicalHost}`
+        );
       }
     } catch (error) {
       problems.push(`wrangler.jsonc: invalid JSON (${error.message})`);

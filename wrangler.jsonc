@@ -18,5 +18,20 @@
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  // Serve the apex domain directly from this Worker's static assets.
+  // www already has a proxied DNS record, so it is attached as a zone route
+  // instead of a second custom domain (custom domains reject existing records).
+  // Every page declares the apex as canonical; a Cloudflare Redirect Rule can
+  // turn www into a hard 301 to the apex later if preferred.
+  "routes": [
+    {
+      "pattern": "samratparajuli.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.samratparajuli.com/*",
+      "zone_name": "samratparajuli.com"
+    }
+  ]
 }

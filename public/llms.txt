@@ -20,7 +20,7 @@
 
 - **Developer:** Native Android first (Kotlin, Jetpack Compose, Material 3, MVVM/Clean Architecture, Room, Hilt, Coroutines/Flow, Firebase/Firestore), Flutter + Kotlin Spring Boot client work, and React/Vite/Tailwind/Supabase web builds.
 - **Student:** First-semester Computer Engineering at NCE (IOE, Lalitpur); NEB Grade 12 graduate; former Class Representative; BarCamp Kathmandu speaker.
-- **Creator:** Kotlin Talks by Samrat (short Reels/Facebook/X videos; Episode 3 covers type inference), LinkedIn build-in-public notes and student reflections (DevFest Nepal, CNCF Kathmandu, Hive Talks), and longer essays on Medium, Dev.to, and the blog.
+- **Creator:** Kotlin Talks by Samrat (short Reels/Facebook/X videos; Episode 3 on Instagram covers type inference: https://www.instagram.com/p/DhhxThNPgp_/), LinkedIn build-in-public notes and student reflections (DevFest Nepal, CNCF Kathmandu, Hive Talks), and longer essays on Medium, Dev.to, and the blog.
 - **Ethos:** An understated inner practice — intention, patience, humility, and engineering as sadhana — paired with the builds Sankalpa and Avalokan.
 
 ## Tech Stack

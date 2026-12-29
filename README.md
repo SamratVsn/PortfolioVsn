@@ -107,8 +107,9 @@ Hosted on Cloudflare Workers static assets with no Worker script:
   `.html` paths, `/index.html`, and `/home` to canonical clean URLs. There is no
   catch-all redirect, so static assets are never shadowed
 - `public/_headers` (copied to `dist/_headers`) sets security headers including a
-  strict CSP (`script-src 'self'`), revalidation caching for prerendered HTML, and
-  immutable caching for hashed `/assets/*`
+  strict CSP (`script-src 'self'` plus Cloudflare's Web Analytics beacon host),
+  revalidation caching for prerendered HTML, and immutable caching for hashed
+  `/assets/*`
 
 Build and deploy with Wrangler:
 
@@ -117,8 +118,8 @@ npm run build
 npx wrangler deploy
 ```
 
-`vercel.json` remains in the repository only as a legacy artifact and is no longer
-used by the build or hosting configuration.
+The deployment target is configured in `wrangler.jsonc`; no Worker script is
+required.
 
 ## SEO
 

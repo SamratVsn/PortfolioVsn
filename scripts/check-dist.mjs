@@ -92,8 +92,8 @@ if (routeHtmlFiles.length !== routes.length) {
 
 // ── Cloudflare headers, CSP, and inline scripts ─────────────────────────────
 // The palette is fixed (no runtime accent seed), so there are no inline
-// executable scripts and the CSP can stay script-src 'self'. JSON-LD blocks
-// are data, not script, and are allowed.
+// executable scripts. script-src stays 'self' plus Cloudflare's injected Web
+// Analytics beacon host. JSON-LD blocks are data, not script, and are allowed.
 const homeHtml = fs.readFileSync(path.join(distDir, "index.html"), "utf-8");
 const headersFile = path.join(distDir, "_headers");
 if (!existsFile(headersFile)) {
@@ -104,19 +104,35 @@ if (!existsFile(headersFile)) {
   const scriptSrc = csp.match(/script-src ([^;]+)/)?.[1] || "";
   if (!csp) {
     fail("dist/_headers: missing Content-Security-Policy");
-  } else if (!/\b'self'/.test(scriptSrc)) {
+  } else if (!scriptSrc.includes("'self'")) {
     fail("dist/_headers: CSP script-src must include 'self'");
   } else if (/'unsafe-inline'|'unsafe-eval'|sha256-/.test(scriptSrc)) {
     fail("dist/_headers: CSP script-src must not allow inline scripts, hashes, or eval");
   } else {
-    notes.push("CSP in _headers allows self-hosted scripts only");
+    const allowedScriptSources = new Set([
+      "'self'",
+      "https://static.cloudflareinsights.com",
+    ]);
+    const unexpected = scriptSrc
+      .trim()
+      .split(/\s+/)
+      .filter((token) => !allowedScriptSources.has(token));
+    if (unexpected.length > 0) {
+      fail(
+        `dist/_headers: CSP script-src has unexpected source(s): ${unexpected.join(", ")}`
+      );
+    } else {
+      notes.push(
+        "CSP in _headers allows self-hosted scripts and the Cloudflare Web Analytics beacon only"
+      );
+    }
   }
 }
 const inlineScripts = [...homeHtml.matchAll(/<script\b([^>]*)>/gi)]
   .map((match) => match[1])
   .filter((attrs) => !/\bsrc=/i.test(attrs) && !/type="application\/ld\+json"/i.test(attrs));
 if (inlineScripts.length > 0) {
-  fail(`index.html: found ${inlineScripts.length} inline executable <script> tag(s); CSP script-src 'self' forbids them`);
+  fail(`index.html: found ${inlineScripts.length} inline executable <script> tag(s); CSP script-src forbids them`);
 }
 
 // ── Head metadata, JSON-LD and internal links ───────────────────────────────

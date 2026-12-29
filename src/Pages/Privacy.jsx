@@ -59,11 +59,19 @@ const sections = [
     body: (
       <>
         <p>
-          This website does not currently load any third-party analytics or
-          tracking scripts (such as Google Analytics), and it does not set any
-          advertising or tracking cookies. If analytics is added in the future,
-          this page will be updated to explain exactly what is collected and
-          why before any change goes live.
+          This site uses Cloudflare Web Analytics, which Cloudflare
+          automatically injects into pages served through its proxy. It
+          collects aggregated page-view and performance metrics — such as the
+          page path, referrer, device type, and Core Web Vitals — without
+          advertising or tracking cookies and without building a cross-site
+          profile of you. I use it only to understand which pages are useful
+          and how the site performs; Cloudflare processes the data under its
+          own privacy policy.
+        </p>
+        <p>
+          I do not use Google Analytics or other third-party advertising
+          trackers. If data practices change, this page will be updated before
+          the change goes live.
         </p>
       </>
     ),
@@ -76,7 +84,9 @@ const sections = [
         <p>
           Fonts are self-hosted from this site, so viewing pages does not send
           requests to Google Fonts or other third-party font services. The
-          contact form uses EmailJS to deliver messages. Outbound links (GitHub,
+          contact form uses EmailJS to deliver messages, and Cloudflare Web
+          Analytics loads a small beacon script from{" "}
+          <code>static.cloudflareinsights.com</code>. Outbound links (GitHub,
           LinkedIn, Medium, Dev.to, X, the blog, and similar) are governed by
           those services' privacy policies, not this one.
         </p>
@@ -120,7 +130,7 @@ const sections = [
 
 export default function Privacy() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-canvas text-slate-400 selection:bg-accent/20 selection:text-accent">
+    <div className="min-h-screen overflow-x-hidden bg-canvas text-slate-400 selection:bg-accent/20 selection:text-paper">
       <SEO
         title="Privacy Policy | Samrat Parajuli"
         description="Privacy Policy for the portfolio website of Samrat Parajuli (SamratVsn) — what data this site processes, what it never collects, and why."
@@ -138,7 +148,7 @@ export default function Privacy() {
             mainEntity: {
               '@type': 'WebPageElement',
               name: 'Privacy Policy',
-              description: 'This website does not load third-party analytics or tracking scripts, does not set advertising cookies, and processes only voluntarily submitted contact form data via EmailJS and standard server logs via Cloudflare hosting.',
+              description: 'This website uses cookieless Cloudflare Web Analytics for aggregated page-view and performance metrics, processes voluntarily submitted contact form data via EmailJS, and keeps standard server logs via Cloudflare hosting.',
             },
           },
         ]}

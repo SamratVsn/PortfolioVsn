@@ -109,7 +109,7 @@ export const FOUR_SIDES = [
     id: "ethos",
     label: "Inner Compass",
     title: "Engineering as a daily practice.",
-    body: "Sanskrit study, quiet reflection, and a simple sitting practice keep the work grounded. Understated on the outside, steady on the inside.",
+    body: "Reading spiritual books, quiet reflection, and a simple sitting practice keep the work grounded. Understated on the outside, steady on the inside.",
   },
 ];
 
@@ -138,7 +138,13 @@ export const CREATOR = {
       format: "Short-form video · Instagram Reels, Facebook, X",
       body: "Small, practical Kotlin explainers for people learning Android. Episode 3 covers type inference — what the compiler can work out on its own, and when to write the type anyway.",
       feature: "Episode 3 · Type inference",
-      links: [{ label: "Follow on X", href: "https://x.com/SamratVsn" }],
+      links: [
+        {
+          label: "Watch Episode 3 on Instagram",
+          href: "https://www.instagram.com/p/DhhxThNPgp_/",
+        },
+        { label: "Follow on X", href: "https://x.com/SamratVsn" },
+      ],
     },
     {
       id: "linkedin",
@@ -164,7 +170,7 @@ export const CREATOR = {
 export const ETHOS = {
   statement: "The work is a practice, not a performance.",
   intro:
-    "The inner side of the work is quiet: attention, patience, and honesty about what I know. Sanskrit study and a simple sitting practice keep that steady. Nothing here is preached; it is simply how the work is approached.",
+    "The inner side of the work is quiet: attention, patience, and honesty about what I know. Reading spiritual books and a simple sitting practice keep that steady. Nothing here is preached; it is simply how the work is approached.",
   principles: [
     {
       title: "Intention",
@@ -180,7 +186,7 @@ export const ETHOS = {
     },
     {
       title: "Sadhana",
-      body: "Sanskrit study and daily sitting practice train the same attention that debugging and study ask for. The cushion and the editor are not separate.",
+      body: "Reading spiritual books and daily sitting practice train the same attention that debugging and study ask for. The cushion and the editor are not separate.",
     },
   ],
   pairings: [

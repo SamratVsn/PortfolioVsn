@@ -5,11 +5,14 @@
 # Format: a URL pattern line, then indented "Name: value" headers.
 
 # ── Security headers on every response ──────────────────────────────────────
-# script-src is 'self' only: there are no inline scripts in index.html, and the
-# JSON-LD blocks are application/ld+json (data, not executable scripts).
+# script-src is 'self' plus Cloudflare's Web Analytics beacon, which Cloudflare
+# automatically injects into proxied HTML. There are no inline scripts in
+# index.html, and the JSON-LD blocks are application/ld+json (data, not
+# executable scripts). Automatic Cloudflare Web Analytics reports to the
+# same-origin /cdn-cgi/rum endpoint, already covered by connect-src 'self'.
 # style-src needs 'unsafe-inline' because React sets inline style attributes.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), magnetometer=(), gyroscope=(), accelerometer=()
