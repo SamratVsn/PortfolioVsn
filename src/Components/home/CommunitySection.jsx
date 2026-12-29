@@ -3,6 +3,11 @@ import Container from "../ui/Container";
 
 const ROWS = [
   {
+    label: "Now",
+    title: "Learning Flutter and Spring Boot",
+    body: "Expanding past Android: Flutter (Dart) for cross-platform mobile apps and Spring Boot (Kotlin) for the backend behind them.",
+  },
+  {
     label: "Community",
     title: "Meetups and developer talks",
     body: "I join developer meetups and community events in Kathmandu to learn from the people building software around me.",

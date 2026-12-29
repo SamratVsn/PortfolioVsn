@@ -1,6 +1,9 @@
-// Minimal static server that mirrors the Vercel rewrites/redirects in
-// vercel.json. Used by the axe runner and Lighthouse CI so clean URLs resolve
-// exactly as they do in production.
+// Minimal static server that mirrors the Cloudflare Workers static assets
+// behavior configured in wrangler.jsonc: clean route URLs resolve to their
+// prerendered .html file (html_handling: "auto-trailing-slash"), legacy
+// redirects come from the shipped dist/_redirects, and unknown paths return
+// 404.html with a 404 status (not_found_handling: "404-page"). Used by the axe
+// runner and Lighthouse CI so clean URLs resolve exactly as in production.
 //
 // Usage: node scripts/serve-dist.mjs [port]
 
@@ -36,13 +39,26 @@ const MIME = {
 const routeFiles = new Map(routes.filter((route) => route.slug || route.file !== "404.html").map((route) => [route.url, route.file]));
 routeFiles.set("/404", "404.html");
 
-const redirects = new Map(
-  routes
-    .filter((route) => route.url !== "/" && route.file !== "404.html")
-    .map((route) => [`${route.url}.html`, route.url])
-);
-redirects.set("/index.html", "/");
-redirects.set("/home", "/");
+// Prefer the shipped dist/_redirects so this server exercises what Cloudflare
+// will parse; fall back to the route manifest in dev before a build exists.
+const redirects = new Map();
+const redirectsFile = path.join(distDir, "_redirects");
+if (fs.existsSync(redirectsFile)) {
+  for (const raw of fs.readFileSync(redirectsFile, "utf-8").split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    const [source, destination] = line.split(/\s+/);
+    if (source && destination && !source.includes("*")) redirects.set(source, destination);
+  }
+} else {
+  for (const route of routes) {
+    if (route.url !== "/" && route.file !== "404.html") {
+      redirects.set(`${route.url}.html`, route.url);
+    }
+  }
+  redirects.set("/index.html", "/");
+  redirects.set("/home", "/");
+}
 
 function send(request, response, status, file, { compress = true } = {}) {
   const extension = path.extname(file).toLowerCase();

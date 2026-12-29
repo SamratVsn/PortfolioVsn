@@ -166,7 +166,7 @@ export const PROJECTS = [
     title: "Tasks",
     thesis:
       "A local-first task manager that pairs Room persistence with Pomodoro focus sessions and a Compose interface.",
-    status: "Android - v2.1.0 released",
+    status: "Android - v1.1.0 → v2.1.0 released",
     problem:
       "I wanted a lightweight task manager and a real project to apply modern Android architecture.",
     solution:
@@ -492,16 +492,16 @@ export const PROJECTS = [
     title: "Portfolio Website",
     thesis:
       "This site: a prerendered React and Vite portfolio with a shared case-study system and a single SEO builder.",
-    status: "Web - live site",
+    status: "Web - live at samratparajuli.com",
     problem:
       "I needed a portfolio that looks professional and shows who I am without feeling generic.",
     solution:
-      "Built this site with React and Tailwind CSS, focusing on clean design and clear storytelling about my work.",
+      "Built this site with React, Vite, and Tailwind CSS, focusing on a restrained Deep Royal Blue and Nordic Steel design and clear storytelling about my work.",
     learning:
-      "Practiced React component design, responsive layouts, and making deliberate UX choices.",
-    tags: ["React", "Tailwind CSS", "Framer Motion"],
+      "Practiced React component design, prerendering, responsive layouts, and making deliberate UX choices.",
+    tags: ["React", "Vite", "Tailwind CSS"],
     github: "https://github.com/SamratVsn",
-    live: "https://www.samratparajuli0.com.np",
+    live: "https://samratparajuli.com",
     path: "/projects/this",
   },
   {

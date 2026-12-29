@@ -50,8 +50,8 @@ const BlogVsn = () => {
       <SEO
         title="BlogVsn — React Blog Platform | Samrat Parajuli"
         description="Blog platform that pairs a React 19 frontend with the Blogger API and Google sign-in, deployed on Vercel. Built by Samrat Parajuli."
-        ogUrl="https://www.samratparajuli0.com.np/projects/blogvsn"
-        ogImage="https://www.samratparajuli0.com.np/og/blogvsn.jpg"
+        ogUrl="https://samratparajuli.com/projects/blogvsn"
+        ogImage="https://samratparajuli.com/og/blogvsn.jpg"
         ogType="website"
         imageAlt="BlogVsn — React blog platform built by Samrat Parajuli"
         schema={[
@@ -59,15 +59,15 @@ const BlogVsn = () => {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.samratparajuli0.com.np/' },
-              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://www.samratparajuli0.com.np/projects' },
-              { '@type': 'ListItem', position: 3, name: 'BlogVsn Platform', item: 'https://www.samratparajuli0.com.np/projects/blogvsn' },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samratparajuli.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://samratparajuli.com/projects' },
+              { '@type': 'ListItem', position: 3, name: 'BlogVsn Platform', item: 'https://samratparajuli.com/projects/blogvsn' },
             ],
           },
           {
             '@context': 'https://schema.org',
             '@type': 'SoftwareApplication',
-            '@id': 'https://www.samratparajuli0.com.np/projects/blogvsn#app',
+            '@id': 'https://samratparajuli.com/projects/blogvsn#app',
             name: 'BlogVsn Platform',
             applicationCategory: 'WebApplication',
             operatingSystem: 'Web',
@@ -75,19 +75,19 @@ const BlogVsn = () => {
             description: 'Blog platform that pairs a React 19 frontend with the Blogger API and Google sign-in, deployed on Vercel.',
             url: LIVE_URL,
             codeRepository: REPO_URL,
-            author: { '@id': 'https://www.samratparajuli0.com.np/#person' },
+            author: { '@id': 'https://samratparajuli.com/#person' },
           },
           {
             '@context': 'https://schema.org',
             '@type': 'SoftwareSourceCode',
-            '@id': 'https://www.samratparajuli0.com.np/projects/blogvsn#source',
+            '@id': 'https://samratparajuli.com/projects/blogvsn#source',
             name: 'BlogVsn Platform',
             description:
               'React 19 source for the BlogVsn platform, a Blogger API frontend with Google sign-in.',
             codeRepository: REPO_URL,
             programmingLanguage: 'JavaScript',
             runtimePlatform: 'Web',
-            author: { '@id': 'https://www.samratparajuli0.com.np/#person' },
+            author: { '@id': 'https://samratparajuli.com/#person' },
           },
         ]}
       />

@@ -8,10 +8,10 @@ import Card from './ui/Card'
 import Button from './ui/Button'
 
 const TECH_STACK = [
-  { icon: Code2, name: 'React.js', detail: 'Component-based architecture & State Management' },
-  { icon: Palette, name: 'Tailwind CSS', detail: 'Design tokens & Utility-first styling' },
-  { icon: Layout, name: 'React Router', detail: 'Dynamic SPAs with client-side routing' },
-  { icon: Zap, name: 'Vercel', detail: 'Static deployment & CI/CD' },
+  { icon: Code2, name: 'React 19 + Vite 7', detail: 'Component architecture, prerendered static HTML, and hydrated routes' },
+  { icon: Palette, name: 'Tailwind CSS 4', detail: 'Deep Royal Blue & Nordic Steel design tokens with audited contrast' },
+  { icon: Layout, name: 'React Router 7', detail: 'Nested case-study routes, hash anchors, and a static 404 page' },
+  { icon: Zap, name: 'Cloudflare', detail: 'Static asset hosting with explicit cache, security, and redirect rules' },
 ]
 
 const TABS = [
@@ -27,8 +27,8 @@ export default function This() {
     <>
       <SEO
         title="How This Portfolio Is Built | Samrat Parajuli"
-        description="This portfolio website built with React, Framer Motion, and Tailwind CSS. Explore the architecture and design philosophy behind samratparajuli0.com.np."
-        ogUrl="https://www.samratparajuli0.com.np/projects/this"
+        description="This portfolio website built with React, Vite, and Tailwind CSS. Explore the architecture and design philosophy behind samratparajuli.com."
+        ogUrl="https://samratparajuli.com/projects/this"
         ogType="website"
         imageAlt="Developer portfolio built with React and Vite by Samrat Parajuli"
         schema={[
@@ -36,23 +36,23 @@ export default function This() {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.samratparajuli0.com.np/' },
-              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://www.samratparajuli0.com.np/projects' },
-              { '@type': 'ListItem', position: 3, name: 'This Portfolio', item: 'https://www.samratparajuli0.com.np/projects/this' },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samratparajuli.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://samratparajuli.com/projects' },
+              { '@type': 'ListItem', position: 3, name: 'This Portfolio', item: 'https://samratparajuli.com/projects/this' },
             ],
           },
           {
             '@context': 'https://schema.org',
             '@type': 'SoftwareApplication',
-            '@id': 'https://www.samratparajuli0.com.np/projects/this#app',
+            '@id': 'https://samratparajuli.com/projects/this#app',
             name: 'Developer Portfolio',
             applicationCategory: 'WebApplication',
             operatingSystem: 'Web',
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-            description: 'This portfolio website built with React, Framer Motion, and Tailwind CSS. Explore the architecture and design philosophy behind samratparajuli0.com.np.',
-            url: 'https://www.samratparajuli0.com.np/',
+            description: 'This portfolio website built with React, Vite, and Tailwind CSS. Explore the architecture and design philosophy behind samratparajuli.com.',
+            url: 'https://samratparajuli.com/',
             codeRepository: 'https://github.com/SamratVsn/devPortfoli0',
-            author: { '@id': 'https://www.samratparajuli0.com.np/#person' },
+            author: { '@id': 'https://samratparajuli.com/#person' },
           },
         ]}
       />
@@ -63,8 +63,8 @@ export default function This() {
           { label: 'Projects', to: '/projects' },
           { label: 'This Portfolio' },
         ]}
-        title="Modern portfolio architecture with zero friction."
-        summary="A fast, responsive, and beautifully designed portfolio website that showcases projects and work. Built to demonstrate modern React patterns and optimal performance."
+        title="A restrained portfolio engineered for clarity."
+        summary="A prerendered React and Vite site built around a Deep Royal Blue and Nordic Steel palette, honest case studies, and performance budgets enforced in CI."
         actions={[
           {
             href: 'https://github.com/SamratVsn/devPortfoli0',
@@ -80,10 +80,10 @@ export default function This() {
           <div className="space-y-10">
             <CaseStudySection title="Design Philosophy">
               <p className="max-w-2xl text-pretty text-body text-slate-400">
-                The core goal was to build a low-friction portfolio experience. By using React State management,
-                I eliminated unnecessary page refreshes, creating a fluid single-page application feel.
-                The design uses a custom slate palette to ensure code snippets and technical content remain
-                the primary focal point while maintaining visual hierarchy.
+                The core goal is a low-friction portfolio that stays readable. Every route is prerendered
+                to static HTML, then hydrated on the client, so search crawlers and visitors get real
+                markup without waiting on JavaScript. The palette is fixed to Deep Royal Blue and Nordic
+                Steel, with contrast audited in CI so hierarchy never depends on guesswork.
               </p>
             </CaseStudySection>
 
@@ -126,10 +126,10 @@ export default function This() {
         {activeTab === 'features' && (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {[
-              { title: 'Dynamic Routing', detail: 'React Router with nested layouts, catch-all 404 handling, and automatic scroll-to-top on navigation.' },
-              { title: 'Framer Motion', detail: 'Animated page transitions, scroll-triggered reveals, staggered animations, and smooth layout shifts.' },
-              { title: 'Responsive Design', detail: 'Adaptive grid system that responds seamlessly to all viewports without explicit media queries.' },
-              { title: 'Dark-Optimized', detail: 'Custom slate palette designed for reduced eye strain during extended reading sessions.' },
+              { title: 'Static-first routing', detail: 'Every route is prerendered to HTML with a matching 404 page; React Router hydrates in place and handles hash anchors.' },
+              { title: 'Restrained motion', detail: 'CSS-only entrance and route feedback that collapses under prefers-reduced-motion, with Framer Motion kept off the home page bundle.' },
+              { title: 'Responsive design', detail: 'A fluid layout built on shared section, container, and typography primitives that adapts from mobile to ultrawide.' },
+              { title: 'Accessible palette', detail: 'Fixed Deep Royal Blue and Nordic Steel tokens with verified WCAG AA contrast for text, controls, and states.' },
             ].map((feat, i) => (
               <Card key={feat.title} interactive>
                 <p className="mb-3 text-small font-medium text-slate-500">
@@ -147,8 +147,8 @@ export default function This() {
           className="border-t border-border pt-12"
         >
           <p className="max-w-xl text-body text-slate-400">
-            This codebase demonstrates modern React patterns, component composition, and performance optimization.
-            Feel free to explore the full source code and architecture.
+            This codebase covers prerendering, hydration, SEO schema, performance budgets, and a Cloudflare
+            static deployment. Feel free to explore the source and architecture.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Button

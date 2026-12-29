@@ -1,0 +1,32 @@
+# Cloudflare Workers static assets redirects (copied to dist/_redirects).
+#
+# Every prerendered route has a clean URL plus a matching .html file (e.g.
+# about.html is served at /about). These rules send visitors who arrive on the
+# legacy .html or /home URLs to the canonical clean URL with a permanent 301.
+#
+# Deliberately NO catch-all `/* /index.html 200` rule: _redirects is evaluated
+# before static assets, so a catch-all would shadow the prerendered .html
+# files and hashed /assets/* files. Clean URLs are resolved by
+# html_handling: "auto-trailing-slash" in wrangler.jsonc instead.
+#
+# Format: <source> <destination> [code]
+
+/index.html / 301
+/home / 301
+
+# Static routes
+/about.html /about 301
+/projects.html /projects 301
+/contact.html /contact 301
+/privacy.html /privacy 301
+
+# Case-study routes
+/projects/avalokan.html /projects/avalokan 301
+/projects/todo.html /projects/todo 301
+/projects/themovie.html /projects/themovie 301
+/projects/juicetracker.html /projects/juicetracker 301
+/projects/kathmandu.html /projects/kathmandu 301
+/projects/sms.html /projects/sms 301
+/projects/bmsk.html /projects/bmsk 301
+/projects/blogvsn.html /projects/blogvsn 301
+/projects/this.html /projects/this 301

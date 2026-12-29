@@ -5,9 +5,10 @@ export const buttonBase =
   "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft disabled:pointer-events-none disabled:opacity-60";
 
 export const buttonVariants = {
+  // #F1F5F9 on #2563EB (4.72:1) and #1D4ED8 on hover (6.12:1).
   primary: "bg-accent text-ink hover:bg-accent-hover",
   secondary:
-    "border border-border-strong text-slate-300 hover:border-accent-border hover:text-paper",
+    "border border-steel/60 bg-transparent text-steel-bright hover:border-steel-bright hover:bg-steel/10 hover:text-paper",
   ghost: "text-slate-400 hover:text-paper",
   danger: "border border-red-900/60 bg-red-950/30 text-red-300 hover:text-red-200",
 };

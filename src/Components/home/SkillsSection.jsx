@@ -15,8 +15,8 @@ export default function SkillsSection() {
       <Container>
         <SectionHeading
           id="skills-heading"
-          title="The stack behind the apps."
-          subtitle="Grouped by how I use it, not collected as a badge wall. Everything listed here appears in a project on this site."
+          title="The stack behind the software."
+          subtitle="Native Android first, then the cross-platform clients, services, and web builds around it. Grouped by how I use each tool, not collected as a badge wall."
         />
         <SkillGroups />
       </Container>

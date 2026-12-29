@@ -104,7 +104,7 @@ const LIBRARIES = [
 const DEVELOPER = [
   { label: 'Developer', value: 'Samrat Parajuli' },
   { label: 'GitHub', value: 'github.com/SamratVsn', href: 'https://github.com/SamratVsn' },
-  { label: 'Portfolio', value: 'samratparajuli0.com.np', href: 'https://www.samratparajuli0.com.np' },
+  { label: 'Portfolio', value: 'samratparajuli.com', href: 'https://samratparajuli.com' },
   { label: 'LinkedIn', value: 'Samrat Parajuli', href: 'https://linkedin.com/in/samratvsn' },
   { label: 'License', value: 'MIT License' },
 ]
@@ -125,8 +125,8 @@ function Tasks() {
       <SEO
         title="Tasks — Android To-Do & Pomodoro App | Samrat Parajuli"
         description="Tasks is an Android task manager with Pomodoro sessions, categories, reminders, and dynamic theming. Built with Kotlin & Jetpack Compose by Samrat Parajuli."
-        ogUrl="https://www.samratparajuli0.com.np/projects/todo"
-        ogImage="https://www.samratparajuli0.com.np/og/tasks.jpg"
+        ogUrl="https://samratparajuli.com/projects/todo"
+        ogImage="https://samratparajuli.com/og/tasks.jpg"
         ogType="website"
         imageAlt="Tasks — Android task manager built with Kotlin and Jetpack Compose"
         schema={[
@@ -134,15 +134,15 @@ function Tasks() {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.samratparajuli0.com.np/' },
-              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://www.samratparajuli0.com.np/projects' },
-              { '@type': 'ListItem', position: 3, name: 'Tasks', item: 'https://www.samratparajuli0.com.np/projects/todo' },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samratparajuli.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://samratparajuli.com/projects' },
+              { '@type': 'ListItem', position: 3, name: 'Tasks', item: 'https://samratparajuli.com/projects/todo' },
             ],
           },
           {
             '@context': 'https://schema.org',
             '@type': 'SoftwareApplication',
-            '@id': 'https://www.samratparajuli0.com.np/projects/todo#app',
+            '@id': 'https://samratparajuli.com/projects/todo#app',
             name: 'Tasks',
             applicationCategory: 'ProductivityApplication',
             operatingSystem: 'Android',
@@ -150,19 +150,19 @@ function Tasks() {
             description: 'Tasks is an Android task manager with Pomodoro sessions, categories, reminders, and dynamic theming. Built with Kotlin & Jetpack Compose by Samrat Parajuli.',
             url: REPO_URL,
             downloadUrl: RELEASE_URL,
-            author: { '@id': 'https://www.samratparajuli0.com.np/#person' },
+            author: { '@id': 'https://samratparajuli.com/#person' },
           },
           {
             '@context': 'https://schema.org',
             '@type': 'SoftwareSourceCode',
-            '@id': 'https://www.samratparajuli0.com.np/projects/todo#source',
+            '@id': 'https://samratparajuli.com/projects/todo#source',
             name: 'Tasks',
             description:
               'Kotlin and Jetpack Compose source for the Tasks Android task manager.',
             codeRepository: REPO_URL,
             programmingLanguage: 'Kotlin',
             runtimePlatform: 'Android',
-            author: { '@id': 'https://www.samratparajuli0.com.np/#person' },
+            author: { '@id': 'https://samratparajuli.com/#person' },
           },
         ]}
       />

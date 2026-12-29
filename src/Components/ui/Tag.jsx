@@ -1,7 +1,7 @@
 import { cn } from "./cn";
 
 const tones = {
-  default: "border-border bg-surface/60 text-slate-400",
+  default: "border-border bg-elevated/60 text-slate-400",
   accent: "border-accent-border bg-accent-muted text-accent-text",
 };
 

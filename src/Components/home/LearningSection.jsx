@@ -3,20 +3,20 @@ import Container from "../ui/Container";
 
 const TOPICS = [
   {
-    title: "Python fundamentals",
-    body: "Syntax, data structures, and small scripts that make an idea testable.",
+    title: "Flutter & Dart",
+    body: "Cross-platform mobile apps from one codebase — widgets, layout, state management, and Dart fundamentals.",
   },
   {
-    title: "NumPy and pandas",
-    body: "Arrays, dataframes, and the habits of working with a real dataset.",
-  },
-  {
-    title: "AI and machine learning",
-    body: "Core concepts and how a model is trained, evaluated, and used.",
+    title: "Spring Boot with Kotlin",
+    body: "Kotlin backend services — REST APIs, persistence, and how the server side of an app fits together.",
   },
   {
     title: "Software engineering",
-    body: "Design, testing, and the decisions that keep a system maintainable.",
+    body: "Design, testing, and the decisions that keep a system maintainable as it grows.",
+  },
+  {
+    title: "Architecture beyond Android",
+    body: "Carrying MVVM, clean layering, and offline-first data habits into new mobile stacks.",
   },
 ];
 
@@ -36,15 +36,16 @@ export default function LearningSection() {
               id="exploring-heading"
               className="max-w-md text-balance font-display text-h2 font-semibold text-paper"
             >
-              Learning what sits underneath.
+              Learning beyond Android.
             </h2>
             <p className="mt-4 max-w-md text-pretty text-body text-slate-400">
-              Android is where I build, but I want to understand the layers
-              below the screen: how data is shaped, how models learn, and how a
-              codebase stays readable as it grows.
+              Android is where I build today, but I want to be useful across the
+              whole app — the client on any device and the service behind it.
+              Right now I&apos;m learning Flutter (Dart) for cross-platform
+              mobile development and Spring Boot (Kotlin) for backend services.
             </p>
             <p className="mt-6 max-w-sm border-l-2 border-border-strong pl-4 text-small leading-relaxed text-slate-500">
-              These are areas I&apos;m exploring, not claimed expertise.
+              These are areas I&apos;m learning now, not claimed expertise.
             </p>
           </div>
 

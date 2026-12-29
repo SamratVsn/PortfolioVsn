@@ -1,23 +1,26 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { FaGithub } from "react-icons/fa6";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { Menu, X } from "lucide-react";
 import Container from "./ui/Container";
-import { IDENTITY_SHORT, SITE } from "../content/site";
+import { IDENTITY_SHORT } from "../content/site";
 
 const navLinks = [
   { name: "Home", to: "/" },
   { name: "About", to: "/about" },
   { name: "Projects", to: "/projects" },
   { name: "Skills", to: "/#skills" },
+  { name: "Creator", to: "/#creator" },
+  { name: "Ethos", to: "/#ethos" },
 ];
 
-const blogHref = SITE.blog;
+const homeHashes = new Set(["#skills", "#creator", "#ethos"]);
 
 function isActivePath(pathname, hash, to) {
-  if (to === "/#skills") return pathname === "/" && hash === "#skills";
-  if (to === "/") return pathname === "/" && hash !== "#skills";
-  return pathname === to || pathname.startsWith(`${to}/`);
+  const [path, toHash] = to.split("#");
+  if (toHash) return pathname === path && hash === `#${toHash}`;
+  if (path === "/") return pathname === "/" && !homeHashes.has(hash);
+  return pathname === path || pathname.startsWith(`${path}/`);
 }
 
 export default function Header() {
@@ -56,7 +59,7 @@ export default function Header() {
           >
             <span
               aria-hidden="true"
-              className="grid h-9 w-9 place-items-center rounded-lg bg-accent font-display text-[0.8125rem] font-bold tracking-tight text-ink transition-colors group-hover:bg-accent-hover"
+              className="grid h-9 w-9 place-items-center rounded-lg border border-steel/30 bg-accent font-display text-[0.8125rem] font-bold tracking-tight text-paper transition-colors group-hover:bg-accent-hover"
             >
               SP
             </span>
@@ -72,7 +75,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop navigation */}
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 lg:flex">
             {navLinks.map((link) => {
               const active = isActivePath(pathname, hash, link.to);
               return (
@@ -94,15 +97,6 @@ export default function Header() {
                 </Link>
               );
             })}
-            <a
-              href={blogHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-small font-medium text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
-            >
-              Blog
-              <ArrowUpRight size={12} className="opacity-60" aria-hidden="true" />
-            </a>
           </nav>
 
           {/* Actions */}
@@ -119,7 +113,7 @@ export default function Header() {
 
             <Link
               to="/contact"
-              className="hidden rounded-lg bg-accent px-4 py-2 text-small font-semibold text-ink transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft sm:inline-flex"
+              className="hidden rounded-lg bg-accent px-4 py-2 text-small font-semibold text-paper transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft sm:inline-flex"
             >
               Get in touch
             </Link>
@@ -163,31 +157,30 @@ export default function Header() {
                   </li>
                 );
               })}
-              <li>
-                <a
-                  href={blogHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-11 items-center justify-between border-l-2 border-transparent py-2.5 pl-3 text-body font-medium text-slate-400 transition-colors hover:text-paper"
-                >
-                  Blog
-                  <ArrowUpRight size={14} className="opacity-60" aria-hidden="true" />
-                </a>
-              </li>
             </ul>
 
-            <div className="mt-4 flex items-center justify-between gap-3 border-t border-border pt-4">
-              <a
-                href="https://github.com/SamratVsn"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 text-small font-medium text-slate-400 transition-colors hover:text-paper"
-              >
-                <FaGithub size={15} aria-hidden="true" /> GitHub
-              </a>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+              <div className="flex items-center gap-4">
+                <a
+                  href="https://github.com/SamratVsn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 text-small font-medium text-slate-400 transition-colors hover:text-paper"
+                >
+                  <FaGithub size={15} aria-hidden="true" /> GitHub
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/samratvsn/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 text-small font-medium text-slate-400 transition-colors hover:text-paper"
+                >
+                  <FaLinkedin size={15} aria-hidden="true" /> LinkedIn
+                </a>
+              </div>
               <Link
                 to="/contact"
-                className="rounded-lg bg-accent px-4 py-2.5 text-small font-semibold text-ink transition-colors hover:bg-accent-hover"
+                className="rounded-lg bg-accent px-4 py-2.5 text-small font-semibold text-paper transition-colors hover:bg-accent-hover"
               >
                 Get in touch
               </Link>

@@ -78,7 +78,7 @@ function Kathmandu() {
       <SEO
         title="Kathmandu My-City — Android App | Samrat Parajuli"
         description="Android app showcasing Kathmandu's temples, shops, and destinations — Kotlin, Jetpack Compose (M3), MVVM, Navigation Compose. Built by Samrat Parajuli."
-        ogUrl="https://www.samratparajuli0.com.np/projects/kathmandu"
+        ogUrl="https://samratparajuli.com/projects/kathmandu"
         ogType="website"
         imageAlt="Kathmandu My-City — Android app showcasing places in Kathmandu"
         schema={[
@@ -86,22 +86,22 @@ function Kathmandu() {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.samratparajuli0.com.np/' },
-              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://www.samratparajuli0.com.np/projects' },
-              { '@type': 'ListItem', position: 3, name: 'Kathmandu My-City App', item: 'https://www.samratparajuli0.com.np/projects/kathmandu' },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samratparajuli.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://samratparajuli.com/projects' },
+              { '@type': 'ListItem', position: 3, name: 'Kathmandu My-City App', item: 'https://samratparajuli.com/projects/kathmandu' },
             ],
           },
           {
             '@context': 'https://schema.org',
             '@type': 'SoftwareApplication',
-            '@id': 'https://www.samratparajuli0.com.np/projects/kathmandu#app',
+            '@id': 'https://samratparajuli.com/projects/kathmandu#app',
             name: 'Kathmandu My-City App',
             applicationCategory: 'TravelApplication',
             operatingSystem: 'Android',
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
             description: 'Android app showcasing Kathmandu temples, shops, and destinations with adaptive layouts. Built with Kotlin, Jetpack Compose (M3), MVVM, and Navigation Compose.',
             url: REPO_URL,
-            author: { '@id': 'https://www.samratparajuli0.com.np/#person' },
+            author: { '@id': 'https://samratparajuli.com/#person' },
           },
         ]}
       />

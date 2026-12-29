@@ -8,7 +8,6 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { routes, SITE_ORIGIN, sitemapRoutes } from "./routes.mjs";
@@ -91,28 +90,33 @@ if (routeHtmlFiles.length !== routes.length) {
   fail(`HTML count ${routeHtmlFiles.length} does not match ${routes.length} manifest routes`);
 }
 
-// ── Inline bootstrap vs CSP ─────────────────────────────────────────────────
-// index.html inlines the accent-seed bootstrap to avoid a render-blocking
-// request; vercel.json must allow exactly that script text by hash.
+// ── Cloudflare headers, CSP, and inline scripts ─────────────────────────────
+// The palette is fixed (no runtime accent seed), so there are no inline
+// executable scripts and the CSP can stay script-src 'self'. JSON-LD blocks
+// are data, not script, and are allowed.
 const homeHtml = fs.readFileSync(path.join(distDir, "index.html"), "utf-8");
-const inlineBootstrap = homeHtml.match(/<script>([\s\S]*?)<\/script>/);
-if (!inlineBootstrap) {
-  fail("index.html: inline accent-seed bootstrap is missing");
+const headersFile = path.join(distDir, "_headers");
+if (!existsFile(headersFile)) {
+  fail("dist/_headers is missing (Cloudflare security and cache headers not shipped)");
 } else {
-  const hash = `sha256-${createHash("sha256")
-    .update(inlineBootstrap[1], "utf-8")
-    .digest("base64")}`;
-  const vercel = JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf-8"));
-  const csp =
-    (vercel.headers || [])
-      .flatMap((entry) => entry.headers || [])
-      .find((header) => header.key?.toLowerCase() === "content-security-policy")?.value || "";
+  const headersText = fs.readFileSync(headersFile, "utf-8");
+  const csp = headersText.match(/Content-Security-Policy:\s*([^\r\n]+)/i)?.[1] || "";
   const scriptSrc = csp.match(/script-src ([^;]+)/)?.[1] || "";
-  if (!scriptSrc.includes(`'${hash}'`)) {
-    fail(`vercel.json CSP does not allow the inline theme script (${hash})`);
+  if (!csp) {
+    fail("dist/_headers: missing Content-Security-Policy");
+  } else if (!/\b'self'/.test(scriptSrc)) {
+    fail("dist/_headers: CSP script-src must include 'self'");
+  } else if (/'unsafe-inline'|'unsafe-eval'|sha256-/.test(scriptSrc)) {
+    fail("dist/_headers: CSP script-src must not allow inline scripts, hashes, or eval");
   } else {
-    notes.push("inline theme script hash matches CSP");
+    notes.push("CSP in _headers allows self-hosted scripts only");
   }
+}
+const inlineScripts = [...homeHtml.matchAll(/<script\b([^>]*)>/gi)]
+  .map((match) => match[1])
+  .filter((attrs) => !/\bsrc=/i.test(attrs) && !/type="application\/ld\+json"/i.test(attrs));
+if (inlineScripts.length > 0) {
+  fail(`index.html: found ${inlineScripts.length} inline executable <script> tag(s); CSP script-src 'self' forbids them`);
 }
 
 // ── Head metadata, JSON-LD and internal links ───────────────────────────────
@@ -129,6 +133,10 @@ for (const route of routes) {
 
   const html = fs.readFileSync(file, "utf-8");
   const routeLabel = route.url;
+
+  if (/(?<!blog\.)samratparajuli0\.com\.np/.test(html)) {
+    fail(`${routeLabel}: legacy portfolio origin found (only blog.samratparajuli0.com.np is allowed)`);
+  }
 
   const titleMatches = [...html.matchAll(/<title[^>]*>([\s\S]*?)<\/title>/gi)];
   if (titleMatches.length !== 1) {
@@ -227,6 +235,32 @@ for (const route of routes.filter((candidate) => candidate.slug)) {
 for (const [url, schemas] of jsonLdByRoute) {
   if (!schemas.some((schema) => schema["@type"] === "Person")) fail(`${url}: missing Person schema`);
   if (!schemas.some((schema) => schema["@type"] === "WebSite")) fail(`${url}: missing WebSite schema`);
+}
+
+// ── Home page entity contract ────────────────────────────────────────────────
+{
+  const homeSchemas = jsonLdByRoute.get("/") || [];
+  const typeList = homeSchemas.flatMap((schema) =>
+    Array.isArray(schema["@type"]) ? schema["@type"] : [schema["@type"]]
+  );
+  if (!typeList.includes("CreativeWork")) {
+    fail("/: missing CreativeWork schema for selected builds");
+  }
+  if (!typeList.includes("SoftwareSourceCode")) {
+    fail("/: missing SoftwareSourceCode schema for selected builds");
+  }
+
+  const person = homeSchemas.find((schema) => schema["@type"] === "Person");
+  const sameAs = new Set(person?.sameAs || []);
+  for (const expected of [
+    "https://github.com/SamratVsn",
+    "https://www.linkedin.com/in/samratvsn/",
+    "https://medium.com/@samratvsn",
+    "https://dev.to/samratvsn",
+    "https://x.com/SamratVsn",
+  ]) {
+    if (!sameAs.has(expected)) fail(`/: Person.sameAs missing ${expected}`);
+  }
 }
 
 // ── Image manifest ─────────────────────────────────────────────────────────

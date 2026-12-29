@@ -8,11 +8,11 @@
 
     <!-- Icons: small raster set generated from the SP mark (the old 900 KB SVG
          favicon was downloaded on every first visit). -->
-    <link rel="icon" href="/LogoSP.svg" sizes="32x32" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/LogoSP.svg" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/LogoSP.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#070B14" />
+    <meta name="theme-color" content="#081121" />
     <link rel="sitemap" href="/sitemap.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary" />
 
@@ -53,69 +53,58 @@
          Person + WebSite are emitted on every route by seoHead.js, from the
          single identity source in src/content/site.js, and injected inside the
          ROUTE_SEO block below by the prerenderer. Keeping them out of this
-         static file avoids a second copy that would drift from the React app. -->
+         static file avoids a second copy that would drift from the React app.
+         No inline scripts: the Cloudflare CSP allows script-src 'self' only. -->
 
     <!-- ROUTE_SEO_START -->
     <!-- ── Per-route SEO (replaced by prerender for each route) ── -->
-    <title>Samrat Parajuli — Android Developer &amp; Computer Engineering Student</title>
+    <title>Samrat Parajuli — Software &amp; Android Engineer</title>
     <meta
       name="description"
-      content="Portfolio of Samrat Parajuli (SamratVsn), an Android developer and Computer Engineering student at National College of Engineering, Nepal. Building Android apps with Kotlin and Jetpack Compose, and sharing the learning journey."
+      content="Portfolio of Samrat Parajuli (SamratVsn), a software and Android engineer and first-semester Computer Engineering student at National College of Engineering (IOE, Lalitpur). Builds Android apps with Kotlin and Jetpack Compose, Flutter clients, and Kotlin Spring Boot services; creator of Kotlin Talks and writes in public."
     />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.samratparajuli0.com.np/" />
+    <link rel="canonical" href="https://samratparajuli.com/" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.samratparajuli0.com.np/" />
+    <meta property="og:url" content="https://samratparajuli.com/" />
     <meta
       property="og:title"
-      content="Samrat Parajuli — Android Developer &amp; Computer Engineering Student"
+      content="Samrat Parajuli — Software &amp; Android Engineer"
     />
     <meta
       property="og:description"
-      content="Portfolio of Samrat Parajuli (SamratVsn), an Android developer and Computer Engineering student at National College of Engineering, Nepal. Building Android apps with Kotlin and Jetpack Compose, and sharing the learning journey."
+      content="Portfolio of Samrat Parajuli (SamratVsn), a software and Android engineer and first-semester Computer Engineering student at National College of Engineering (IOE, Lalitpur). Builds Android apps with Kotlin and Jetpack Compose, Flutter clients, and Kotlin Spring Boot services; creator of Kotlin Talks and writes in public."
     />
-    <meta
-      property="og:image"
-      content="https://www.samratparajuli0.com.np/og/og-default.jpg"
-    />
-    <meta property="og:image:secure_url" content="https://www.samratparajuli0.com.np/og/og-default.jpg" />
+    <meta property="og:image" content="https://samratparajuli.com/og/og-default.jpg" />
+    <meta property="og:image:secure_url" content="https://samratparajuli.com/og/og-default.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Samrat Parajuli — Android Developer &amp; Computer Engineering Student"
+      content="Samrat Parajuli (SamratVsn) — Software &amp; Android Engineer"
     />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://www.samratparajuli0.com.np/" />
+    <meta name="twitter:url" content="https://samratparajuli.com/" />
     <meta
       name="twitter:title"
-      content="Samrat Parajuli — Android Developer &amp; Computer Engineering Student"
+      content="Samrat Parajuli — Software &amp; Android Engineer"
     />
     <meta
       name="twitter:description"
-      content="Portfolio of Samrat Parajuli (SamratVsn), an Android developer and Computer Engineering student at National College of Engineering, Nepal. Building Android apps with Kotlin and Jetpack Compose, and sharing the learning journey."
+      content="Portfolio of Samrat Parajuli (SamratVsn), a software and Android engineer and first-semester Computer Engineering student at National College of Engineering (IOE, Lalitpur). Builds Android apps with Kotlin and Jetpack Compose, Flutter clients, and Kotlin Spring Boot services; creator of Kotlin Talks and writes in public."
     />
-    <meta
-      name="twitter:image"
-      content="https://www.samratparajuli0.com.np/og/og-default.jpg"
-    />
+    <meta name="twitter:image" content="https://samratparajuli.com/og/og-default.jpg" />
     <meta name="twitter:image:width" content="1200" />
     <meta name="twitter:image:height" content="630" />
     <meta
       name="twitter:image:alt"
-      content="Samrat Parajuli — Android Developer &amp; Computer Engineering Student"
+      content="Samrat Parajuli (SamratVsn) — Software &amp; Android Engineer"
     />
     <!-- ROUTE_SEO_END -->
     <meta name="msvalidate.01" content="10C81FC930825CB96F21B1FFF7438979" />
-
-    <!-- Accent seed: applied before first paint so a stored choice never flashes
-         the default palette. Inlined (and allowed by a sha256 hash in the CSP in
-         vercel.json) so it costs no extra render-blocking request. The hash is
-         verified against this markup by scripts/check-dist.mjs. -->
-    <script>try{var s=localStorage.getItem("sp-accent-seed");if(s==="azure"||s==="indigo")document.documentElement.setAttribute("data-seed",s)}catch(e){}</script>
   </head>
   <body>
     <div id="root"></div>

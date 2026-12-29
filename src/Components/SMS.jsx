@@ -52,7 +52,7 @@ const SMS = () => {
       <SEO
         title="Student Management System in C | Samrat Parajuli"
         description="A console-based CRUD system in C with binary file I/O, struct serialization, and direct byte-offset navigation. Built by Samrat Parajuli."
-        ogUrl="https://www.samratparajuli0.com.np/projects/sms"
+        ogUrl="https://samratparajuli.com/projects/sms"
         ogType="website"
         imageAlt="Student Management System — console CRUD program written in C"
         schema={[
@@ -60,20 +60,20 @@ const SMS = () => {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.samratparajuli0.com.np/' },
-              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://www.samratparajuli0.com.np/projects' },
-              { '@type': 'ListItem', position: 3, name: 'Student Management System', item: 'https://www.samratparajuli0.com.np/projects/sms' },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samratparajuli.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://samratparajuli.com/projects' },
+              { '@type': 'ListItem', position: 3, name: 'Student Management System', item: 'https://samratparajuli.com/projects/sms' },
             ],
           },
           {
             '@context': 'https://schema.org',
             '@type': 'SoftwareSourceCode',
-            '@id': 'https://www.samratparajuli0.com.np/projects/sms#app',
+            '@id': 'https://samratparajuli.com/projects/sms#app',
             name: 'Student Management System',
             programmingLanguage: 'C',
             description: 'Console-based CRUD system in C with binary file I/O, struct serialization, and direct byte-offset navigation. Crash-safe data integrity with raw byte-level file access.',
             codeRepository: REPO_URL,
-            author: { '@id': 'https://www.samratparajuli0.com.np/#person' },
+            author: { '@id': 'https://samratparajuli.com/#person' },
           },
         ]}
       />

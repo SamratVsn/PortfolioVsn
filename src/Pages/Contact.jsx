@@ -7,7 +7,7 @@ import SEO from '../Components/SEO';
 import BackgroundFX from '../Components/BackgroundFX';
 import PageHeader from '../Components/PageHeader';
 import Container from '../Components/ui/Container';
-import { SITE } from '../content/site';
+import { SITE, SOCIAL } from '../content/site';
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -127,11 +127,11 @@ const Contact = () => {
           if (mountedRef.current) setError(null);
         }, 5000);
       });
-  }, []);
+  }, [validate]);
 
-  const title = 'Contact Samrat Parajuli | Android Developer';
+  const title = 'Contact Samrat Parajuli | Software & Android Engineer';
   const description =
-    'Get in touch with Samrat Parajuli (SamratVsn), an Android developer and Computer Engineering student at NCE, Nepal — open to Android roles, projects, and collaboration.';
+    'Get in touch with Samrat Parajuli (SamratVsn), a software and Android engineer and Computer Engineering student at NCE (IOE, Lalitpur) — open to Android, Flutter, and Kotlin backend work, projects, and collaboration.';
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-canvas text-slate-300 selection:bg-accent/20 selection:text-paper">
@@ -155,11 +155,7 @@ const Contact = () => {
               name: SITE.name,
               email: `mailto:${SITE.email}`,
               url: SITE.url,
-              sameAs: [
-                'https://github.com/SamratVsn',
-                'https://www.linkedin.com/in/samratvsn/',
-                'https://x.com/SamratVsn',
-              ],
+              sameAs: SOCIAL.map((item) => item.href),
             },
           },
         ]}
@@ -171,8 +167,8 @@ const Contact = () => {
       <main id="main-content" className="relative pb-20 pt-10 sm:pt-14">
         <Container>
           <PageHeader
-            title="Let's work together."
-            description="Have a project, an Android role, or an idea worth building? Send a note below. I read everything and reply when I can."
+            title="Let's build something resilient."
+            description="Have an Android, Flutter, or Kotlin backend project, or an idea worth building? Send a note below. I read everything and reply when I can."
           />
 
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
@@ -211,9 +207,9 @@ const Contact = () => {
               </ul>
 
               <div className="mt-8 flex items-start gap-3">
-                <MapPin size={15} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
+                <MapPin size={15} aria-hidden="true" className="mt-0.5 shrink-0 text-steel" />
                 <div>
-                  <p className="text-small font-medium text-paper">Kathmandu, Nepal</p>
+                  <p className="text-small font-medium text-paper">Lalitpur, Nepal</p>
                   <p className="mt-0.5 text-small text-slate-500">
                     Open to remote work and collaboration.
                   </p>

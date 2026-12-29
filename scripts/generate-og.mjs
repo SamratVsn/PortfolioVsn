@@ -58,8 +58,18 @@ const CARDS = [
   },
 ];
 
-const ACCENT = "#a3b18a";
-const ACCENT_SOFT = "#c8795a";
+// Deep Royal Blue + Nordic Steel palette (see src/index.css).
+const ACCENT = "#7ea3cc";
+const ACCENT_SOFT = "#9cb8d9";
+const CANVAS = "#081121";
+const SURFACE = "#0f1b33";
+const ELEVATED = "#142340";
+const BORDER = "#263b5e";
+const BORDER_STRONG = "#3b5982";
+const ROYAL = "#2563eb";
+const ROYAL_DEEP = "#1d4ed8";
+const PAPER = "#f1f5f9";
+const MUTED = "#9fb0c7";
 
 function escapeXml(value) {
   return String(value)
@@ -126,13 +136,13 @@ function cardSvg(card) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
     <defs>
       <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#0e1411" />
-        <stop offset="1" stop-color="#090d0b" />
+        <stop offset="0" stop-color="${SURFACE}" />
+        <stop offset="1" stop-color="${CANVAS}" />
       </linearGradient>
       <radialGradient id="glow" cx="82%" cy="16%" r="72%">
-        <stop offset="0" stop-color="${ACCENT}" stop-opacity="0.22" />
-        <stop offset="0.55" stop-color="${ACCENT}" stop-opacity="0.05" />
-        <stop offset="1" stop-color="${ACCENT}" stop-opacity="0" />
+        <stop offset="0" stop-color="${ROYAL}" stop-opacity="0.22" />
+        <stop offset="0.55" stop-color="${ROYAL}" stop-opacity="0.05" />
+        <stop offset="1" stop-color="${ROYAL}" stop-opacity="0" />
       </radialGradient>
       <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
         <circle cx="1.5" cy="1.5" r="1.2" fill="#ffffff" fill-opacity="0.05" />
@@ -142,31 +152,109 @@ function cardSvg(card) {
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#bg)" />
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#glow)" />
     <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#dots)" />
-    <rect x="22" y="22" width="${WIDTH - 44}" height="${HEIGHT - 44}" rx="22" fill="none" stroke="#2c3832" stroke-width="1.5" />
+    <rect x="22" y="22" width="${WIDTH - 44}" height="${HEIGHT - 44}" rx="22" fill="none" stroke="${BORDER}" stroke-width="1.5" />
 
-    <rect x="72" y="92" width="58" height="4" rx="2" fill="${ACCENT}" />
+    <rect x="72" y="92" width="58" height="4" rx="2" fill="${ROYAL}" />
     <text x="72" y="146" font-family="Consolas, 'Courier New', monospace" font-size="19" letter-spacing="3.2" fill="${ACCENT}">${escapeXml(card.eyebrow)}</text>
 
-    <text x="72" y="266" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="${titleSize}" letter-spacing="-2" fill="#f3f6f2">${escapeXml(card.title)}</text>
+    <text x="72" y="266" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="${titleSize}" letter-spacing="-2" fill="${PAPER}">${escapeXml(card.title)}</text>
 
     ${card.lines
       .map(
         (line, index) =>
-          `<text x="72" y="${lineStart + index * 42}" font-family="'Segoe UI', Arial, sans-serif" font-size="24" fill="#b9c4bb">${escapeXml(line)}</text>`
+          `<text x="72" y="${lineStart + index * 42}" font-family="'Segoe UI', Arial, sans-serif" font-size="24" fill="${MUTED}">${escapeXml(line)}</text>`
       )
       .join("\n    ")}
 
     ${motifSvg(card.motif)}
 
-    <line x1="72" y1="524" x2="1128" y2="524" stroke="#28332d" stroke-width="1.5" />
-    <text x="72" y="566" font-family="'Segoe UI', Arial, sans-serif" font-size="19" fill="#8f9d92">Samrat Parajuli · ${escapeXml(card.stack)}</text>
-    <text x="1128" y="566" text-anchor="end" font-family="Consolas, 'Courier New', monospace" font-size="17" letter-spacing="1.6" fill="${ACCENT}">SAMRATPARAJULI0.COM.NP</text>
+    <line x1="72" y1="524" x2="1128" y2="524" stroke="${BORDER}" stroke-width="1.5" />
+    <text x="72" y="566" font-family="'Segoe UI', Arial, sans-serif" font-size="19" fill="${MUTED}">Samrat Parajuli · ${escapeXml(card.stack)}</text>
+    <text x="1128" y="566" text-anchor="end" font-family="Consolas, 'Courier New', monospace" font-size="17" letter-spacing="1.6" fill="${ACCENT}">SAMRATPARAJULI.COM</text>
   </svg>`;
+}
+
+const PROFILE_PATH = path.join(root, "public", "profile-400.jpg");
+
+function defaultOgSvg() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="${ELEVATED}" />
+        <stop offset="1" stop-color="${CANVAS}" />
+      </linearGradient>
+      <radialGradient id="glow" cx="78%" cy="50%" r="52%">
+        <stop offset="0" stop-color="${ROYAL}" stop-opacity="0.34" />
+        <stop offset="0.55" stop-color="${ROYAL_DEEP}" stop-opacity="0.10" />
+        <stop offset="1" stop-color="${ROYAL_DEEP}" stop-opacity="0" />
+      </radialGradient>
+      <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+        <path d="M 44 0 L 0 0 0 44" fill="none" stroke="${ACCENT}" stroke-opacity="0.10" stroke-width="1" />
+      </pattern>
+    </defs>
+
+    <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#bg)" />
+    <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#grid)" />
+    <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#glow)" />
+
+    <rect x="72" y="62" width="52" height="52" rx="14" fill="${ROYAL}" />
+    <text x="98" y="97" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="22" letter-spacing="-0.5" fill="${PAPER}">SP</text>
+    <text x="144" y="96" font-family="Consolas, 'Courier New', monospace" font-size="19" letter-spacing="3" fill="${ACCENT}">SOFTWARE / ANDROID / FLUTTER</text>
+
+    <text x="72" y="254" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="78" letter-spacing="-2.5" fill="${PAPER}">Samrat Parajuli</text>
+    <rect x="72" y="288" width="132" height="5" rx="2.5" fill="${ROYAL}" />
+    <text x="72" y="354" font-family="'Segoe UI', Arial, sans-serif" font-weight="600" font-size="38" fill="${ACCENT_SOFT}">Software &amp; Android Engineer</text>
+    <text x="72" y="410" font-family="'Segoe UI', Arial, sans-serif" font-size="23" fill="${MUTED}">Native Android with Kotlin &amp; Jetpack Compose</text>
+    <text x="72" y="450" font-family="'Segoe UI', Arial, sans-serif" font-size="23" fill="${MUTED}">Flutter clients &amp; Kotlin Spring Boot services</text>
+    <text x="72" y="490" font-family="'Segoe UI', Arial, sans-serif" font-size="21" fill="${MUTED}">Computer Engineering Student, NCE (IOE, Lalitpur)</text>
+
+    <rect x="748" y="104" width="396" height="422" rx="30" fill="${CANVAS}" stroke="${BORDER_STRONG}" stroke-width="2" />
+
+    <line x1="72" y1="538" x2="1128" y2="538" stroke="${BORDER}" stroke-width="1.5" />
+    <text x="72" y="580" font-family="'Segoe UI', Arial, sans-serif" font-size="20" fill="${MUTED}">samratparajuli.com</text>
+    <text x="1128" y="580" text-anchor="end" font-family="Consolas, 'Courier New', monospace" font-size="16" letter-spacing="1.8" fill="${ACCENT}">BUILD · LEARN · SHARE</text>
+  </svg>`;
+}
+
+async function buildDefaultOg() {
+  const portraitWidth = 388;
+  const portraitHeight = 414;
+  const mask = await sharp(
+    Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${portraitWidth}" height="${portraitHeight}"><rect width="${portraitWidth}" height="${portraitHeight}" rx="26" fill="#ffffff" /></svg>`
+    )
+  )
+    .png()
+    .toBuffer();
+
+  const portrait = await sharp(PROFILE_PATH)
+    .resize(portraitWidth, portraitHeight, { fit: "cover", position: "top" })
+    .composite([{ input: mask, blend: "dest-in" }])
+    .png()
+    .toBuffer();
+
+  return sharp(Buffer.from(defaultOgSvg()))
+    .composite([{ input: portrait, left: 752, top: 108 }])
+    .jpeg({ quality: 86, chromaSubsampling: "4:4:4", mozjpeg: true })
+    .toBuffer();
 }
 
 async function main() {
   fs.mkdirSync(outDir, { recursive: true });
   let failures = 0;
+
+  const defaultBuffer = await buildDefaultOg();
+  await fs.promises.writeFile(path.join(outDir, "og-default.jpg"), defaultBuffer);
+  const defaultMeta = await sharp(defaultBuffer).metadata();
+  const defaultKb = defaultBuffer.length / 1024;
+  const defaultWithin =
+    defaultBuffer.length <= MAX_BYTES &&
+    defaultMeta.width === WIDTH &&
+    defaultMeta.height === HEIGHT;
+  if (!defaultWithin) failures += 1;
+  console.log(
+    `${defaultWithin ? "ok  " : "FAIL"} og/og-default.jpg — ${defaultMeta.width}x${defaultMeta.height}, ${defaultKb.toFixed(1)} kB`
+  );
 
   for (const card of CARDS) {
     const file = path.join(outDir, `${card.slug}.jpg`);

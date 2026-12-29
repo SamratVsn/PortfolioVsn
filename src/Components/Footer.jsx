@@ -1,27 +1,36 @@
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import {
+  FaDev,
+  FaGithub,
+  FaLinkedin,
+  FaMedium,
+  FaXTwitter,
+} from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Container from "./ui/Container";
-import ThemeSwitcher from "./ThemeSwitcher";
-import { SITE } from "../content/site";
+import { SITE, SOCIAL } from "../content/site";
+
+const socialHref = (label) =>
+  SOCIAL.find((entry) => entry.label === label)?.href || "#";
 
 const siteLinks = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
   { label: "Projects", to: "/projects" },
   { label: "Skills", to: "/#skills" },
+  { label: "Creator", to: "/#creator" },
+  { label: "Ethos", to: "/#ethos" },
   { label: "Contact", to: "/contact" },
 ];
 
 const externalLinks = [
+  { label: "GitHub", href: socialHref("GitHub"), icon: FaGithub },
+  { label: "LinkedIn", href: socialHref("LinkedIn"), icon: FaLinkedin },
+  { label: "Medium", href: socialHref("Medium"), icon: FaMedium },
+  { label: "Dev.to", href: socialHref("Dev.to"), icon: FaDev },
+  { label: "X", href: socialHref("X"), icon: FaXTwitter },
   { label: "Blog", href: SITE.blog, icon: null },
-  { label: "GitHub", href: "https://github.com/SamratVsn", icon: FaGithub },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/samratvsn/",
-    icon: FaLinkedin,
-  },
   { label: "Email", href: `mailto:${SITE.email}`, icon: MdEmail },
 ];
 
@@ -39,7 +48,7 @@ export default function Footer() {
             >
               <span
                 aria-hidden="true"
-                className="grid h-8 w-8 place-items-center rounded-lg bg-accent font-display text-[0.75rem] font-bold tracking-tight text-ink"
+                className="grid h-8 w-8 place-items-center rounded-lg border border-steel/30 bg-accent font-display text-[0.75rem] font-bold tracking-tight text-paper"
               >
                 SP
               </span>
@@ -48,12 +57,12 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-4 text-small leading-relaxed text-slate-400">
-              Android developer and Computer Engineering student at National
-              College of Engineering, Nepal. Building with Kotlin and Jetpack
-              Compose, and sharing what I learn along the way.
+              Software and Android engineer, Computer Engineering student at
+              National College of Engineering (IOE, Lalitpur), and creator of
+              Kotlin Talks. Building resilient software from Kotlin to the core.
             </p>
-            <p className="mt-4 text-small text-slate-500">
-              Build, understand, share.
+            <p className="mt-4 font-mono text-label uppercase tracking-[0.14em] text-slate-500">
+              Engineer · Student · Creator · Seeker
             </p>
           </div>
 
@@ -80,24 +89,28 @@ export default function Footer() {
               Elsewhere
             </h2>
             <ul className="space-y-2.5">
-              {externalLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-6 items-center gap-1.5 rounded text-small text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
-                  >
-                    {link.icon && <link.icon size={12} aria-hidden="true" />}
-                    {link.label}
-                    <ArrowUpRight
-                      size={11}
-                      aria-hidden="true"
-                      className="opacity-50"
-                    />
-                  </a>
-                </li>
-              ))}
+              {externalLinks.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      {...(link.href.startsWith("mailto:")
+                        ? {}
+                        : { target: "_blank", rel: "noopener noreferrer" })}
+                      className="inline-flex min-h-6 items-center gap-1.5 rounded text-small text-slate-400 transition-colors hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                    >
+                      {Icon && <Icon size={12} aria-hidden="true" />}
+                      {link.label}
+                      <ArrowUpRight
+                        size={11}
+                        aria-hidden="true"
+                        className="opacity-50"
+                      />
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
         </div>
@@ -116,12 +129,9 @@ export default function Footer() {
             </Link>
           </p>
 
-          <div className="flex items-center gap-3">
-            <span className="text-small text-slate-500">
-              Accent
-            </span>
-            <ThemeSwitcher />
-          </div>
+          <p className="text-label tracking-normal text-slate-500">
+            Lalitpur, Nepal · Built with intention
+          </p>
         </div>
       </Container>
     </footer>

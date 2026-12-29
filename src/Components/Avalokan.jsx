@@ -42,7 +42,7 @@ const REPO_URL = 'https://github.com/SamratVsn/Avalokan'
 const APK_URL = 'https://github.com/SamratVsn/Avalokan/releases/download/v1.0.0/avalokan1.0.0.apk'
 const RELEASE_URL = 'https://github.com/SamratVsn/Avalokan/releases/tag/v1.0.0'
 const FILM_URL = '/media/avalokan-launch.mp4'
-const SITE = 'https://www.samratparajuli0.com.np'
+const SITE = 'https://samratparajuli.com'
 const avalokan = getProject('avalokan')
 
 /* Heritage palette pulled from the app's own design system */
@@ -219,7 +219,7 @@ const TECH_STACK = [
 const DEVELOPER = [
   { label: 'Developer', value: 'Samrat Parajuli' },
   { label: 'GitHub', value: 'github.com/SamratVsn', href: 'https://github.com/SamratVsn' },
-  { label: 'Portfolio', value: 'samratparajuli0.com.np', href: 'https://www.samratparajuli0.com.np' },
+  { label: 'Portfolio', value: 'samratparajuli.com', href: 'https://samratparajuli.com' },
   { label: 'LinkedIn', value: 'Samrat Parajuli', href: 'https://www.linkedin.com/in/samratvsn/' },
   { label: 'Latest release', value: 'v1.0.0 — 27 Oct 2026', href: RELEASE_URL },
   { label: 'Status', value: 'Android · v1.0.0 Released' },

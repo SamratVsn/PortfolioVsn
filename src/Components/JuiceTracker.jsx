@@ -73,7 +73,7 @@ function JuiceTracker() {
       <SEO
         title="Juice Tracker — Android App in Kotlin | Samrat Parajuli"
         description="Android app for tracking juice combinations and ratings — Kotlin, MVVM, Room, and Jetpack Compose + View interoperability. Built by Samrat Parajuli."
-        ogUrl="https://www.samratparajuli0.com.np/projects/juicetracker"
+        ogUrl="https://samratparajuli.com/projects/juicetracker"
         ogType="website"
         imageAlt="Juice Tracker — Android app for logging juice combinations and ratings"
         schema={[
@@ -81,22 +81,22 @@ function JuiceTracker() {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.samratparajuli0.com.np/' },
-              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://www.samratparajuli0.com.np/projects' },
-              { '@type': 'ListItem', position: 3, name: 'Juice Tracker', item: 'https://www.samratparajuli0.com.np/projects/juicetracker' },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samratparajuli.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://samratparajuli.com/projects' },
+              { '@type': 'ListItem', position: 3, name: 'Juice Tracker', item: 'https://samratparajuli.com/projects/juicetracker' },
             ],
           },
           {
             '@context': 'https://schema.org',
             '@type': 'SoftwareApplication',
-            '@id': 'https://www.samratparajuli0.com.np/projects/juicetracker#app',
+            '@id': 'https://samratparajuli.com/projects/juicetracker#app',
             name: 'Juice Tracker',
             applicationCategory: 'LifestyleApplication',
             operatingSystem: 'Android',
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
             description: 'Android app for tracking juice combinations, details, and ratings. Explores Compose-View interop with Room, RecyclerView, and reactive state. Built with Kotlin, MVVM, Room, and Jetpack Compose + View interoperability.',
             url: REPO_URL,
-            author: { '@id': 'https://www.samratparajuli0.com.np/#person' },
+            author: { '@id': 'https://samratparajuli.com/#person' },
           },
         ]}
       />

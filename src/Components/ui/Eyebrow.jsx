@@ -1,7 +1,7 @@
 import { cn } from "./cn";
 
-// A quiet supporting label. It used to carry a dot and a rule; both were
-// decorative and have been removed so headings can speak for themselves.
+// A quiet supporting label. Uppercase mono is reserved for short section
+// labels; body copy stays in Inter so contrast and rhythm remain readable.
 export default function Eyebrow({
   as: Tag = "p",
   children,
@@ -12,7 +12,7 @@ export default function Eyebrow({
   return (
     <Tag
       className={cn(
-        "text-small font-medium",
+        "font-mono text-label font-medium uppercase tracking-[0.16em]",
         tone === "accent" ? "text-accent-text" : "text-slate-500",
         className
       )}

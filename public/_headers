@@ -1,0 +1,76 @@
+# Cloudflare Workers static assets response headers (copied to dist/_headers).
+#
+# Rules apply in file order. Rules for the same header are comma-joined, so do
+# not set Cache-Control on `/*`; each route group below owns its own rule.
+# Format: a URL pattern line, then indented "Name: value" headers.
+
+# ── Security headers on every response ──────────────────────────────────────
+# script-src is 'self' only: there are no inline scripts in index.html, and the
+# JSON-LD blocks are application/ld+json (data, not executable scripts).
+# style-src needs 'unsafe-inline' because React sets inline style attributes.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.emailjs.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), magnetometer=(), gyroscope=(), accelerometer=()
+
+# ── Prerendered HTML: always revalidate so deploys appear immediately ───────
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/about
+  Cache-Control: public, max-age=0, must-revalidate
+
+/projects
+  Cache-Control: public, max-age=0, must-revalidate
+
+/contact
+  Cache-Control: public, max-age=0, must-revalidate
+
+/privacy
+  Cache-Control: public, max-age=0, must-revalidate
+
+/projects/avalokan
+  Cache-Control: public, max-age=0, must-revalidate
+
+/projects/todo
+  Cache-Control: public, max-age=0, must-revalidate
+
+/projects/themovie
+  Cache-Control: public, max-age=0, must-revalidate
+
+/projects/juicetracker
+  Cache-Control: public, max-age=0, must-revalidate
+
+/projects/kathmandu
+  Cache-Control: public, max-age=0, must-revalidate
+
+/projects/sms
+  Cache-Control: public, max-age=0, must-revalidate
+
+/projects/bmsk
+  Cache-Control: public, max-age=0, must-revalidate
+
+/projects/blogvsn
+  Cache-Control: public, max-age=0, must-revalidate
+
+/projects/this
+  Cache-Control: public, max-age=0, must-revalidate
+
+# ── Static assets ───────────────────────────────────────────────────────────
+# Vite emits content-hashed filenames under /assets, so they can be immutable.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Non-hashed media, previews, and fonts keep the previous TTLs.
+/og/*
+  Cache-Control: public, max-age=604800
+
+/img/*
+  Cache-Control: public, max-age=604800
+
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/media/*
+  Cache-Control: public, max-age=604800

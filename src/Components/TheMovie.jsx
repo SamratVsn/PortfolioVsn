@@ -99,8 +99,8 @@ function TheMovie() {
       <SEO
         title="The Movie App — Android TMDB Client | Samrat Parajuli"
         description="Android movie app using the TMDB API — debounced search, watchlist, Firebase auth, and offline caching. Built with Kotlin & Jetpack Compose by Samrat Parajuli."
-        ogUrl="https://www.samratparajuli0.com.np/projects/themovie"
-        ogImage="https://www.samratparajuli0.com.np/og/themovie.jpg"
+        ogUrl="https://samratparajuli.com/projects/themovie"
+        ogImage="https://samratparajuli.com/og/themovie.jpg"
         ogType="website"
         imageAlt="The Movie App — Android movie browser built with Kotlin and Jetpack Compose"
         schema={[
@@ -108,34 +108,34 @@ function TheMovie() {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.samratparajuli0.com.np/' },
-              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://www.samratparajuli0.com.np/projects' },
-              { '@type': 'ListItem', position: 3, name: 'The Movie App', item: 'https://www.samratparajuli0.com.np/projects/themovie' },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samratparajuli.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://samratparajuli.com/projects' },
+              { '@type': 'ListItem', position: 3, name: 'The Movie App', item: 'https://samratparajuli.com/projects/themovie' },
             ],
           },
           {
             '@context': 'https://schema.org',
             '@type': 'SoftwareApplication',
-            '@id': 'https://www.samratparajuli0.com.np/projects/themovie#app',
+            '@id': 'https://samratparajuli.com/projects/themovie#app',
             name: 'The Movie App',
             applicationCategory: 'EntertainmentApplication',
             operatingSystem: 'Android',
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
             description: 'Native Android movie browser using the TMDB API with debounced search, watchlist, Firebase auth, and offline caching. Built with Kotlin & Jetpack Compose.',
             url: REPO_URL,
-            author: { '@id': 'https://www.samratparajuli0.com.np/#person' },
+            author: { '@id': 'https://samratparajuli.com/#person' },
           },
           {
             '@context': 'https://schema.org',
             '@type': 'SoftwareSourceCode',
-            '@id': 'https://www.samratparajuli0.com.np/projects/themovie#source',
+            '@id': 'https://samratparajuli.com/projects/themovie#source',
             name: 'The Movie App',
             description:
               'Kotlin and Jetpack Compose source for The Movie App, a TMDB client for Android.',
             codeRepository: REPO_URL,
             programmingLanguage: 'Kotlin',
             runtimePlatform: 'Android',
-            author: { '@id': 'https://www.samratparajuli0.com.np/#person' },
+            author: { '@id': 'https://samratparajuli.com/#person' },
           },
         ]}
       />

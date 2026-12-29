@@ -14,7 +14,7 @@ const sections = [
       <>
         <p>
           This website is a personal portfolio belonging to Samrat Parajuli
-          (SamratVsn), based in Kathmandu, Nepal. This policy explains what
+          (SamratVsn), based in Lalitpur, Nepal. This policy explains what
           information the website processes when you visit it or get in touch,
           and how that information is used. It does not cover third-party
           websites linked from this one.
@@ -44,11 +44,11 @@ const sections = [
     body: (
       <>
         <p>
-          This site is hosted on Vercel. Like most hosting providers, Vercel
-          automatically records basic technical information in server logs —
-          such as IP address, browser and device type, pages visited, and
-          timestamps — to operate, secure, and troubleshoot the service. I do
-          not use this data to identify individual visitors.
+          This site is hosted on Cloudflare. Like most hosting providers,
+          Cloudflare automatically records basic technical information in
+          server logs — such as IP address, browser and device type, pages
+          visited, and timestamps — to operate, secure, and troubleshoot the
+          service. I do not use this data to identify individual visitors.
         </p>
       </>
     ),
@@ -74,11 +74,11 @@ const sections = [
     body: (
       <>
         <p>
-          The site loads its fonts from Google Fonts. When your browser
-          requests those resources, Google may process basic request metadata
-          (such as your IP address) in line with Google's own privacy policy.
-          Outbound links (GitHub, LinkedIn, the blog, and similar) are governed
-          by those services' privacy policies, not this one.
+          Fonts are self-hosted from this site, so viewing pages does not send
+          requests to Google Fonts or other third-party font services. The
+          contact form uses EmailJS to deliver messages. Outbound links (GitHub,
+          LinkedIn, Medium, Dev.to, X, the blog, and similar) are governed by
+          those services' privacy policies, not this one.
         </p>
       </>
     ),
@@ -124,21 +124,21 @@ export default function Privacy() {
       <SEO
         title="Privacy Policy | Samrat Parajuli"
         description="Privacy Policy for the portfolio website of Samrat Parajuli (SamratVsn) — what data this site processes, what it never collects, and why."
-        ogUrl="https://www.samratparajuli0.com.np/privacy"
+        ogUrl="https://samratparajuli.com/privacy"
         schema={[
           {
             '@context': 'https://schema.org',
             '@type': 'WebPage',
-            '@id': 'https://www.samratparajuli0.com.np/privacy#webpage',
-            url: 'https://www.samratparajuli0.com.np/privacy',
+            '@id': 'https://samratparajuli.com/privacy#webpage',
+            url: 'https://samratparajuli.com/privacy',
             name: 'Privacy Policy | Samrat Parajuli',
             description: 'Privacy Policy for the portfolio website of Samrat Parajuli (SamratVsn) — what data this site processes, what it never collects, and why.',
-            isPartOf: { '@id': 'https://www.samratparajuli0.com.np/#website' },
-            about: { '@id': 'https://www.samratparajuli0.com.np/#person' },
+            isPartOf: { '@id': 'https://samratparajuli.com/#website' },
+            about: { '@id': 'https://samratparajuli.com/#person' },
             mainEntity: {
               '@type': 'WebPageElement',
               name: 'Privacy Policy',
-              description: 'This website does not load third-party analytics or tracking scripts, does not set advertising cookies, and processes only voluntarily submitted contact form data via EmailJS and standard server logs via Vercel hosting.',
+              description: 'This website does not load third-party analytics or tracking scripts, does not set advertising cookies, and processes only voluntarily submitted contact form data via EmailJS and standard server logs via Cloudflare hosting.',
             },
           },
         ]}
@@ -156,7 +156,7 @@ export default function Privacy() {
           />
 
           <p className="-mt-6 mb-12 text-small text-slate-500">
-            Last updated: October 2026
+            Last updated: December 2026
           </p>
 
           {/* Sections */}

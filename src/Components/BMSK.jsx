@@ -49,7 +49,7 @@ function BMSK() {
       <SEO
         title="Bank Management System in Kotlin | Samrat Parajuli"
         description="OOP-driven banking simulation in Kotlin with account encapsulation, transaction logic, and UUID-based identity. Built by Samrat Parajuli."
-        ogUrl="https://www.samratparajuli0.com.np/projects/bmsk"
+        ogUrl="https://samratparajuli.com/projects/bmsk"
         ogType="website"
         imageAlt="Bank Account Manager — Kotlin banking simulation built by Samrat Parajuli"
         schema={[
@@ -57,20 +57,20 @@ function BMSK() {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.samratparajuli0.com.np/' },
-              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://www.samratparajuli0.com.np/projects' },
-              { '@type': 'ListItem', position: 3, name: 'Bank Management System', item: 'https://www.samratparajuli0.com.np/projects/bmsk' },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://samratparajuli.com/' },
+              { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://samratparajuli.com/projects' },
+              { '@type': 'ListItem', position: 3, name: 'Bank Management System', item: 'https://samratparajuli.com/projects/bmsk' },
             ],
           },
           {
             '@context': 'https://schema.org',
             '@type': 'SoftwareSourceCode',
-            '@id': 'https://www.samratparajuli0.com.np/projects/bmsk#app',
+            '@id': 'https://samratparajuli.com/projects/bmsk#app',
             name: 'Bank Management System',
             programmingLanguage: 'Kotlin',
             description: 'OOP-driven banking simulation in Kotlin with account encapsulation, transaction logic, and UUID-based identity.',
             codeRepository: REPO_URL,
-            author: { '@id': 'https://www.samratparajuli0.com.np/#person' },
+            author: { '@id': 'https://samratparajuli.com/#person' },
           },
         ]}
       />

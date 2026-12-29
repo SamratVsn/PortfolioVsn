@@ -7,7 +7,7 @@ export default function BackgroundFX({ className = "" }) {
       className={`pointer-events-none absolute inset-x-0 top-0 h-[52vh] max-h-[600px] ${className}`}
       style={{
         background:
-          "linear-gradient(180deg, rgba(59,130,246,0.05) 0%, rgba(7,11,20,0) 100%)",
+          "linear-gradient(180deg, rgba(37,99,235,0.07) 0%, rgba(8,17,33,0) 100%)",
       }}
     />
   );

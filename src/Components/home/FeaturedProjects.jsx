@@ -9,6 +9,7 @@ import Tag from "../ui/Tag";
 import ResponsiveImage from "../ui/ResponsiveImage";
 import { image } from "../../content/images";
 import { PROJECTS } from "../../data/projects";
+import { BUILD_NOTES, CURRENT_BUILDS } from "../../content/work";
 
 const byId = (id) => PROJECTS.find((project) => project.id === id);
 const avalokan = byId("avalokan");
@@ -27,7 +28,7 @@ const SECONDARY = [
     built: [
       "Compose screens for tasks, categories, and a live focus timer.",
       "Room-backed state exposed as Flow and collected in ViewModels.",
-      "Local-only persistence with manual dependency injection.",
+      "Local-only persistence with manual dependency injection, shipped from v1.1.0 to v2.1.0.",
     ],
     links: [
       { label: "Case study", to: tasks.path },
@@ -55,7 +56,7 @@ const SECONDARY = [
 function PhoneShot({ image: img, alt, sizes, className = "" }) {
   return (
     <div
-      className={`relative rounded-[1.5rem] border border-border-strong bg-[#05080f] p-1.5 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.9)] ${className}`}
+      className={`relative rounded-[1.5rem] border border-border-strong bg-canvas p-1.5 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.9)] ${className}`}
     >
       <div className="relative overflow-hidden rounded-[1.15rem] bg-black">
         <ResponsiveImage
@@ -84,6 +85,37 @@ function BuiltList({ items }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+function ArchitectureTradeoff({ note, compact = false }) {
+  if (!note) return null;
+
+  return (
+    <dl
+      className={`border-t border-border ${
+        compact
+          ? "mt-4 grid gap-3 pt-4"
+          : "mt-5 grid gap-4 pt-4 sm:grid-cols-2"
+      }`}
+    >
+      <div>
+        <dt className="font-mono text-label font-medium uppercase tracking-[0.14em] text-steel">
+          Architecture
+        </dt>
+        <dd className="mt-1.5 text-small leading-relaxed text-slate-400">
+          {note.architecture}
+        </dd>
+      </div>
+      <div>
+        <dt className="font-mono text-label font-medium uppercase tracking-[0.14em] text-steel">
+          Trade-off
+        </dt>
+        <dd className="mt-1.5 text-small leading-relaxed text-slate-400">
+          {note.tradeoff}
+        </dd>
+      </div>
+    </dl>
   );
 }
 
@@ -126,7 +158,9 @@ function AvalokanFeature() {
             <StatusPill tone="accent">
               {avalokan.status.replace(" - ", " · ")}
             </StatusPill>
-            <span className="text-small text-slate-500">Flagship</span>
+            <span className="font-mono text-label uppercase tracking-[0.14em] text-slate-500">
+              Flagship build
+            </span>
           </div>
 
           <h3 className="mt-5 font-display text-h2 font-semibold text-paper">
@@ -144,7 +178,7 @@ function AvalokanFeature() {
             {avalokan.thesis}
           </p>
 
-          <h4 className="mt-7 text-small font-medium text-slate-500">
+          <h4 className="mt-7 font-mono text-label font-medium uppercase tracking-[0.14em] text-slate-500">
             What I built
           </h4>
           <div className="mt-3">
@@ -156,6 +190,8 @@ function AvalokanFeature() {
               ]}
             />
           </div>
+
+          <ArchitectureTradeoff note={BUILD_NOTES.avalokan} />
 
           <div className="mt-6 flex flex-wrap gap-1.5">
             {avalokan.tags.map((tag) => (
@@ -170,10 +206,10 @@ function AvalokanFeature() {
           </div>
         </div>
 
-        <div className="relative flex min-h-[21rem] items-end justify-center gap-4 overflow-hidden border-t border-border bg-[radial-gradient(ellipse_70%_60%_at_60%_20%,rgba(59,130,246,0.10),transparent_70%)] px-6 pt-10 lg:min-h-0 lg:border-l lg:border-t-0">
+        <div className="relative flex min-h-[21rem] items-end justify-center gap-4 overflow-hidden border-t border-border bg-[radial-gradient(ellipse_70%_60%_at_60%_20%,rgba(37,99,235,0.14),transparent_70%)] px-6 pt-10 lg:min-h-0 lg:border-l lg:border-t-0">
           <div
             aria-hidden="true"
-            className="absolute inset-0 opacity-60 [background-image:linear-gradient(to_right,rgba(148,163,184,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.06)_1px,transparent_1px)] [background-size:2.75rem_2.75rem] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_40%,#000_10%,transparent_75%)]"
+            className="blueprint-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_40%,#000_10%,transparent_75%)]"
           />
           <PhoneShot
             image={image("avalokan-place-detail")}
@@ -205,10 +241,10 @@ function SecondaryProject({ entry }) {
         className="block overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-accent-border focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
         aria-label={`View project: ${project.title}`}
       >
-        <div className="relative flex h-64 items-end justify-center overflow-hidden bg-[radial-gradient(ellipse_70%_70%_at_50%_0%,rgba(59,130,246,0.10),transparent_65%)] pt-9 sm:h-72">
+        <div className="relative flex h-64 items-end justify-center overflow-hidden bg-[radial-gradient(ellipse_70%_70%_at_50%_0%,rgba(37,99,235,0.14),transparent_65%)] pt-9 sm:h-72">
           <div
             aria-hidden="true"
-            className="absolute inset-0 opacity-50 [background-image:linear-gradient(to_right,rgba(148,163,184,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.06)_1px,transparent_1px)] [background-size:2.75rem_2.75rem] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_30%,#000_10%,transparent_75%)]"
+            className="blueprint-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_30%,#000_10%,transparent_75%)]"
           />
           <div className="relative w-[10rem] translate-y-5 transition-transform duration-500 ease-out group-hover:translate-y-3 sm:w-[11rem]">
             <PhoneShot
@@ -242,6 +278,8 @@ function SecondaryProject({ entry }) {
           <BuiltList items={entry.built} />
         </div>
 
+        <ArchitectureTradeoff note={BUILD_NOTES[project.id]} compact />
+
         <div className="mt-4 flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
             <Tag key={tag}>{tag}</Tag>
@@ -254,6 +292,31 @@ function SecondaryProject({ entry }) {
           ))}
         </div>
       </div>
+    </article>
+  );
+}
+
+/* ── Current builds ───────────────────────────────────────────────────────── */
+
+function CurrentBuildCard({ build }) {
+  return (
+    <article className="flex min-w-0 flex-col border-t border-border pt-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-small text-slate-500">{build.kind}</span>
+        <StatusPill tone="neutral">{build.status}</StatusPill>
+      </div>
+      <h3 className="mt-3 font-display text-h3 font-semibold text-paper">
+        {build.name}
+      </h3>
+      <p className="mt-2 text-pretty text-small leading-relaxed text-slate-400">
+        {build.summary}
+      </p>
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {build.stack.map((item) => (
+          <Tag key={item}>{item}</Tag>
+        ))}
+      </div>
+      <ArchitectureTradeoff note={BUILD_NOTES[build.id]} compact />
     </article>
   );
 }
@@ -272,8 +335,8 @@ export default function FeaturedProjects() {
       <Container>
         <SectionHeading
           id="work-heading"
-          title="Three Android apps, built end to end."
-          subtitle="A heritage explorer, a task manager, and a movie discovery app. Each one links to the code and, where it exists, a release you can install."
+          title="Featured builds, from app to architecture."
+          subtitle="Avalokan, Tasks, and The Movie go deepest, with the code or a release to match. Sankalpa, GSEA Nepal, and Viram are current builds — each shown with the architecture decision and the trade-off behind it."
         />
 
         <AvalokanFeature />
@@ -282,6 +345,22 @@ export default function FeaturedProjects() {
           {SECONDARY.map((entry) => (
             <SecondaryProject key={entry.project.id} entry={entry} />
           ))}
+        </div>
+
+        <div className="mt-16">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <h3 className="font-display text-h3 font-semibold text-paper">
+              Current builds
+            </h3>
+            <p className="max-w-md text-small text-slate-500">
+              Earlier or ongoing work across Android, web, and client delivery.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-6">
+            {CURRENT_BUILDS.map((build) => (
+              <CurrentBuildCard key={build.id} build={build} />
+            ))}
+          </div>
         </div>
 
         <Link

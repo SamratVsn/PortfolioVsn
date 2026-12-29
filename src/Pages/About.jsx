@@ -1,21 +1,24 @@
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import SEO from "../Components/SEO";
 import PageLayout from "../Components/PageLayout";
 import Container from "../Components/ui/Container";
 import Section from "../Components/ui/Section";
 import Button from "../Components/ui/Button";
-import ResponsiveImage from "../Components/ui/ResponsiveImage";
+import PortraitFrame from "../Components/PortraitFrame";
+import SectionIntro from "../Components/SectionIntro";
 import SkillGroups from "../Components/SkillGroups";
-import { image } from "../content/images";
 import {
-  ArrowUpRight,
-  BookOpen,
-  Code2,
-  Lightbulb,
-  MapPin,
-  PenLine,
-  Users,
-} from "lucide-react";
-import { FaGithub } from "react-icons/fa6";
+  CREATOR,
+  ETHOS,
+  FOUR_SIDES,
+  STUDENT,
+} from "../content/work";
+import { SITE, SOCIAL } from "../content/site";
+
+const socialHref = (label) =>
+  SOCIAL.find((entry) => entry.label === label)?.href || "#";
 
 const timeline = [
   {
@@ -34,79 +37,35 @@ const timeline = [
     desc: "Completed Android Basics with Compose, then built Kathmandu, Juice Tracker, Tasks, and The Movie App while learning Room, DataStore, Retrofit, and state management.",
   },
   {
-    period: "2026 – now",
-    title: "Shipping complete applications",
-    desc: "Released Avalokan v1.0.0 and Tasks v2.1.0. Now going deeper into dependency injection, testing, and the architecture behind larger applications.",
+    period: "2026",
+    title: "Shipping, studying, and expanding the stack",
+    desc: "Released Avalokan v1.0.0 and Tasks through v2.1.0, started Kotlin Talks, began a Bachelor of Computer Engineering at National College of Engineering (IOE, Lalitpur), and now works with Flutter and Kotlin Spring Boot while preparing for open source through GSoC 2027.",
     active: true,
   },
 ];
 
-const principles = [
-  {
-    title: "Build",
-    desc: "Turn concepts into working software instead of stopping at tutorials.",
-  },
-  {
-    title: "Break",
-    desc: "Debug, inspect, question, and understand why something works.",
-  },
-  {
-    title: "Share",
-    desc: "Document the process and lessons for others and my future self.",
-  },
-];
-
-const beyondItems = [
-  {
-    icon: MapPin,
-    title: "Nepal",
-    desc: "Proudly from Kathmandu. I care about projects in tourism, education, and the community back home.",
-  },
-  {
-    icon: Users,
-    title: "Technology events",
-    desc: "I attend developer meetups, talks, and community events to learn from people around me.",
-  },
-  {
-    icon: PenLine,
-    title: "Writing",
-    desc: "I write about what I learn — to think clearly, teach others, and document my own journey.",
-  },
-  {
-    icon: BookOpen,
-    title: "Sanskrit & spirituality",
-    desc: "I study Sanskrit script and find balance in spirituality — roots that keep my thinking grounded.",
-  },
-];
-
-const facts = [
-  { label: "Location", value: "Kathmandu, Nepal", icon: MapPin },
-  { label: "Focus", value: "Android development", icon: Code2 },
-  { label: "Stack", value: "Kotlin, Compose, Room, Hilt", icon: Lightbulb },
-  { label: "Approach", value: "Build, break, share", icon: BookOpen },
-];
-
 export default function About() {
-  const title = "About Samrat Parajuli | Android Developer & Computer Engineering Student";
+  const title =
+    "About Samrat Parajuli | Software & Android Engineer & Computer Engineering Student";
   const description =
-    "Samrat Parajuli is an Android developer and Computer Engineering student at National College of Engineering, Nepal. Builds with Kotlin and Jetpack Compose and writes about the learning journey.";
+    "Samrat Parajuli (SamratVsn) is a software and Android engineer and first-semester Computer Engineering student at National College of Engineering (IOE, Lalitpur). Builds native Android apps with Kotlin and Jetpack Compose, Flutter clients, and Kotlin Spring Boot services; creator of Kotlin Talks.";
 
   return (
     <PageLayout>
       <SEO
         title={title}
         description={description}
-        ogUrl="https://www.samratparajuli0.com.np/about"
+        ogUrl={`${SITE.origin}/about`}
         schema={[
           {
             "@context": "https://schema.org",
             "@type": "WebPage",
-            "@id": "https://www.samratparajuli0.com.np/about#webpage",
-            url: "https://www.samratparajuli0.com.np/about",
+            "@id": `${SITE.origin}/about#webpage`,
+            url: `${SITE.origin}/about`,
             name: title,
             description,
-            isPartOf: { "@id": "https://www.samratparajuli0.com.np/#website" },
-            about: { "@id": "https://www.samratparajuli0.com.np/#person" },
+            isPartOf: { "@id": `${SITE.origin}/#website` },
+            about: { "@id": `${SITE.origin}/#person` },
             speakable: {
               "@type": "SpeakableSpecification",
               cssSelector: ["main h1", "main > section:first-of-type p"],
@@ -119,26 +78,29 @@ export default function About() {
       <Container className="pt-10 sm:pt-14">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
           <div className="min-w-0">
-            <h1 className="max-w-2xl text-balance font-display text-h1 font-semibold text-paper">
-              I build Android apps, then study what makes them work.
-            </h1>
-            <p className="mt-4 text-small text-slate-500">
-              Android Developer · Computer Engineering Student, NCE Nepal
+            <p className="font-mono text-label font-medium uppercase tracking-[0.14em] text-slate-400">
+              Software &amp; Android Engineer · Computer Engineering Student
             </p>
+            <h1 className="mt-4 max-w-2xl text-balance font-display text-h1 font-semibold text-paper">
+              Engineering resilient software, from Kotlin to the core.
+            </h1>
 
             <div className="mt-6 max-w-2xl space-y-4 text-pretty text-body-lg text-slate-400">
               <p>
-                I&apos;m Samrat Parajuli, an Android developer and Computer
-                Engineering student at National College of Engineering in
-                Kathmandu. My work sits between two habits: building an app until
-                it ships, and taking it apart until I understand why it works.
+                I&apos;m Samrat Parajuli, a software and Android engineer and a
+                first-semester Computer Engineering student at National College
+                of Engineering (IOE, Lalitpur), after NEB Grade 12. I build
+                native Android apps with Kotlin and Jetpack Compose,
+                cross-platform Flutter clients, and Kotlin Spring Boot services
+                — and I care about the architecture underneath.
               </p>
               <p>
-                I work in Kotlin and Jetpack Compose, with an interest in
-                architecture and the decisions behind a screen — how state moves,
-                where data is cached, and how a codebase stays readable as it
-                grows. I write about what I learn so the process is useful to
-                someone else.
+                My work sits between four sides: building software, studying
+                the fundamentals, sharing what I learn through Kotlin Talks and
+                writing, and a quiet inner practice that keeps the rest steady.
+                I started with C and the web, then found the part I keep coming
+                back to: making systems that stay reliable when the network
+                drops, the data grows, or the requirements change.
               </p>
             </div>
 
@@ -153,54 +115,112 @@ export default function About() {
             </div>
 
             <dl className="mt-9 grid grid-cols-1 gap-x-8 gap-y-5 border-t border-border pt-6 sm:grid-cols-2">
-              {facts.map(({ label, value, icon: Icon }) => (
-                <div key={label}>
-                  <dt className="flex items-center gap-1.5 text-small text-slate-500">
-                    <Icon size={12} className="text-slate-500" aria-hidden="true" />
-                    {label}
-                  </dt>
-                  <dd className="mt-1 text-small font-medium text-slate-300">
-                    {value}
-                  </dd>
-                </div>
-              ))}
+              <div>
+                <dt className="text-small text-slate-500">Based in</dt>
+                <dd className="mt-1 text-small font-medium text-slate-300">
+                  Lalitpur, Nepal
+                </dd>
+              </div>
+              <div>
+                <dt className="text-small text-slate-500">Studying</dt>
+                <dd className="mt-1 text-small font-medium text-slate-300">
+                  Computer Engineering, NCE (IOE, Lalitpur)
+                </dd>
+              </div>
+              <div>
+                <dt className="text-small text-slate-500">Builds with</dt>
+                <dd className="mt-1 text-small font-medium text-slate-300">
+                  Kotlin, Jetpack Compose, Flutter, Spring Boot, React
+                </dd>
+              </div>
+              <div>
+                <dt className="text-small text-slate-500">Creating</dt>
+                <dd className="mt-1 text-small font-medium text-slate-300">
+                  Kotlin Talks, build-in-public notes, essays
+                </dd>
+              </div>
             </dl>
           </div>
 
           <div className="min-w-0">
-            <div className="relative mx-auto w-full max-w-sm">
-              <ResponsiveImage
-                image={image("hero-image")}
-                alt="Portrait of Samrat Parajuli, Android developer and Computer Engineering student"
-                sizes="(min-width: 1024px) 384px, 100vw"
-                className="relative aspect-[4/5] w-full rounded-xl border border-border bg-surface object-cover object-top"
-                loading="eager"
-              />
-            </div>
-            <p className="mt-4 text-center text-small text-slate-500">
-              Kathmandu, Nepal · building with Kotlin & Compose
-            </p>
+            <PortraitFrame
+              imageKey="hero-image"
+              alt="Portrait of Samrat Parajuli, software and Android engineer and Computer Engineering student"
+              sizes="(min-width: 1024px) 30rem, 84vw"
+              loading="eager"
+              fetchPriority="high"
+              className="max-w-[21rem] sm:max-w-[25rem] lg:ml-auto lg:mr-0"
+              caption={
+                <>
+                  <span>Lalitpur, Nepal</span>
+                  <span>NCE · Computer Engineering</span>
+                </>
+              }
+            />
           </div>
         </div>
       </Container>
 
-      {/* 2. Journey */}
+      {/* 2. Four sides */}
+      <Section divided spacing="loose" aria-labelledby="sides-heading">
+        <Container>
+          <SectionIntro
+            id="sides-heading"
+            eyebrow="The four sides"
+            title="One person, four throughlines."
+            description="Each side feeds the others: the code makes the writing concrete, the study sharpens the code, and the practice keeps the pace honest."
+          />
+
+          <dl className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2">
+            {FOUR_SIDES.map((side) => (
+              <div key={side.id} className="border-t border-border pt-5">
+                <dt>
+                  <span className="block font-mono text-label font-medium uppercase tracking-[0.14em] text-steel">
+                    {side.label}
+                  </span>
+                  <span className="mt-2 block font-display text-h3 font-semibold leading-snug text-paper">
+                    {side.title}
+                  </span>
+                </dt>
+                <dd className="mt-2 max-w-lg text-pretty text-body text-slate-400">
+                  {side.body}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </Section>
+
+      {/* 3. Student & journey */}
       <Section divided spacing="loose" aria-labelledby="journey-heading">
         <Container>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-            <div>
-              <h2
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+            <div className="min-w-0">
+              <SectionIntro
                 id="journey-heading"
-                className="max-w-xs text-balance font-display text-h2 font-semibold text-paper"
-              >
-                How I got here.
-              </h2>
-              <p className="mt-4 max-w-xs text-pretty text-body text-slate-400">
-                Four stages, in the order they happened.
-              </p>
+                eyebrow="Student"
+                title="How I got here."
+                description={STUDENT.note}
+              />
+
+              <dl className="mt-8 border-t border-border">
+                {STUDENT.facts.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-4 border-b border-border py-3.5 sm:grid-cols-[8.5rem_minmax(0,1fr)]"
+                  >
+                    <dt className="font-mono text-label font-medium uppercase tracking-[0.14em] text-slate-500">
+                      {fact.label}
+                    </dt>
+                    <dd className="text-pretty text-small leading-relaxed text-slate-300">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
-            <ol className="border-t border-border">
+            <ol className="min-w-0 border-t border-border">
               {timeline.map((step) => (
                 <li
                   key={step.period}
@@ -230,127 +250,150 @@ export default function About() {
         </Container>
       </Section>
 
-      {/* 3. Working principles */}
-      <Section divided spacing="loose" aria-labelledby="principles-heading">
+      {/* 4. Toolkit */}
+      <Section divided spacing="loose" aria-labelledby="toolkit-heading">
+        <Container>
+          <SectionIntro
+            id="toolkit-heading"
+            eyebrow="Skills"
+            title="Grouped by how I use it."
+            description="Native Android first, then the cross-platform clients, services, and web builds around it."
+            className="mb-10 sm:mb-12"
+          />
+          <SkillGroups />
+        </Container>
+      </Section>
+
+      {/* 5. Creator */}
+      <Section divided spacing="loose" aria-labelledby="about-creator-heading">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <h2
-                id="principles-heading"
-                className="max-w-lg text-balance font-display text-h2 font-semibold text-paper"
-              >
-                Build, break, share — then build again.
-              </h2>
-            </div>
-            <p className="mb-1 max-w-sm text-small leading-relaxed text-slate-500">
-              The loop I keep coming back to, whether I&apos;m shipping a screen
-              or reading someone else&apos;s architecture.
-            </p>
+            <SectionIntro
+              id="about-creator-heading"
+              eyebrow="Content Creator"
+              title="Learning in public, on purpose."
+              description="Kotlin Talks turns small Kotlin ideas into short videos. LinkedIn carries the build-in-public notes and student reflections. Longer essays take their time."
+            />
+            <Link
+              to="/#creator"
+              className="mb-1 inline-flex min-h-11 items-center gap-1.5 rounded text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+            >
+              Explore the creator work
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6">
-            {principles.map((step) => (
+            {CREATOR.channels.map((channel) => (
               <div
-                key={step.title}
+                key={channel.id}
                 className="border-t border-border pt-5"
               >
                 <h3 className="font-display text-h4 font-semibold text-paper">
-                  {step.title}
+                  {channel.name}
                 </h3>
-                <p className="mt-2 max-w-xs text-small leading-relaxed text-slate-400">
-                  {step.desc}
+                <p className="mt-1 text-small text-slate-500">
+                  {channel.format}
                 </p>
+                <p className="mt-2.5 text-pretty text-small leading-relaxed text-slate-400">
+                  {channel.body}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-x-4">
+                  {channel.links.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-1 rounded text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                    >
+                      {link.label}
+                      <ArrowUpRight size={12} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
         </Container>
       </Section>
 
-      {/* 4. Toolkit */}
-      <Section divided spacing="loose" aria-labelledby="toolkit-heading">
+      {/* 6. Ethos */}
+      <Section divided spacing="loose" aria-labelledby="about-ethos-heading">
         <Container>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-6 sm:mb-12">
-            <div>
-              <h2
-                id="toolkit-heading"
-                className="max-w-lg text-balance font-display text-h2 font-semibold text-paper"
-              >
-                Grouped by capability.
-              </h2>
-            </div>
-            <p className="mb-1 max-w-sm text-small leading-relaxed text-slate-500">
-              Limited to the tools used in the projects on this site.
-            </p>
-          </div>
-          <SkillGroups />
-        </Container>
-      </Section>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <SectionIntro
+              id="about-ethos-heading"
+              eyebrow="Inner Compass"
+              title={ETHOS.statement}
+              description={ETHOS.intro}
+            />
 
-      {/* 5. Beyond code */}
-      <Section divided spacing="loose" aria-labelledby="beyond-heading">
-        <Container>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-            <div>
-              <h2
-                id="beyond-heading"
-                className="max-w-xs text-balance font-display text-h2 font-semibold text-paper"
-              >
-                Beyond code.
-              </h2>
-              <p className="mt-4 max-w-xs text-pretty text-body text-slate-400">
-                The person behind the portfolio — what keeps me grounded and
-                curious.
-              </p>
-            </div>
-
-            <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
-              {beyondItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <li
-                    key={item.title}
-                    className="border-t border-border py-5"
+            <div className="min-w-0">
+              <dl className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2">
+                {ETHOS.principles.map((principle) => (
+                  <div
+                    key={principle.title}
+                    className="border-t border-border pt-4"
                   >
-                    <div className="flex items-center gap-2">
-                      <Icon size={14} className="text-slate-500" aria-hidden="true" />
+                    <dt className="font-display text-h4 font-semibold text-paper">
+                      {principle.title}
+                    </dt>
+                    <dd className="mt-2 text-pretty text-small leading-relaxed text-slate-400">
+                      {principle.body}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-9 border-t border-border pt-5">
+                <p className="font-mono text-label font-medium uppercase tracking-[0.14em] text-steel">
+                  Paired with the work
+                </p>
+                <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  {ETHOS.pairings.map((pair) => (
+                    <div key={pair.name}>
                       <h3 className="font-display text-h4 font-semibold text-paper">
-                        {item.title}
+                        {pair.name}
+                        <span className="ml-2 font-sans text-small font-normal text-slate-500">
+                          {pair.meaning}
+                        </span>
                       </h3>
+                      <p className="mt-1.5 text-pretty text-small leading-relaxed text-slate-400">
+                        {pair.body}
+                      </p>
                     </div>
-                    <p className="mt-2 text-small leading-relaxed text-slate-400">
-                      {item.desc}
-                    </p>
-                  </li>
-                );
-              })}
-            </ul>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </Container>
       </Section>
 
-      {/* 6. CTA */}
+      {/* 7. CTA */}
       <Section divided spacing="loose" aria-labelledby="about-cta-heading">
         <Container variant="narrow" className="text-center">
           <h2
             id="about-cta-heading"
             className="mx-auto max-w-xl text-balance font-display text-h2 font-semibold text-paper"
           >
-            I&apos;m looking for teams where the app is the product.
+            Let&apos;s build something worth keeping.
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-pretty text-body text-slate-400">
-            If the Android app carries the product — not a companion to it — I
-            would like to talk about how I can help build it.
+            I&apos;m open to Android, Flutter, and Kotlin backend work,
+            collaborations, and conversations about software, study, or
+            practice. If the app is the product, I would like to hear about it.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Button to="/contact" size="md">
               Get in touch <ArrowUpRight size={14} aria-hidden="true" />
             </Button>
-            <Button
-              href="https://github.com/SamratVsn"
-              variant="secondary"
-              size="md"
-            >
+            <Button href={socialHref("GitHub")} variant="secondary" size="md">
               <FaGithub size={15} aria-hidden="true" /> GitHub
+            </Button>
+            <Button href={socialHref("LinkedIn")} variant="secondary" size="md">
+              <FaLinkedin size={15} aria-hidden="true" /> LinkedIn
             </Button>
           </div>
         </Container>

@@ -1,34 +1,46 @@
 # Samrat Parajuli (SamratVsn)
 
-> Android developer and Computer Engineering student at National College of Engineering (NCE), Nepal. I build modern Android applications with Kotlin and Jetpack Compose, study how the software works underneath, and share what I learn.
+> Software & Android Engineer and first-semester Computer Engineering student at National College of Engineering (IOE, Lalitpur), Nepal. I build native Android apps with Kotlin and Jetpack Compose, cross-platform Flutter clients, Kotlin Spring Boot services, and React/Vite web builds. I also create Kotlin Talks, write in public, and keep a quiet inner practice underneath the work.
 
 ## About
 
 - **Name:** Samrat Parajuli
 - **Handle:** SamratVsn
-- **Identity:** Android Developer & Computer Engineering Student
-- **Specialty:** Android — Kotlin, Jetpack Compose
-- **Tagline:** I build modern Android applications, study how the software works underneath, and share what I learn.
-- **Education:** Computer Engineering, National College of Engineering (NCE), Nepal
-- **Location:** Kathmandu, Nepal
+- **Identity:** Software & Android Engineer · Computer Engineering Student · Content Creator
+- **Four sides:** Developer, Student, Creator, and an inner practice (Ethos)
+- **Tagline:** Engineering resilient software, from Kotlin to the core.
+- **Education:** First-semester Bachelor of Computer Engineering, National College of Engineering (IOE, Lalitpur), after NEB Grade 12
+- **Location:** Lalitpur, Nepal
 - **Email:** samratvsn@gmail.com
-- **Focus:** Android development, application architecture, offline-first data, and learning in public
+- **Focus:** Native Android with Kotlin and Jetpack Compose, cross-platform Flutter clients, Kotlin Spring Boot services, React/Vite/Tailwind/Supabase web builds, offline-first architecture, Kotlin data structures and algorithms, and learning in public
+- **Open to:** Android, Flutter, and Kotlin backend work, collaborations, and conversations about software, study, or practice
+- **Open-source preparation:** GSoC 2027
+
+## Four Sides
+
+- **Developer:** Native Android first (Kotlin, Jetpack Compose, Material 3, MVVM/Clean Architecture, Room, Hilt, Coroutines/Flow, Firebase/Firestore), Flutter + Kotlin Spring Boot client work, and React/Vite/Tailwind/Supabase web builds.
+- **Student:** First-semester Computer Engineering at NCE (IOE, Lalitpur); NEB Grade 12 graduate; former Class Representative; BarCamp Kathmandu speaker.
+- **Creator:** Kotlin Talks by Samrat (short Reels/Facebook/X videos; Episode 3 covers type inference), LinkedIn build-in-public notes and student reflections (DevFest Nepal, CNCF Kathmandu, Hive Talks), and longer essays on Medium, Dev.to, and the blog.
+- **Ethos:** An understated inner practice — intention, patience, humility, and engineering as sadhana — paired with the builds Sankalpa and Avalokan.
 
 ## Tech Stack
 
-- **Languages:** Kotlin, Java, C, JavaScript
-- **Android:** Jetpack Compose, Material 3, Navigation Compose, Room, DataStore
-- **Architecture:** MVVM, Repository pattern, dependency injection (Hilt or manual containers, per project)
-- **Async:** Coroutines, Flow, StateFlow
-- **Web:** React, Vite, Tailwind CSS, React Router
-- **Cloud & APIs:** Firebase (Auth, Firestore), REST APIs, Retrofit, kotlinx.serialization
+- **Languages:** Kotlin, Dart, Java, C, JavaScript
+- **Native Android:** Jetpack Compose, Material 3, Navigation Compose, Room, DataStore, Hilt, Coroutines, Flow
+- **Backend & data:** Kotlin Spring Boot, Firebase (Auth, Firestore), REST APIs, Retrofit, kotlinx.serialization, Supabase
+- **Architecture:** MVVM, Clean Architecture, Repository pattern, dependency injection (Hilt or manual containers, per project)
+- **Web:** React 19, Vite 7, Tailwind CSS 4, React Router 7
+- **Foundations:** Kotlin data structures and algorithms, C
 - **Tooling:** Android Studio, Git/GitHub, Gradle
 
-## Shipped & Published Work
+## Shipped & Selected Work
 
-- **[Avalokan](https://github.com/SamratVsn/Avalokan)** — Native Android heritage explorer for Nepal. Kotlin, Jetpack Compose, Firebase Auth/Firestore, Room offline cache, Hilt, DataStore. Published v1.0.0 with a downloadable APK.
-- **[Tasks](https://github.com/SamratVsn/Tasks)** — Local-first Android task manager with Pomodoro focus sessions, categories, reminders, and dynamic theming. Kotlin, Compose, Room 3, DataStore, manual AppContainer DI. Latest release: v2.1.0.
+- **[Avalokan](https://github.com/SamratVsn/Avalokan)** — Native Android heritage explorer for Nepal. Kotlin, Jetpack Compose, Firebase Auth/Firestore, Room offline cache, Hilt, DataStore. Published v1.0.0 with a downloadable APK; offline-first with a Room cache fed by Firestore snapshot listeners.
+- **[Tasks](https://github.com/SamratVsn/Tasks)** — Local-first Android task manager with Pomodoro focus sessions, categories, reminders, and dynamic theming. Kotlin, Compose, Room 3, DataStore, manual AppContainer DI. Released v1.1.0 through v2.1.0.
 - **[The Movie App](https://github.com/SamratVsn/TheMovie)** — TMDB client in Kotlin and Jetpack Compose with debounced search, favorites, Firebase email/password auth, and disk/memory caching.
+- **Sankalpa** — A daily intention and reflection app pairing a morning resolve with an evening review, built around an offline-first Android data layer.
+- **GSEA Nepal** — A React, Vite, Tailwind CSS, and Supabase web build for the GSEA Nepal community.
+- **Viram** — A cross-platform Flutter client backed by a Kotlin Spring Boot service, built as client work.
 - **[BlogVsn](https://github.com/SamratVsn/BlogVsn)** — React 19 frontend for a Blogger-managed blog, with Google sign-in and a client-side EmailJS contact form. Deployed on Vercel.
 
 ## Additional Projects
@@ -37,15 +49,23 @@
 - **[Juice Tracker](https://github.com/SamratVsn/Juicetracker)** — Kotlin app exploring Compose/View interoperability with Room and StateFlow.
 - **Student Management System** — Console CRUD program in C using binary file I/O and direct byte-offset navigation ([source](https://github.com/SamratVsn/C-codes)).
 - **Bank Account Manager** — Kotlin CLI exercise in object-oriented account and transaction handling ([source](https://github.com/SamratVsn/Kotlin-Beginner-Codes/blob/main/bankAccountManagement.kt)).
-- **[devPortfoli0](https://github.com/SamratVsn/devPortfoli0)** — This portfolio: React 19, Vite 7, Tailwind CSS 4, prerendered to static HTML.
+- **[devPortfoli0](https://github.com/SamratVsn/devPortfoli0)** — This portfolio: React 19, Vite 7, Tailwind CSS 4, prerendered to static HTML with a single SEO builder and Cloudflare static hosting.
 
 ## Primary Links
 
-- **Portfolio:** https://www.samratparajuli0.com.np/
+- **Portfolio:** https://samratparajuli.com/
 - **Blog:** https://blog.samratparajuli0.com.np/
-- **Avalokan release (v1.0.0):** https://github.com/SamratVsn/Avalokan/releases/tag/v1.0.0
-- **Tasks latest release:** https://github.com/SamratVsn/Tasks/releases/latest
 - **GitHub:** https://github.com/SamratVsn
 - **LinkedIn:** https://www.linkedin.com/in/samratvsn/
 - **Medium:** https://medium.com/@samratvsn
+- **Dev.to:** https://dev.to/samratvsn
 - **X (Twitter):** https://x.com/SamratVsn
+- **Avalokan release (v1.0.0):** https://github.com/SamratVsn/Avalokan/releases/tag/v1.0.0
+- **Tasks latest release:** https://github.com/SamratVsn/Tasks/releases/latest
+
+## Site Sections
+
+- **Home:** https://samratparajuli.com/ — Hero, About (four sides), Featured Builds, Skills, Student, Creator (`/#creator`), Ethos (`/#ethos`), Testimonials, Contact
+- **About:** https://samratparajuli.com/about
+- **Projects:** https://samratparajuli.com/projects
+- **Contact:** https://samratparajuli.com/contact

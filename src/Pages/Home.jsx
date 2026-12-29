@@ -5,40 +5,23 @@ import { SITE } from "../Components/seoHead";
 import Footer from "../Components/Footer";
 import Hero from "../Components/Hero";
 import TestimonialsSection from "../Components/TestimonialsSection";
+import PortraitFrame from "../Components/PortraitFrame";
+import SectionIntro from "../Components/SectionIntro";
 import Section from "../Components/ui/Section";
 import Container from "../Components/ui/Container";
 import Button from "../Components/ui/Button";
-import ResponsiveImage from "../Components/ui/ResponsiveImage";
 import FeaturedProjects from "../Components/home/FeaturedProjects";
 import SkillsSection from "../Components/home/SkillsSection";
-import LearningSection from "../Components/home/LearningSection";
-import CommunitySection from "../Components/home/CommunitySection";
-import { image } from "../content/images";
+import StudentSection from "../Components/home/StudentSection";
+import CreatorSection from "../Components/home/CreatorSection";
+import EthosSection from "../Components/home/EthosSection";
+import { FOUR_SIDES } from "../content/work";
+import { SOCIAL, creativeWorkSchemas } from "../content/site";
 import { ArrowUpRight, ArrowRight, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
-/* -- writing ---------------------------------------------------------------- */
-
-const notePreviews = [
-  {
-    title: "Building your first Android App",
-    date: "Sep 22, 2026",
-    category: "Android",
-    url: "https://blog.samratparajuli0.com.np/blog/building-your-first-android-app",
-  },
-  {
-    title: "Time to Learn",
-    date: "Jul 29, 2026",
-    category: "Development",
-    url: "https://blog.samratparajuli0.com.np/blog/time-to-learn",
-  },
-  {
-    title: "How I Built a Productivity App from Scratch",
-    date: "Jul 11, 2026",
-    category: "Projects",
-    url: "https://blog.samratparajuli0.com.np/blog/how-i-built-a-productivity-app-from-scratch",
-  },
-];
+const linkedIn = SOCIAL.find((item) => item.label === "LinkedIn")?.href;
+const gitHub = SOCIAL.find((item) => item.label === "GitHub")?.href;
 
 /* -- testimonials ----------------------------------------------------------- */
 
@@ -66,12 +49,6 @@ const testimonials = [
   },
 ];
 
-const facts = [
-  { label: "Education", value: "Computer Engineering, NCE Nepal" },
-  { label: "Focus", value: "Android · Kotlin · Jetpack Compose" },
-  { label: "Approach", value: "Build, understand, share" },
-];
-
 function Home() {
   const profilePageSchema = {
     "@context": "https://schema.org",
@@ -92,12 +69,15 @@ function Home() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-canvas text-slate-300 selection:bg-accent/20 selection:text-paper">
-      <SEO ogUrl={SITE.url} schema={[profilePageSchema]} />
+      <SEO
+        ogUrl={SITE.url}
+        schema={[profilePageSchema, ...creativeWorkSchemas()]}
+      />
       <Header />
       <main id="main-content">
         <Hero />
 
-        {/* ═══ About ═══════════════════════════════════════════════════════ */}
+        {/* ═══ About — four sides ══════════════════════════════════════════ */}
         <Section
           id="about"
           divided
@@ -106,59 +86,47 @@ function Home() {
           className="scroll-mt-24"
         >
           <Container>
-            <div className="grid grid-cols-1 gap-10 md:grid-cols-[0.85fr_1.15fr] md:gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
               <div className="min-w-0">
-                <div className="relative overflow-hidden rounded-2xl border border-border bg-surface">
-                  <ResponsiveImage
-                    image={image("hero-image")}
-                    alt="Portrait of Samrat Parajuli, Android developer and Computer Engineering student"
-                    sizes="(min-width: 1024px) 32vw, 100vw"
-                    className="aspect-[4/5] w-full object-cover object-top"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-border pt-3">
-                  <span className="text-small text-slate-500">Kathmandu, Nepal</span>
-                  <span className="text-small text-slate-500">
-                    NCE · Computer Engineering
-                  </span>
-                </div>
+                <PortraitFrame
+                  imageKey="hero-image"
+                  alt="Portrait of Samrat Parajuli, software and Android engineer and Computer Engineering student"
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 60vw, 84vw"
+                  loading="lazy"
+                  className="max-w-[19rem] sm:max-w-[22rem] lg:mx-0"
+                  caption={
+                    <>
+                      <span>Lalitpur, Nepal</span>
+                      <span>NCE · IOE</span>
+                    </>
+                  }
+                />
               </div>
 
               <div className="min-w-0">
-                <h2
+                <SectionIntro
                   id="about-heading"
-                  className="max-w-xl text-balance font-display text-h2 font-semibold text-paper"
-                >
-                  A developer who builds, understands, and shares.
-                </h2>
+                  eyebrow="About"
+                  title="Four sides of the same work."
+                  description="I'm Samrat Parajuli — a software and Android engineer, a first-semester Computer Engineering student, a creator who shares the learning in public, and someone who keeps a quiet inner practice underneath it all."
+                />
 
-                <div className="mt-5 max-w-xl space-y-4 text-pretty text-body text-slate-400">
-                  <p>
-                    I&apos;m Samrat Parajuli, an Android developer and Computer
-                    Engineering student at National College of Engineering in
-                    Kathmandu. I started with C and the web, then found the part
-                    I keep coming back to: building Android applications people
-                    can open and use.
-                  </p>
-                  <p>
-                    I work in Kotlin and Jetpack Compose, with a growing interest
-                    in architecture and the decisions behind a screen — how state
-                    moves, where data is cached, and why a system is shaped the
-                    way it is. When I learn something worth keeping, I write it
-                    down.
-                  </p>
-                </div>
-
-                <dl className="mt-7 max-w-xl border-t border-border">
-                  {facts.map((fact) => (
+                <dl className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+                  {FOUR_SIDES.map((side) => (
                     <div
-                      key={fact.label}
-                      className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border py-3"
+                      key={side.id}
+                      className="border-t border-border pt-4"
                     >
-                      <dt className="text-small text-slate-500">{fact.label}</dt>
-                      <dd className="text-small font-medium text-slate-300">
-                        {fact.value}
+                      <dt>
+                        <span className="block font-mono text-label font-medium uppercase tracking-[0.14em] text-steel">
+                          {side.label}
+                        </span>
+                        <span className="mt-1.5 block font-display text-h4 font-semibold leading-snug text-paper">
+                          {side.title}
+                        </span>
+                      </dt>
+                      <dd className="mt-2 text-pretty text-small leading-relaxed text-slate-400">
+                        {side.body}
                       </dd>
                     </div>
                   ))}
@@ -166,7 +134,7 @@ function Home() {
 
                 <Link
                   to="/about"
-                  className="mt-6 inline-flex min-h-11 items-center gap-1.5 rounded text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
+                  className="mt-7 inline-flex min-h-11 items-center gap-1.5 rounded text-small font-medium text-slate-300 transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft"
                 >
                   More about me
                   <ArrowUpRight size={13} aria-hidden="true" />
@@ -180,78 +148,15 @@ function Home() {
 
         <SkillsSection />
 
-        <LearningSection />
+        <StudentSection />
 
-        <CommunitySection />
+        <CreatorSection />
+
+        <EthosSection />
 
         <TestimonialsSection testimonials={testimonials} />
 
-        {/* ═══ Writing ═════════════════════════════════════════════════════ */}
-        <Section
-          id="writing"
-          divided
-          spacing="loose"
-          aria-labelledby="writing-heading"
-          className="scroll-mt-24"
-        >
-          <Container>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-              <div>
-                <h2
-                  id="writing-heading"
-                  className="max-w-sm text-balance font-display text-h2 font-semibold text-paper"
-                >
-                  Notes from the learning journey.
-                </h2>
-                <p className="mt-4 max-w-sm text-pretty text-body text-slate-400">
-                  I document what I learn, the problems I run into, and the
-                  things I build along the way.
-                </p>
-                <Button
-                  href={SITE.blog}
-                  variant="secondary"
-                  size="sm"
-                  className="mt-6"
-                >
-                  Read the blog
-                  <ArrowUpRight size={13} aria-hidden="true" />
-                </Button>
-              </div>
-
-              <ul className="border-t border-border">
-                {notePreviews.map((note) => (
-                  <li key={note.url}>
-                    <a
-                      href={note.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group -mx-3 flex items-start gap-4 rounded-lg border-b border-border px-3 py-5 transition-colors hover:bg-surface/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft sm:gap-8"
-                    >
-                      <span className="w-24 shrink-0 pt-0.5 text-small text-slate-500">
-                        {note.date}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-display text-h4 font-medium leading-snug text-paper transition-colors group-hover:text-accent-text">
-                          {note.title}
-                        </span>
-                        <span className="mt-1 block text-small text-slate-500">
-                          {note.category}
-                        </span>
-                      </span>
-                      <ArrowUpRight
-                        size={15}
-                        aria-hidden="true"
-                        className="mt-1 shrink-0 text-slate-600 transition-colors group-hover:text-accent-text"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Container>
-        </Section>
-
-        {/* ═══ Contact ═════════════════════════════════════════════════════ */}
+        {/* ═══ Contact CTA ═════════════════════════════════════════════════ */}
         <Section
           id="contact"
           divided
@@ -262,16 +167,20 @@ function Home() {
           <Container>
             <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
               <div>
+                <p className="mb-3 font-mono text-label font-medium uppercase tracking-[0.16em] text-steel">
+                  Contact
+                </p>
                 <h2
                   id="contact-cta-heading"
                   className="max-w-lg text-balance font-display text-h2 font-semibold text-paper"
                 >
-                  Let&apos;s build something worth using.
+                  Let&apos;s build something resilient.
                 </h2>
                 <p className="mt-4 max-w-lg text-pretty text-body text-slate-400">
-                  I&apos;m open to Android roles and collaborations. If you have
-                  an idea, a question, or a project that needs an Android
-                  developer, my inbox is open.
+                  I&apos;m open to Android, Flutter, and Kotlin backend work,
+                  collaborations, and conversations about software, study, or
+                  practice. If you have an idea worth building, my inbox is
+                  open.
                 </p>
                 <a
                   href={`mailto:${SITE.email}`}
@@ -287,19 +196,11 @@ function Home() {
                   Get in touch
                   <ArrowRight size={15} aria-hidden="true" />
                 </Button>
-                <Button
-                  href="https://www.linkedin.com/in/samratvsn/"
-                  variant="secondary"
-                  size="md"
-                >
+                <Button href={linkedIn} variant="secondary" size="md">
                   <FaLinkedin size={14} aria-hidden="true" />
                   LinkedIn
                 </Button>
-                <Button
-                  href="https://github.com/SamratVsn"
-                  variant="secondary"
-                  size="md"
-                >
+                <Button href={gitHub} variant="secondary" size="md">
                   <FaGithub size={14} aria-hidden="true" />
                   GitHub
                 </Button>
