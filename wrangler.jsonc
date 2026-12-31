@@ -1,10 +1,5 @@
 // Cloudflare Workers static assets configuration.
 //
-// Build first (`npm run build`), then deploy the `dist` directory with
-// `wrangler deploy`. There is no Worker script: Cloudflare serves the
-// prerendered HTML and hashed assets directly, applying dist/_redirects and
-// dist/_headers alongside the html_handling rules below.
-//
 // html_handling "auto-trailing-slash" serves each route's .html file at its
 // clean URL (/about -> about.html, /projects/todo -> projects/todo.html) and
 // not_found_handling "404-page" serves dist/404.html with a 404 status for
