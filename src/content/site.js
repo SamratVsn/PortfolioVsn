@@ -188,7 +188,7 @@ export function creativeWorkSchemas() {
       "@id": `${SITE.origin}/#viram`,
       name: "Viram",
       description:
-        "A cross-platform Flutter client backed by a Kotlin Spring Boot service, built as client work.",
+        "A personal exhibition project: a simple React front end backed by Supabase.",
       creator: { "@id": PERSON_ID },
     },
   ];

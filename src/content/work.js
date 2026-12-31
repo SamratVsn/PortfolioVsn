@@ -44,11 +44,18 @@ export const BUILD_NOTES = {
       "Supabase shortens the path to a working backend, but row-level policies and auth rules become part of the application contract and need to be tested like any other code.",
   },
   viram: {
-    label: "Client work · Flutter + Kotlin Spring Boot",
+    label: "Personal project · React + Supabase",
     architecture:
-      "A Flutter client over a Kotlin Spring Boot API, keeping the cross-platform UI and the service boundary separate.",
+      "A simple React front end backed by Supabase for data, kept deliberately small for an exhibition.",
     tradeoff:
-      "One Flutter codebase reaches both platforms, while the Spring Boot service adds a deploy target and an API contract that must stay in step with the client.",
+      "A hosted backend keeps the build simple and quick to deploy, at the cost of depending on Supabase policies and limits instead of a custom service layer.",
+  },
+  "client-build": {
+    label: "Client work · Under NDA",
+    architecture:
+      "Not disclosed — the client and implementation details are covered by an NDA.",
+    tradeoff:
+      "Details can only be published once the client allows disclosure, so nothing is shown yet.",
   },
 };
 
@@ -76,11 +83,20 @@ export const CURRENT_BUILDS = [
   {
     id: "viram",
     name: "Viram",
-    kind: "Cross-platform client work",
-    status: "Client build",
+    kind: "Personal project",
+    status: "Exhibition build",
     summary:
-      "A Flutter client backed by a Kotlin Spring Boot service — one interface across platforms, one clear API boundary behind it.",
-    stack: ["Flutter", "Dart", "Kotlin", "Spring Boot"],
+      "A personal project for an exhibition — a simple React front end on Supabase, built to be shown rather than shipped as a product.",
+    stack: ["React", "Supabase"],
+  },
+  {
+    id: "client-build",
+    name: "Client build",
+    kind: "Client work",
+    status: "Under NDA",
+    summary:
+      "A client project in progress. The client, stack, and scope are covered by an NDA, so no further details can be shown yet.",
+    stack: [],
   },
 ];
 

@@ -261,7 +261,7 @@ export default function ProjectGrid() {
     <Container className="pb-10 pt-10 sm:pt-14">
       <PageHeader
         title="Projects."
-        description="Shipped Android apps first, then the applied engineering, coursework, and experiments behind them. Current builds like Sankalpa, GSEA Nepal, and Viram are shown on the home page."
+        description="Shipped Android apps first, then the applied engineering, coursework, and experiments behind them. Current builds like Sankalpa, GSEA Nepal, Viram, and a client build under NDA are shown on the home page."
       />
 
       <CategoryFilter

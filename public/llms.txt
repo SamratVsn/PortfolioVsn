@@ -40,7 +40,8 @@
 - **[The Movie App](https://github.com/SamratVsn/TheMovie)** — TMDB client in Kotlin and Jetpack Compose with debounced search, favorites, Firebase email/password auth, and disk/memory caching.
 - **Sankalpa** — A daily intention and reflection app pairing a morning resolve with an evening review, built around an offline-first Android data layer.
 - **GSEA Nepal** — A React, Vite, Tailwind CSS, and Supabase web build for the GSEA Nepal community.
-- **Viram** — A cross-platform Flutter client backed by a Kotlin Spring Boot service, built as client work.
+- **Viram** — A personal exhibition project: a simple React front end backed by Supabase.
+- **Client build (under NDA)** — A client project in progress; the client, stack, and scope are covered by an NDA and cannot be disclosed yet.
 - **[BlogVsn](https://github.com/SamratVsn/BlogVsn)** — React 19 frontend for a Blogger-managed blog, with Google sign-in and a client-side EmailJS contact form. Deployed on Vercel.
 
 ## Additional Projects

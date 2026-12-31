@@ -312,11 +312,13 @@ function CurrentBuildCard({ build }) {
       <p className="mt-2 text-pretty text-small leading-relaxed text-slate-400">
         {build.summary}
       </p>
-      <div className="mt-4 flex flex-wrap gap-1.5">
-        {build.stack.map((item) => (
-          <Tag key={item}>{item}</Tag>
-        ))}
-      </div>
+      {build.stack.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {build.stack.map((item) => (
+            <Tag key={item}>{item}</Tag>
+          ))}
+        </div>
+      )}
       <ArchitectureTradeoff note={BUILD_NOTES[build.id]} compact />
     </article>
   );
@@ -336,7 +338,7 @@ export default function FeaturedProjects() {
         <SectionHeading
           id="work-heading"
           title="Featured builds, from app to architecture."
-          subtitle="Avalokan, Tasks, and The Movie go deepest, with the code or a release to match. Sankalpa, GSEA Nepal, and Viram are current builds — each shown with the architecture decision and the trade-off behind it."
+          subtitle="Avalokan, Tasks, and The Movie go deepest, with the code or a release to match. Sankalpa, GSEA Nepal, Viram, and a client build under NDA are current builds — architecture and trade-offs are shown where they can be."
         />
 
         <AvalokanFeature />
@@ -356,7 +358,7 @@ export default function FeaturedProjects() {
               Earlier or ongoing work across Android, web, and client delivery.
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-6">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-6">
             {CURRENT_BUILDS.map((build) => (
               <CurrentBuildCard key={build.id} build={build} />
             ))}
