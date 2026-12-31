@@ -16,8 +16,8 @@ const avalokan = byId("avalokan");
 const tasks = byId("todo");
 const movie = byId("themovie");
 
-const AVALOKAN_APK =
-  "https://github.com/SamratVsn/Avalokan/releases/download/v1.0.0/avalokan1.0.0.apk";
+const AVALOKAN_RELEASES =
+  "https://github.com/SamratVsn/Avalokan/releases";
 const TASKS_RELEASE =
   "https://github.com/SamratVsn/Tasks/releases/latest/download/Tasks.apk";
 
@@ -173,7 +173,7 @@ function AvalokanFeature() {
             </Link>
           </h3>
           <p className="mt-1 text-small font-medium text-accent-text">
-            Nepal Heritage Explorer
+            Nepal’s places, stories, and map
           </p>
           <p className="mt-4 max-w-measure text-pretty text-body text-slate-400">
             {avalokan.thesis}
@@ -185,9 +185,9 @@ function AvalokanFeature() {
           <div className="mt-3">
             <BuiltList
               items={[
-                "Firestore snapshot listeners feed a Room cache, so screens open offline.",
-                "Hilt binds repositories; ViewModels expose a single state stream.",
-                "Places, stories, and events modelled as separate entities.",
+                "Firestore snapshot listeners feed a Room cache, so places and stories open offline.",
+                "MapLibre + OpenFreeMap draw a Nepal-only vector map; tapping a pin opens its info card.",
+                "A dedicated DataStore keeps places added by the user across cache clears.",
               ]}
             />
           </div>
@@ -203,7 +203,7 @@ function AvalokanFeature() {
           <div className="mt-5 flex flex-wrap items-center gap-x-4 border-t border-border pt-2">
             <ProjectLink link={{ label: "Case study", to: avalokan.path }} />
             <ProjectLink link={{ label: "Code", href: avalokan.github, icon: FaGithub }} />
-            <ProjectLink link={{ label: "Download APK", href: AVALOKAN_APK, icon: Download }} />
+            <ProjectLink link={{ label: "Releases", href: AVALOKAN_RELEASES, icon: Download }} />
           </div>
         </div>
 
@@ -214,13 +214,13 @@ function AvalokanFeature() {
           />
           <PhoneShot
             image={image("avalokan-place-detail")}
-            alt="Avalokan place detail screen showing a heritage site"
+            alt="Avalokan 2.0 place detail screen showing a heritage site"
             sizes="(min-width: 1024px) 11rem, 8rem"
             className="relative z-0 hidden w-[8rem] translate-y-6 opacity-80 sm:block lg:w-[9.5rem]"
           />
           <PhoneShot
             image={image("avalokan-home")}
-            alt="Avalokan home screen with the story of the day, historical gems, and events"
+            alt="Avalokan 2.0 home screen with Story of the Day and Explore by category"
             sizes="(min-width: 1024px) 13rem, 9.5rem"
             className="relative z-10 w-[9.5rem] translate-y-6 lg:w-[12rem]"
           />

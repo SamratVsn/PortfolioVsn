@@ -175,7 +175,8 @@ function Kathmandu() {
               </h3>
               <p className="mt-1 max-w-measure text-small text-slate-400">
                 The heritage thread this app started, grown into a full Firestore-backed Android
-                explorer for Nepal — with stories, events, offline caching, and an optional account.
+                explorer for Nepal — with stories, a Nepal-only MapLibre map, local Add Places,
+                offline caching, and an optional account.
               </p>
             </div>
             <span

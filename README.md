@@ -30,7 +30,7 @@ Built with React 19, Vite 7, Tailwind CSS 4, and React Router 7, using a fixed D
 | `/about` | Full bio, four sides, student journey, skills, creator work, ethos |
 | `/contact` | Contact form with EmailJS integration |
 | `/projects` | Project grid with category filtering |
-| `/projects/avalokan` | Avalokan — native Android heritage explorer for Nepal (Kotlin, Compose, Firebase, Room) |
+| `/projects/avalokan` | Avalokan — native Android heritage explorer for Nepal with a Nepal-only MapLibre/OpenFreeMap map, local Add Places, and a Firestore-backed Room cache (Kotlin, Compose, Firebase) |
 | `/projects/todo` | Tasks — Android productivity app (Kotlin, Compose, Room, v1.1.0 → v2.1.0) |
 | `/projects/themovie` | The Movie App — TMDB browser (Kotlin, Compose, Retrofit) |
 | `/projects/juicetracker` | Juice Tracker — Compose + Views interop (Kotlin, Room) |

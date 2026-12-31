@@ -9,11 +9,11 @@ import { SITE } from "./site";
 // The first three match the documented decisions in src/data/projects.js.
 export const BUILD_NOTES = {
   avalokan: {
-    label: "Native Android · Flagship",
+    label: "Native Android · v2.0 in preparation",
     architecture:
-      "Firestore snapshot listeners write into a Room cache; Hilt binds repositories and ViewModels expose one local state stream to Compose.",
+      "Firestore snapshot listeners write into Room; Hilt binds repositories and ViewModels expose one local state stream; a dedicated user_places DataStore holds places added on device; MapLibre draws OpenFreeMap tiles inside Nepal's bounds.",
     tradeoff:
-      "Offline-first first paint costs a Room schema and mapping layer for every synced collection, and server-side deletes can trail the cache by one snapshot.",
+      "Offline-first first paint costs a Room schema and mapping layer for every synced collection, and map tiles still need a network. Local user places survive cache clears by staying outside Room, but remain device-scoped and unsynced.",
   },
   todo: {
     label: "Native Android · v1.1.0 → v2.1.0",

@@ -39,7 +39,7 @@ const timeline = [
   {
     period: "2026",
     title: "Shipping, studying, and expanding the stack",
-    desc: "Released Avalokan v1.0.0 and Tasks through v2.1.0, started Kotlin Talks, began a Bachelor of Computer Engineering at National College of Engineering (IOE, Lalitpur), and now works with Flutter and Kotlin Spring Boot while preparing for open source through GSoC 2027.",
+    desc: "Released Avalokan v1.0.0 and Tasks through v2.1.0, then rebuilt Avalokan around a Nepal-only MapLibre map, Nearby Heritage, and device-local Add Places for 2.0; started Kotlin Talks, began a Bachelor of Computer Engineering at National College of Engineering (IOE, Lalitpur), and now works with Flutter and Kotlin Spring Boot while preparing for open source through GSoC 2027.",
     active: true,
   },
 ];

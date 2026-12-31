@@ -49,18 +49,23 @@ export const PROJECTS = [
     isNew: true,
     title: "Avalokan",
     thesis:
-      "One Android app for Nepal's places, stories, and events, with a Firestore-backed Room cache that keeps working when the signal does not.",
-    status: "Android - v1.0.0 released",
+      "One Android app for Nepal's places, stories, and the map that connects them - a Nepal-only MapLibre map, local Add Places, and a Firestore-backed Room cache that keeps working when the signal does not.",
+    status: "Android - v2.0 in preparation",
     problem:
-      "Nepal's heritage is scattered across dozens of sources - places, stories, festivals, and events each live somewhere else.",
+      "Nepal's heritage is scattered across dozens of sources, and finding what is nearby usually means searching across many different apps and sites.",
     solution:
-      "Built a native Android heritage explorer that brings places, stories, and events into one app - Firestore-backed, offline-first with Room, and designed around Nepal's landscape.",
+      "Built a native Android heritage explorer that brings places, stories, and a real map of Nepal into one app - MapLibre and OpenFreeMap for geography, Firestore and Room for offline-first content, and a dedicated local store for places added on the device.",
     learning:
-      "Learned to design a repository layer that merges a live cloud stream with a local cache, wire Hilt across an app-wide graph, and shape a product's identity from a real cultural brief.",
-    tags: ["Kotlin", "Jetpack Compose", "Firebase", "Room", "Hilt"],
+      "Learned to design a repository layer that merges a live cloud stream with a local cache and user-created records, replace a retired feature end to end, ship a custom vector map style, and keep provenance honest.",
+    tags: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Firebase",
+      "Room",
+      "MapLibre",
+      "OpenFreeMap",
+    ],
     github: "https://github.com/SamratVsn/Avalokan",
-    download:
-      "https://github.com/SamratVsn/Avalokan/releases/download/v1.0.0/avalokan1.0.0.apk",
     path: "/projects/avalokan",
     decisions: [
       {
@@ -84,31 +89,58 @@ export const PROJECTS = [
           "A good Room cache is not wiped offline, but a real server-side deletion can leave a stale row visible until the next server snapshot arrives.",
       },
       {
-        title: "Treat the database as a disposable cache",
+        title: "User-created places stay outside the disposable cache",
         context:
-          "Places, events, and stories are remote content. None of the Room tables hold user-created records.",
+          "Places and stories are remote content, so Room can remain a disposable cache. In 2.0 the app also stores places the user creates.",
         choice:
-          "The database registers a destructive fallback for schema changes, plus a real v9 to v10 migration that preserves cached rows while the classification columns are added.",
+          "User-added places live in a dedicated user_places DataStore file behind UserPlaceStore and UserPlaceCodec, with a versioned URL-encoded record format. PlaceRepository merges them into the catalogue flow, and they are not removed by Firestore cache clears, preference resets, or sign-out.",
         tradeoff:
-          "Schema work stays cheap and the cache self-heals, but the fallback must be removed before any user-owned data is stored there. That contract is documented in AppModule.",
+          "Local places survive cache clears and stay honest and simple, but they are device-scoped: they do not sync to Firestore or follow the user to a new device.",
       },
       {
-        title: "Relationships are ID lists, not foreign keys",
+        title: "Remove a retired feature completely",
         context:
-          "Content is document-shaped: a story references places, an event references places and other events, and each collection syncs independently.",
+          "Events touched navigation, Home, Discover, Profile, Updates, Room, Firestore rules, and tests. Leaving fragments behind would slowly turn into dead code and misleading copy.",
         choice:
-          "Related IDs are stored as List<String> columns through Room type converters. Repositories resolve them into domain objects.",
+          "Removed events end to end and replaced the destination with Map. Room migration 10 to 11 drops only the events table while preserving places and stories; Updates becomes stories-only and profile/library sync drops event favourites. Legacy relatedEventIds columns remain for old-schema migration compatibility.",
         tradeoff:
-          "There is no database-level referential integrity and broken references must be handled in code. In exchange, each Firestore document maps to one row without joins or sync ordering.",
+          "Users lose the 1.0 event listings and booking links, and the Firestore events collection is no longer used by the app. In exchange, the app has a smaller surface area and a clearer purpose.",
       },
       {
-        title: "Device-local preferences stay out of Firestore",
+        title: "The map is real geography, not a decorative background",
         context:
-          "Saved places, visited places, favourite events, theme, notifications, and the avatar belong to one install.",
+          "A map of Nepal needs real place data, usable zoom levels, correct coordinates, location permission handling, and attribution.",
         choice:
-          "They live in Preferences DataStore behind a PreferencesStore interface. Synced content stays in Room.",
+          "Use MapLibre Native Android with OpenFreeMap vector tiles and an OpenMapTiles-schema source. The camera is constrained to Nepal's bounds, heritage and user places are rendered as GeoJSON symbol layers, and tapping a pin queries rendered features to select it.",
         tradeoff:
-          "These flags are fast and device-scoped, but they do not follow the user across devices or reinstalls.",
+          "The map depends on a live tile service and needs network access to draw new areas. Tiles are not bundled or offline-downloaded, while content lists and saved places remain available offline through Room and DataStore.",
+      },
+      {
+        title: "Remove map clutter and vendor-tile policy risk",
+        context:
+          "The default OpenStreetMap tile server blocks apps that do not follow its tile usage policy. Standard OpenFreeMap Liberty also includes third-party POI labels such as schools, shops, and hospitals.",
+        choice:
+          "Replace osmdroid and OSM standard tiles with MapLibre and OpenFreeMap. Ship a lightweight bundled style adapted from Liberty that keeps geography, water, roads, buildings, boundaries, and place names while omitting POI layers and school/hospital land-use shading. Use the OpenGL MapLibre artifact so devices without Vulkan are not excluded.",
+        tradeoff:
+          "The bundled style must be maintained alongside OpenFreeMap's TileJSON schema, and POI discovery on the map is intentionally absent. In exchange, the map is policy-compatible, lighter, visually consistent with Avalokan, and focused on heritage.",
+      },
+      {
+        title: "Provenance is visible, not decorative",
+        context:
+          "The app contains curated Firestore content and user-added local content. Treating them the same would imply verification that never happened.",
+        choice:
+          "Keep provenance fields on Place. Curated practical info and ratings appear only with a current recorded source. User-added places are tagged Added by you and Unverified, have no rating or curated classification badges, and show that provenance on the map card and place detail screen.",
+        tradeoff:
+          "User-added places look plainer than curated entries. That is deliberate: the app never invents authority it does not have.",
+      },
+      {
+        title: "Location stays on the device",
+        context:
+          "Nearby and Map both need a foreground location fix.",
+        choice:
+          "Location is requested after an in-app explanation, accepts approximate or precise permission, and uses one-shot requests with recovery paths for denial, permanent denial, disabled services, unavailability, and retry. Distances use the Haversine formula on-device; the fix is never uploaded or saved, and the last known fix stays in memory only to keep the map marker and Current Location action working across UI states.",
+        tradeoff:
+          "Nearby uses straight-line great-circle distance rather than travel distance, and the map cannot locate the user without Android location permission and services.",
       },
     ],
     dataModel: [
@@ -116,31 +148,22 @@ export const PROJECTS = [
         name: "PlaceItem",
         table: "places",
         fields:
-          "id (PK), name, description, meta, imageUrl, primaryCategory, secondaryCategories, typologies, attributes, tags, locality, relatedPlaceIds, relatedEventIds, provenance fields",
+          "id (PK), name, description, significance, coordinates, meta, imageUrl, primaryCategory, secondaryCategories, typologies, attributes, tags, locality, relatedPlaceIds, legacy relatedEventIds, provenance fields",
         responsibility:
-          "Room cache of a Firestore place document. Mapped to the domain Place at the repository boundary.",
-        note: "No Room foreign keys; related content is referenced by string ID lists.",
-      },
-      {
-        name: "EventItem",
-        table: "events",
-        fields:
-          "id (PK), title, description, date, fee, joinLink, eventKind, locality, ticketing, priceBasis, participation, format, relatedPlaceIds, relatedEventIds, provenance fields",
-        responsibility:
-          "Cached events and festivals, including the fields needed for registration and classification.",
-        note: "Type, reach, participation, and pricing stay independent so a technology conference is not forced into a festival type.",
+          "Room cache of a Firestore place document, mapped to the domain Place at the repository boundary.",
+        note: "No Room foreign keys; related content is referenced by string ID lists. The legacy relatedEventIds column remains for old-schema compatibility.",
       },
       {
         name: "StoryItem",
         table: "stories",
         fields:
-          "id (PK), title, subtitle, description, author, date, readTime, placeIds, primaryCategory, typologies, tags, relatedEventIds, period, provenance fields",
+          "id (PK), title, subtitle, description, author, date, readTime, placeIds, primaryCategory, typologies, tags, legacy relatedEventIds, period, provenance fields",
         responsibility:
-          "Editorial stories, including Story of the Day and the full reader.",
-        note: "Stories reference places and events by ID rather than by database relations.",
+          "Cached editorial stories, including Story of the Day and the full reader.",
+        note: "Stories reference places by ID rather than database relations. Events are retired and no longer appear in the Updates feed.",
       },
       {
-        name: "SnapshotBatch",
+        name: "SnapshotBatch / FirestoreCachedCollection",
         table: "sync layer (not persisted)",
         fields: "items, isFromCache",
         responsibility:
@@ -148,13 +171,31 @@ export const PROJECTS = [
         note: "Kept separate from Firebase so the policy can be tested without an emulator.",
       },
       {
-        name: "PreferencesStore",
-        table: "DataStore",
+        name: "UserPlaceStore",
+        table: "DataStore: user_places",
         fields:
-          "themeChoice, notificationsEnabled, avatarLocalUri, savedPlaceIds, favoriteEventIds, visitedPlaceIds",
+          "Versioned URL-encoded records: id, name, category, district, province, locality, latitude, longitude, description, significance",
         responsibility:
-          "Device-local user state used by the profile, saves, and settings screens.",
-        note: "Not part of the Firestore content cache and not a Room entity.",
+          "Device-local places added by the user through Settings, merged into the catalogue flow with honest provenance.",
+        note: "Survives cache clear and settings reset; not part of the Room cache and never synced to Firestore.",
+      },
+      {
+        name: "UserPreferences",
+        table: "DataStore: user_prefs",
+        fields:
+          "themeChoice, notificationsEnabled, avatarLocalUri, savedPlaceIds, visitedPlaceIds, likedStoryIds, savedStoryIds",
+        responsibility:
+          "Device-local UI state and library used by Profile, saves, and Settings.",
+        note: "No event favourites. When signed in, place and story collections mirror to users/{uid}.",
+      },
+      {
+        name: "UserLibrarySync",
+        table: "Firestore users/{uid} + DataStore",
+        fields:
+          "savedPlaceIds, visitedPlaceIds, likedStoryIds, savedStoryIds, collectionsUpdatedAt",
+        responsibility:
+          "Last-writer-wins reconciliation for saved and visited places plus liked and saved stories.",
+        note: "Guest libraries merge once on first real sign-in and are cleared on sign-out.",
       },
     ],
   },

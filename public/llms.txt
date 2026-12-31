@@ -35,7 +35,7 @@
 
 ## Shipped & Selected Work
 
-- **[Avalokan](https://github.com/SamratVsn/Avalokan)** — Native Android heritage explorer for Nepal. Kotlin, Jetpack Compose, Firebase Auth/Firestore, Room offline cache, Hilt, DataStore. Published v1.0.0 with a downloadable APK; offline-first with a Room cache fed by Firestore snapshot listeners.
+- **[Avalokan](https://github.com/SamratVsn/Avalokan)** — Native Android heritage explorer for Nepal. Kotlin, Jetpack Compose, Firebase Auth/Firestore, Hilt, Room offline cache, MapLibre Native + OpenFreeMap, Fused Location, DataStore. 2.0 adds a Nepal-only vector map with a custom minimal style, tap-to-open place cards, Nearby Heritage with on-device distance, and device-local Add Places with honest provenance. The latest public release is v1.0.0; 2.0 is in preparation. Places and stories are offline-first with a Room cache fed by Firestore snapshot listeners; map tiles need a network.
 - **[Tasks](https://github.com/SamratVsn/Tasks)** — Local-first Android task manager with Pomodoro focus sessions, categories, reminders, and dynamic theming. Kotlin, Compose, Room 3, DataStore, manual AppContainer DI. Released v1.1.0 through v2.1.0.
 - **[The Movie App](https://github.com/SamratVsn/TheMovie)** — TMDB client in Kotlin and Jetpack Compose with debounced search, favorites, Firebase email/password auth, and disk/memory caching.
 - **Sankalpa** — A daily intention and reflection app pairing a morning resolve with an evening review, built around an offline-first Android data layer.
@@ -61,7 +61,7 @@
 - **Medium:** https://medium.com/@samratvsn
 - **Dev.to:** https://dev.to/samratvsn
 - **X (Twitter):** https://x.com/SamratVsn
-- **Avalokan release (v1.0.0):** https://github.com/SamratVsn/Avalokan/releases/tag/v1.0.0
+- **Avalokan releases (v1.0.0 public, v2.0 in preparation):** https://github.com/SamratVsn/Avalokan/releases
 - **Tasks latest release:** https://github.com/SamratVsn/Tasks/releases/latest
 
 ## Site Sections

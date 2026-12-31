@@ -134,7 +134,7 @@ export function creativeWorkSchemas() {
       "@id": `${SITE.origin}/projects/avalokan#source`,
       name: "Avalokan",
       description:
-        "Native Android heritage explorer for Nepal's places, stories, and events, with a Firestore-backed Room cache for offline use.",
+        "Native Android heritage explorer for Nepal's places, stories, and the map that connects them, with a Nepal-only MapLibre/OpenFreeMap map, device-local Add Places, and a Firestore-backed Room cache for offline use.",
       url: `${SITE.origin}/projects/avalokan`,
       codeRepository: "https://github.com/SamratVsn/Avalokan",
       programmingLanguage: "Kotlin",

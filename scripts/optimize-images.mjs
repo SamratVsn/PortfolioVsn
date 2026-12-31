@@ -8,7 +8,8 @@
 // Usage: npm run images
 //
 // The script only processes files that the app actually references, either
-// through a direct `assets/...` import (legacy) or an `image("key")` lookup.
+// through a direct `assets/...` import (legacy), an `image("key")` lookup, or
+// an `imageKey="key"` prop.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -62,10 +63,14 @@ for (const file of sourceFiles) {
   for (const match of text.matchAll(/from\s+['"]([^'"]*assets\/[^'"]+)['"]/g)) {
     sources.add(path.resolve(path.dirname(file), match[1]));
   }
-  for (const match of text.matchAll(/\bimage\(\s*['"]([^'"]+)['"]\s*\)/g)) {
+  const keyRefs = [
+    ...text.matchAll(/\bimage\(\s*['"]([^'"]+)['"]\s*\)/g),
+    ...text.matchAll(/\bimageKey\s*=\s*['"]([^'"]+)['"]/g),
+  ];
+  for (const match of keyRefs) {
     const source = byKey.get(match[1]);
     if (!source) {
-      throw new Error(`image("${match[1]}") has no matching file in src/assets`);
+      throw new Error(`Image key "${match[1]}" has no matching file in src/assets`);
     }
     sources.add(source);
   }

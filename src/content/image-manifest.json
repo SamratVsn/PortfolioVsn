@@ -1,58 +1,58 @@
 {
+  "avalokan-add-place": {
+    "src": "/img/avalokan-add-place-960.webp",
+    "width": 960,
+    "height": 2080,
+    "variants": [
+      {
+        "src": "/img/avalokan-add-place-480.webp",
+        "width": 480,
+        "height": 1040,
+        "bytes": 14176
+      },
+      {
+        "src": "/img/avalokan-add-place-960.webp",
+        "width": 960,
+        "height": 2080,
+        "bytes": 30960
+      }
+    ]
+  },
   "avalokan-discover": {
-    "src": "/img/avalokan-discover-540.webp",
-    "width": 540,
-    "height": 1152,
+    "src": "/img/avalokan-discover-960.webp",
+    "width": 960,
+    "height": 2080,
     "variants": [
       {
         "src": "/img/avalokan-discover-480.webp",
         "width": 480,
-        "height": 1024,
-        "bytes": 45612
+        "height": 1040,
+        "bytes": 31582
       },
       {
-        "src": "/img/avalokan-discover-540.webp",
-        "width": 540,
-        "height": 1152,
-        "bytes": 52962
-      }
-    ]
-  },
-  "avalokan-events": {
-    "src": "/img/avalokan-events-540.webp",
-    "width": 540,
-    "height": 1152,
-    "variants": [
-      {
-        "src": "/img/avalokan-events-480.webp",
-        "width": 480,
-        "height": 1024,
-        "bytes": 34870
-      },
-      {
-        "src": "/img/avalokan-events-540.webp",
-        "width": 540,
-        "height": 1152,
-        "bytes": 40898
+        "src": "/img/avalokan-discover-960.webp",
+        "width": 960,
+        "height": 2080,
+        "bytes": 70456
       }
     ]
   },
   "avalokan-home": {
-    "src": "/img/avalokan-home-540.webp",
-    "width": 540,
-    "height": 1152,
+    "src": "/img/avalokan-home-960.webp",
+    "width": 960,
+    "height": 2080,
     "variants": [
       {
         "src": "/img/avalokan-home-480.webp",
         "width": 480,
-        "height": 1024,
-        "bytes": 47974
+        "height": 1040,
+        "bytes": 29234
       },
       {
-        "src": "/img/avalokan-home-540.webp",
-        "width": 540,
-        "height": 1152,
-        "bytes": 56536
+        "src": "/img/avalokan-home-960.webp",
+        "width": 960,
+        "height": 2080,
+        "bytes": 66086
       }
     ]
   },
@@ -76,21 +76,21 @@
     ]
   },
   "avalokan-place-detail": {
-    "src": "/img/avalokan-place-detail-540.webp",
-    "width": 540,
-    "height": 1152,
+    "src": "/img/avalokan-place-detail-960.webp",
+    "width": 960,
+    "height": 2080,
     "variants": [
       {
         "src": "/img/avalokan-place-detail-480.webp",
         "width": 480,
-        "height": 1024,
-        "bytes": 42734
+        "height": 1040,
+        "bytes": 46580
       },
       {
-        "src": "/img/avalokan-place-detail-540.webp",
-        "width": 540,
-        "height": 1152,
-        "bytes": 48990
+        "src": "/img/avalokan-place-detail-960.webp",
+        "width": 960,
+        "height": 2080,
+        "bytes": 98858
       }
     ]
   },
@@ -312,13 +312,13 @@
         "src": "/img/profile-480.webp",
         "width": 480,
         "height": 480,
-        "bytes": 15778
+        "bytes": 17170
       },
       {
         "src": "/img/profile-960.webp",
         "width": 960,
         "height": 960,
-        "bytes": 33428
+        "bytes": 38714
       }
     ]
   },
